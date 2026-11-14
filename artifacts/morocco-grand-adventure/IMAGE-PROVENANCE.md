@@ -252,3 +252,55 @@ Used in `src/data/seoHub.ts`'s `morocco-airports-guide` entry via
 `src/i18n/guides/generated/{lang}.json` overlay's `chrome.imageAlts`.
 
 **Accessed**: 2 November 2026.
+
+---
+
+## 9. Premium Long-Duration Collection (10/12/15-day tours) — 5 new additions
+
+Added for the three new tours in `src/data/content.ts` (`10-day-morocco-highlights-sahara`,
+`12-day-northern-morocco-imperial-cities-sahara`,
+`15-day-ultimate-morocco-grand-adventure`), to cover genuine image gaps confirmed
+by inventory: Tangier had only one file (used as both hero and sole gallery
+image for the existing destination page), Ouarzazate had only one real photo
+plus a mislabeled Aït Ben Haddou file, Imlil had only one file reused as both
+hero and gallery, and Erg Chigaga / M'Hamid had **no photograph anywhere in
+the repository** — a complete gap. All five were sourced from Pexels,
+downloaded directly from `images.pexels.com` (the official CDN, not
+hotlinked), visually inspected before use, dimension-checked against each
+photo page before conversion, and converted to WebP via the project's
+existing `sharp` dependency. A second Tangier candidate was deliberately
+chosen (distinct from the one already used on the Tangier destination page)
+because two of the three new tours both route through Tangier, and duplicate
+photography across different tour pages was explicitly avoided wherever an
+alternative existed.
+
+| File | Pexels photo page | Photographer | Photo ID | Subject verified |
+|---|---|---|---|---|
+| `tangier-medina-rooftops-clocktower-morocco.webp` | https://www.pexels.com/photo/scenic-view-of-tangier-rooftops-with-clock-tower-39536307/ | Aabouden Yassir | 39536307 | Yes — visually confirmed as Tangier's rooftops with a clock tower against a blue sky; Pexels location tag "Tangier, Morocco" |
+| `tangier-medina-whitewashed-rooftops-morocco.webp` | https://www.pexels.com/photo/rooftop-view-of-whitewashed-houses-in-tangier-37574726/ | بشرى (Bxsra) | 37574726 | Yes — visually confirmed as whitewashed medina rooftops; Pexels location tag "Tangier, Morocco" |
+| `imlil-atlas-mountains-valley-morocco.webp` | https://www.pexels.com/photo/stunning-valley-landscape-in-imlil-morocco-29601658/ | Rachid Elmansouri | 29601658 | Yes — visually confirmed as a High Atlas valley with clear skies and green terraced terrain; Pexels location tag "Imlil, Marrakesh-Safi, Morocco" |
+| `ouarzazate-taourirt-kasbah-morocco.webp` | https://www.pexels.com/photo/adobe-buildings-of-taourirt-kasbah-fortress-ouarzazate-morocco-17399231/ | Pablo RAMON | 17399231 | Yes — visually confirmed as the mud-brick Kasbah Taourirt, Ouarzazate's own named landmark, not a generic kasbah; Pexels location tag "Uarzazate, Región de Draa-Tafilalet, Marruecos" |
+| `mhamid-erg-chigaga-desert-camp-morocco.webp` | https://www.pexels.com/photo/desert-landscape-in-m-hamid-el-ghizlane-30489581/ | Moussa Idrissi (also credited for the Draa Valley and Fes rug photos above, §6–7) | 30489581 | Yes — visually confirmed as desert tents on sand terrain in M'Hamid El Ghizlane, the gateway village to Erg Chigaga; Pexels location tag names M'Hamid El Ghizlane directly |
+
+All five are published under the Pexels licence (free for commercial use, no
+attribution required, editing permitted; no identifiable people in any of the
+five, so the no-endorsement restriction does not apply). Downloaded-file
+dimensions were checked against each photo page's listed dimensions before
+conversion to confirm the correct file, not a mismatched crop:
+
+| File | Original (downloaded) | Final (published) |
+|---|---|---|
+| `tangier-medina-rooftops-clocktower-morocco.webp` | 5584×8368 | 1400×2098, WebP q76, ~349KB |
+| `tangier-medina-whitewashed-rooftops-morocco.webp` | 4000×6000 | 1920×2880, WebP q78, ~298KB |
+| `imlil-atlas-mountains-valley-morocco.webp` | 3024×4032 | 1600×2133, WebP q74, ~565KB (a detail-dense landscape photo; resized below 1920px specifically to keep file size in line with this project's other stock assets) |
+| `ouarzazate-taourirt-kasbah-morocco.webp` | 5616×3744 | 1920×1280, WebP q78, ~154KB |
+| `mhamid-erg-chigaga-desert-camp-morocco.webp` | 3543×2362 | 1920×1280, WebP q78, ~194KB |
+
+Used in `src/data/content.ts`'s `gallery` arrays for the three new tours, with
+`credit` fields populated inline on each `TourGalleryImage` (photographer,
+source, sourceUrl, license, licenseUrl) per the `ImageCredit` type already
+defined in that file — these are stock photographs, not photographs taken by
+Morocco Grand Adventure, and are never presented as such anywhere in the UI
+or alt text.
+
+**Accessed**: 14 November 2026.

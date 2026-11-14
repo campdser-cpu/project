@@ -240,6 +240,36 @@ export const TOUR_DEPTH: Record<string, TourDepth> = {
     bestFor: 'Travellers with two weeks who want to understand how Morocco’s regions relate to each other rather than seeing one of them in isolation. If two weeks is more than you have, the same route exists in shorter forms.',
     guideLinks: ['marrakech-to-merzouga', 'camel-trekking', 'luxury-desert-camps', 'how-many-days', 'best-time-to-visit'],
   },
+  '10-day-morocco-highlights-sahara': {
+    whyChoose: [
+      'A general-audience route, not a honeymoon theme — Morocco’s highlights at a comfortable pace in ten days.',
+      'Two full nights at a desert camp near Merzouga, with a full day around Erg Chebbi in between.',
+      'Finishes in Marrakech rather than looping back to Casablanca, so the last days aren’t a return drive.',
+    ],
+    bestFor: 'First-time visitors who want the country’s best-known regions — the north, the imperial cities, the Sahara and Marrakech — without a two-week commitment. Ask about the 12 or 15-day versions if you have more time.',
+    guideLinks: ['marrakech-to-merzouga', 'camel-trekking', 'luxury-desert-camps', 'how-many-days', 'best-time-to-visit'],
+    relatedTourIds: ['12-day-northern-morocco-imperial-cities-sahara', '15-day-ultimate-morocco-grand-adventure', 'casablanca-8-day'],
+  },
+  '12-day-northern-morocco-imperial-cities-sahara': {
+    whyChoose: [
+      'Starts in Tangier — no existing shorter Tangier tour reaches the Sahara or Marrakech, so this is genuinely new ground.',
+      'A real two-night stay in Chefchaouen, not a rushed overnight.',
+      'Includes a day in the High Atlas foothills at Imlil, on top of the desert and imperial cities.',
+    ],
+    bestFor: 'Travellers arriving via Tangier, or anyone who wants the north and the Rif Mountains given real time rather than a single overnight on the way to somewhere else.',
+    guideLinks: ['marrakech-to-merzouga', 'camel-trekking', 'luxury-desert-camps', 'how-many-days', 'best-time-to-visit'],
+    relatedTourIds: ['10-day-morocco-highlights-sahara', '15-day-ultimate-morocco-grand-adventure', 'tangier-5-day'],
+  },
+  '15-day-ultimate-morocco-grand-adventure': {
+    whyChoose: [
+      'The only one of our routes that visits two separate Sahara desert regions — Erg Chebbi at Merzouga and Erg Chigaga near M’Hamid.',
+      'A clear distinction throughout between paved-road driving and the one genuine 4x4 desert transfer, from M’Hamid to the Erg Chigaga camp.',
+      'Covers the north, the imperial cities, two deserts and the Atlantic coast at Essaouira without compressing any of them into a single rushed day.',
+    ],
+    bestFor: 'Travellers with real time who want to go further than our 14-day Grand Morocco tour — a second, wilder desert region instead of a longer coastal stretch.',
+    guideLinks: ['marrakech-to-merzouga', 'camel-trekking', 'luxury-desert-camps', 'how-many-days', 'best-time-to-visit'],
+    relatedTourIds: ['14-day-grand-morocco-journey', '12-day-northern-morocco-imperial-cities-sahara', '10-day-morocco-highlights-sahara'],
+  },
   '8-day-marrakech-essaouira-agadir-sahara': {
     whyChoose: [
       'The wide-sweeping private journey: Marrakech, the Atlantic coast (Essaouira, Agadir) and the Sahara in one route.',

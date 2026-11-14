@@ -4552,6 +4552,602 @@
           "caption": "Merzouga, a um curto transfer de Errachidia."
         }
       ]
+    },
+    "10-day-morocco-highlights-sahara": {
+      "name": "10 Dias Marrocos Essencial e Aventura no Saara",
+      "description": "Uma travessia privada de dez dias pelas regiões mais conhecidas de Marrocos, para viajantes que querem o essencial do país sem tema de lua de mel nem duas semanas de viagem: a costa atlântica em Casablanca e Rabat, a cidade azul de Chefchaouen, a cidade imperial de Fez, duas noites completas num acampamento no deserto perto de Merzouga, o vale do Dades e a garganta do Todra, o ksar de Aït Ben Haddou, Património da UNESCO, e uma chegada final a Marraquexe. Criado como a versão mais curta das nossas grandes viagens — cada etapa já existe num itinerário mais longo ou mais curto, aqui reunida numa rota pensada para dez dias.",
+      "routeCaption": "Casablanca → Rabat → Chefchaouen → Fez → Merzouga e Erg Chebbi → Garganta do Todra → Vale do Dades → Aït Ben Haddou → Marraquexe.",
+      "highlights": [
+        "A mesquita Hassan II em Casablanca e a torre Hassan em Rabat",
+        "Chefchaouen, a cidade azul",
+        "Fez el-Bali com um guia oficial local",
+        "Duas noites completas num acampamento de luxo no deserto perto de Merzouga",
+        "A garganta do Todra e o vale do Dades",
+        "Aït Ben Haddou (Património da UNESCO) e o desfiladeiro de Tizi n'Tichka",
+        "Chegada final a Marraquexe"
+      ],
+      "included": [
+        "Veículo privado com ar condicionado e motorista-guia durante todo o percurso",
+        "Alojamento durante 9 noites, incluindo duas noites num acampamento do deserto perto de Merzouga",
+        "Guia oficial local para o dia na medina de Fez",
+        "A experiência do deserto em Erg Chebbi — passeio de camelo ao pôr do sol — quando incluído no orçamento confirmado",
+        "Recolha e transporte até ao hotel e ao aeroporto"
+      ],
+      "excluded": [
+        "Voos internacionais",
+        "Almoços e bebidas",
+        "Entradas em monumentos e museus",
+        "Atividades opcionais como passeios de 4x4, quad ou voo de balão",
+        "Gorjetas e despesas pessoais",
+        "Qualquer item não incluído no seu orçamento confirmado"
+      ],
+      "itineraryDays": [
+        {
+          "title": "Chegada a Casablanca",
+          "desc": "O seu motorista privado recebe-o no aeroporto de Casablanca para o transporte até à cidade. Dependendo da hora de chegada, visite a mesquita Hassan II — uma das maiores mesquitas do mundo, construída sobre uma plataforma frente ao Atlântico — antes de se instalar para a noite.",
+          "stops": [
+            "Recolha no aeroporto",
+            "Mesquita Hassan II",
+            "Noite em Casablanca (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Casablanca → Rabat → Chefchaouen",
+          "desc": "Direção norte até Rabat para uma parada na torre Hassan e na kasbah dos Oudayas, no topo da falésia, seguindo depois para as montanhas do Rif. Ao final da tarde surgem as ruas azuis da medina de Chefchaouen.",
+          "stops": [
+            "Torre Hassan, Rabat",
+            "Kasbah dos Oudayas",
+            "Noite em Chefchaouen (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Um dia completo em Chefchaouen",
+          "desc": "Um dia inteiro para passear por Chefchaouen a um ritmo tranquilo — as ruas azuladas da medina, o museu da kasbah, a praça Uta el-Hammam e o miradouro sobre a cidade.",
+          "stops": [
+            "Medina de Chefchaouen",
+            "Praça Uta el-Hammam",
+            "Miradouro na colina",
+            "Noite em Chefchaouen (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Chefchaouen → Fez",
+          "desc": "Para sul, através das colinas do Rif, até às ruínas romanas de Volubilis, o sítio arqueológico mais bem preservado de Marrocos, seguindo-se uma breve parada na cidade imperial de Meknes antes de chegar a Fez ao início da noite.",
+          "stops": [
+            "Ruínas romanas de Volubilis",
+            "Meknes",
+            "Noite em Fez (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Dia guiado em Fez",
+          "desc": "Um guia oficial local conduz-vos por Fez el-Bali, a maior zona urbana sem carros do mundo — os portões do palácio real, os tanques de tingimento da curtumaria Chouara vistos dos terraços, Al Quaraouiyine e os souks da medina.",
+          "stops": [
+            "Medina de Fez el-Bali",
+            "Curtumaria Chouara",
+            "Noite em Fez (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Fez → Merzouga — passeio de camelo ao pôr do sol",
+          "desc": "O trajeto mais longo da viagem, e um dos mais espetaculares — para sul através das florestas de cedros de Ifrane e do Atlas Médio, descendo pelos palmeirais do vale do Ziz, até Merzouga, onde surgem as dunas de Erg Chebbi. Transfer de 4x4 até ao seu acampamento de luxo no deserto, a tempo de um passeio de camelo ao pôr do sol entre as dunas.",
+          "stops": [
+            "Ifrane e o Atlas Médio",
+            "Vale do Ziz",
+            "Passeio de camelo ao pôr do sol",
+            "Noite no acampamento do deserto de Erg Chebbi (Jantar e pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Um dia completo em Erg Chebbi",
+          "desc": "Despertar antes do amanhecer para ver o sol nascer sobre as dunas, e depois um dia inteiro em torno de Merzouga em vez de uma partida apressada — uma excursão de 4x4 pelo deserto mais vasto, tempo com os anfitriões berberes do acampamento, e novamente as dunas ao final da tarde, quando o calor abranda, antes de uma segunda noite sob as estrelas.",
+          "stops": [
+            "Nascer do sol sobre as dunas",
+            "Excursão de 4x4 pelo deserto",
+            "Noite no acampamento do deserto de Erg Chebbi (Jantar e pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Merzouga → Garganta do Todra → Vale do Dades",
+          "desc": "Para oeste, passando por Tinghir, até à garganta do Todra, onde a estrada se estreita sob paredes de 300 metros, antes de continuar até ao vale do Dades para pernoitar, entre formações rochosas vermelhas e curvas sinuosas conhecidas localmente como o vale das Mil Kasbahs.",
+          "stops": [
+            "Garganta do Todra",
+            "Miradouros do vale do Dades",
+            "Noite no vale do Dades (Jantar e pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Vale do Dades → Aït Ben Haddou → Marraquexe",
+          "desc": "Continuação por Ouarzazate, antigo centro da indústria cinematográfica marroquina, até ao ksar de Aït Ben Haddou, Património da UNESCO — as suas torres fortificadas de terra já serviram de cenário a mais produções do que quase qualquer outro local do país. A partir daí, travessia do Alto Atlas pelo desfiladeiro de Tizi n'Tichka, o desfiladeiro rodoviário mais alto do Norte de África, e descida até Marraquexe ao final do dia.",
+          "stops": [
+            "Ouarzazate",
+            "Aït Ben Haddou (Património da UNESCO)",
+            "Desfiladeiro de Tizi n'Tichka",
+            "Noite em Marraquexe (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Marraquexe e partida",
+          "desc": "Dependendo da hora do seu voo, aproveite uma última manhã na Cidade Vermelha — talvez o jardim Majorelle azul-cobalto, o palácio da Bahia, ou um último passeio pelos souks — antes do seu transfer privado até ao aeroporto de Marraquexe, ou conforme acordado no seu itinerário confirmado.",
+          "stops": [
+            "Jardim Majorelle (opcional)",
+            "Palácio da Bahia (opcional)",
+            "Fim: Marraquexe"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Por que razão este tour é apresentado sob orçamento e não a preço fixo?",
+          "answer": "Um percurso privado de dez dias varia de acordo com a época, o ritmo e a categoria de alojamento escolhida, de uma forma que um preço único não pode representar com honestidade. Confirmamos o valor real depois de conhecermos as suas datas, o tamanho do grupo e as suas preferências."
+        },
+        {
+          "question": "Dez dias são suficientes para ver o essencial de Marrocos?",
+          "answer": "Sim — este percurso cobre as regiões mais conhecidas do país, o norte, as cidades imperiais, o Sara e Marraquexe, sem transformar cada dia numa simples transferência, com duas noites completas no acampamento do deserto em vez de uma. Se tiver mais tempo, pergunte-nos pelas versões de 12 ou 15 dias de um percurso semelhante."
+        },
+        {
+          "question": "Em que difere do tour de 14 dias Grande Marrocos?",
+          "answer": "Este percurso foi concebido para dez dias em vez de catorze, omite o trecho da costa atlântica até Essaouira e Agadir, e termina em Marraquexe em vez de voltar em círculo a Casablanca — uma versão mais curta e direta para quem quer o essencial sem dispor de duas semanas."
+        },
+        {
+          "question": "O percurso pode ser encurtado ou reorganizado?",
+          "answer": "Sim. Este itinerário é um ponto de partida — cidades e regiões podem ser adicionadas, removidas ou reorganizadas assim que sabermos o que é mais importante para si e de quantos dias dispõe realmente."
+        },
+        {
+          "question": "Posso reservar agora e pagar depois?",
+          "answer": "Sim. Enviar um pedido é gratuito e não o compromete a nada. Primeiro confirmamos consigo as datas, o itinerário e o preço final; um depósito de 20% garante depois a reserva, e os restantes 80% são pagos à chegada a Marrocos."
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "O minarete da mesquita Hassan II eleva-se sobre Casablanca."
+        },
+        {
+          "caption": "A torre Hassan e o mausoléu de Mohammed V em Rabat."
+        },
+        {
+          "caption": "Uma escadaria azul entre lojas de artesanato em Chefchaouen."
+        },
+        {
+          "caption": "Tapetes tecidos à mão expostos na medina de Fez."
+        },
+        {
+          "caption": "Um passeio de camelo ao pôr do sol entre as dunas de Erg Chebbi."
+        },
+        {
+          "caption": "As paredes do canhão da garganta do Todra, no Alto Atlas."
+        },
+        {
+          "caption": "Uma aldeia-kasbah no vale do Dades."
+        },
+        {
+          "caption": "A ponte pedonal sobre o rio Ounila até Aït Ben Haddou."
+        },
+        {
+          "caption": "O pavilhão dos jardins da Menara refletido no seu lago, em Marraquexe."
+        }
+      ]
+    },
+    "12-day-northern-morocco-imperial-cities-sahara": {
+      "name": "12 Dias Norte de Marrocos, Cidades Imperiais e Saara",
+      "description": "Uma viagem privada de doze dias que começa onde a maioria dos itinerários marroquinos não chega: Tânger, no ponto de encontro do Mediterrâneo, do Atlântico e de dois continentes. Daí para sul através do Rif até Chefchaouen, com uma verdadeira estadia de duas noites, a cidade imperial de Fez, duas noites completas num acampamento no deserto perto de Merzouga, o vale do Dades e a garganta do Todra, Aït Ben Haddou, e um dia nos contrafortes do Alto Atlas em Imlil antes da chegada final a Marraquexe. Nenhum tour mais curto a partir de Tânger chega hoje ao Saara ou a Marraquexe — este é território genuinamente novo, não a mesma rota com outra duração.",
+      "routeCaption": "Tânger → Chefchaouen → Fez → Merzouga e Erg Chebbi → Garganta do Todra → Vale do Dades → Aït Ben Haddou → Marraquexe → Imlil e as montanhas do Atlas.",
+      "highlights": [
+        "Tânger, onde a África encontra a Europa",
+        "Dois dias completos em Chefchaouen, a cidade azul",
+        "Fez el-Bali com um guia oficial local",
+        "Duas noites completas num acampamento de luxo no deserto perto de Merzouga",
+        "A garganta do Todra e o vale do Dades",
+        "Aït Ben Haddou (Património da UNESCO) e o desfiladeiro de Tizi n'Tichka",
+        "Um dia nas montanhas do Atlas, em Imlil",
+        "Chegada final a Marraquexe"
+      ],
+      "included": [
+        "Veículo privado com ar condicionado e motorista-guia durante todo o percurso",
+        "Alojamento durante 11 noites, incluindo duas noites num acampamento do deserto perto de Merzouga",
+        "Guia oficial local para o dia na medina de Fez",
+        "A experiência do deserto em Erg Chebbi — passeio de camelo ao pôr do sol — quando incluído no orçamento confirmado",
+        "A excursão de um dia às montanhas do Atlas, em Imlil",
+        "Recolha e transporte até ao hotel e ao aeroporto"
+      ],
+      "excluded": [
+        "Voos internacionais",
+        "Almoços e bebidas",
+        "Entradas em monumentos e museus",
+        "Atividades opcionais como passeios de 4x4, quad ou voo de balão",
+        "Gorjetas e despesas pessoais",
+        "Qualquer item não incluído no seu orçamento confirmado"
+      ],
+      "itineraryDays": [
+        {
+          "title": "Chegada a Tânger",
+          "desc": "O seu motorista privado recebe-o no aeroporto de Tânger ou no porto do ferry. Descubra a cidade onde a África encontra a Europa através do Estreito de Gibraltar — a Kasbah, a medina antiga e um miradouro sobre o estreito — antes de se instalar para a noite.",
+          "stops": [
+            "Recolha no aeroporto/porto",
+            "Kasbah de Tânger",
+            "Miradouro do Estreito de Gibraltar",
+            "Noite em Tânger (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Tânger → Chefchaouen",
+          "desc": "Um trajeto curto e pitoresco para sul, nas montanhas do Rif. As ruas azuladas da medina de Chefchaouen surgem ao início da tarde, deixando tempo para se instalar e explorar antes do jantar.",
+          "stops": [
+            "Montanhas do Rif",
+            "Medina de Chefchaouen (tarde)",
+            "Noite em Chefchaouen (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Um dia completo em Chefchaouen",
+          "desc": "Um dia inteiro a um ritmo deliberadamente mais lento — as escadarias azuis e lojas de artesanato da medina, a praça Uta el-Hammam, o museu da kasbah e o miradouro sobre a cidade.",
+          "stops": [
+            "Medina de Chefchaouen",
+            "Praça Uta el-Hammam",
+            "Miradouro na colina",
+            "Noite em Chefchaouen (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Chefchaouen → Fez",
+          "desc": "Para sul, através das colinas do Rif, até às ruínas romanas de Volubilis, seguindo-se a cidade imperial de Meknes, com uma parada na sua monumental porta Bab Mansour, antes de chegar a Fez ao final do dia.",
+          "stops": [
+            "Ruínas romanas de Volubilis",
+            "Meknes — Bab Mansour",
+            "Noite em Fez (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Dia guiado em Fez",
+          "desc": "Um guia oficial local conduz-vos por um dia inteiro em Fez el-Bali — os portões do palácio real, a curtumaria Chouara, Al Quaraouiyine e os souks da maior zona urbana sem carros do mundo.",
+          "stops": [
+            "Medina de Fez el-Bali",
+            "Curtumaria Chouara",
+            "Noite em Fez (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Fez → Merzouga — passeio de camelo ao pôr do sol",
+          "desc": "Para sul através das florestas de cedros em torno de Ifrane, a 'pequena Suíça' de Marrocos, com uma hipótese real de avistar macacos-de-berbéria nas árvores, seguindo-se Azrou, Midelt e os palmeirais do vale do Ziz até Merzouga. Transfer de 4x4 até ao seu acampamento de luxo no deserto para um passeio de camelo ao pôr do sol entre as dunas de Erg Chebbi.",
+          "stops": [
+            "Floresta de cedros de Ifrane",
+            "Vale do Ziz",
+            "Passeio de camelo ao pôr do sol",
+            "Noite no acampamento do deserto de Erg Chebbi (Jantar e pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Um dia completo em Erg Chebbi",
+          "desc": "Nascer do sol sobre as dunas, e depois um dia inteiro em torno de Merzouga em vez de uma partida apressada — uma excursão de 4x4 pelo deserto mais vasto, tempo com os anfitriões berberes do acampamento, e novamente as dunas ao final da tarde, quando o calor abranda, antes de uma segunda noite sob as estrelas.",
+          "stops": [
+            "Nascer do sol sobre as dunas",
+            "Excursão de 4x4 pelo deserto",
+            "Noite no acampamento do deserto de Erg Chebbi (Jantar e pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Merzouga → Garganta do Todra → Vale do Dades",
+          "desc": "Para oeste, passando por Tinghir, até à garganta do Todra, onde a estrada se estreita sob paredes de 300 metros, seguindo-se o vale do Dades para pernoitar, através de uma paisagem de formações rochosas vermelhas e aldeias-kasbah conhecidas como o vale das Mil Kasbahs.",
+          "stops": [
+            "Garganta do Todra",
+            "Miradouros do vale do Dades",
+            "Noite no vale do Dades (Jantar e pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Vale do Dades → Aït Ben Haddou → Marraquexe",
+          "desc": "Continuação por Ouarzazate até ao ksar de Aït Ben Haddou, Património da UNESCO, seguindo-se a travessia do Alto Atlas pelo desfiladeiro de Tizi n'Tichka até Marraquexe.",
+          "stops": [
+            "Ouarzazate",
+            "Aït Ben Haddou (Património da UNESCO)",
+            "Desfiladeiro de Tizi n'Tichka",
+            "Noite em Marraquexe (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Um dia completo em Marraquexe",
+          "desc": "Um dia inteiro na Cidade Vermelha — o jardim Majorelle azul-cobalto, os estuques esculpidos do palácio da Bahia, e os souks da medina em torno de Jemaa el-Fna.",
+          "stops": [
+            "Jardim Majorelle",
+            "Palácio da Bahia",
+            "Medina e souks",
+            "Noite em Marraquexe (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Excursão — montanhas do Atlas e Imlil",
+          "desc": "Um dia longe da cidade, nas colinas do Alto Atlas — a aldeia berbere de Imlil, ponto de partida para o monte Toubkal, o pico mais alto do Norte de África. Uma caminhada tranquila por bosques de nogueiras e aldeias em socalcos, um almoço com vista para a montanha, e regresso a Marraquexe ao final do dia.",
+          "stops": [
+            "Aldeia de Imlil",
+            "Caminhada nas colinas do Alto Atlas",
+            "Noite em Marraquexe (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Partida de Marraquexe",
+          "desc": "Transfer até ao aeroporto de Marraquexe, ou conforme acordado no seu itinerário confirmado.",
+          "stops": [
+            "Fim: Marraquexe"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Por que começar em Tânger em vez de Marraquexe ou Casablanca?",
+          "answer": "Tânger coloca as montanhas do Rif e Chefchaouen no início da viagem em vez de no final, e permite ver o Estreito de Gibraltar e o ponto de encontro de dois continentes antes de seguir para o sul — uma primeira impressão de Marrocos verdadeiramente diferente do habitual início em Marraquexe ou Casablanca."
+        },
+        {
+          "question": "O dia em Imlil inclui a subida ao monte Toubkal?",
+          "answer": "Não — a subida ao Toubkal é, por si só, um trek técnico de vários dias. Trata-se de uma caminhada tranquila por bosques de nogueiras e aldeias em socalcos em torno de Imlil, com vista para a montanha e um vislumbre do início do trilho do Toubkal, não de uma tentativa de ascensão."
+        },
+        {
+          "question": "Por que razão este tour é apresentado sob orçamento e não a preço fixo?",
+          "answer": "Um percurso privado de doze dias varia de acordo com a época, o ritmo e a categoria de alojamento escolhida, de uma forma que um preço único não pode representar com honestidade. Confirmamos o valor real depois de conhecermos as suas datas, o tamanho do grupo e as suas preferências."
+        },
+        {
+          "question": "O percurso pode ser encurtado ou reorganizado?",
+          "answer": "Sim. Este itinerário é um ponto de partida — cidades e regiões podem ser adicionadas, removidas ou reorganizadas assim que sabermos o que é mais importante para si e de quantos dias dispõe realmente."
+        },
+        {
+          "question": "Posso reservar agora e pagar depois?",
+          "answer": "Sim. Enviar um pedido é gratuito e não o compromete a nada. Primeiro confirmamos consigo as datas, o itinerário e o preço final; um depósito de 20% garante depois a reserva, e os restantes 80% são pagos à chegada a Marrocos."
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "Telhados e uma torre do relógio em Tânger, onde a África encontra a Europa."
+        },
+        {
+          "caption": "Cestos tecidos à mão diante de uma loja azul em Chefchaouen."
+        },
+        {
+          "caption": "Trabalhadores entre os tanques de tingimento da curtumaria de Fez."
+        },
+        {
+          "caption": "O pôr do sol observado das dunas de Erg Chebbi."
+        },
+        {
+          "caption": "Uma cascata sob as falésias alaranjadas da garganta do Todra."
+        },
+        {
+          "caption": "Um miradouro sobre o vale do Dades."
+        },
+        {
+          "caption": "As torres do ksar de Aït Ben Haddou vistas do alto."
+        },
+        {
+          "caption": "Vida de rua nas ruelas estreitas da medina de Marraquexe."
+        },
+        {
+          "caption": "O vale do Alto Atlas em torno de Imlil, porta de entrada para o monte Toubkal."
+        }
+      ]
+    },
+    "15-day-ultimate-morocco-grand-adventure": {
+      "name": "15 Dias A Aventura Suprema de Marrocos",
+      "description": "A nossa rota privada mais longa e completa: quinze dias de Tânger, no norte, a Essaouira, na costa atlântica, passando por duas regiões do Saara completamente diferentes. Enquanto o nosso tour de 14 dias Grande Marrocos cobre uma única região desértica e a costa atlântica perto de Agadir, esta rota visita tanto o Erg Chebbi em Merzouga como as dunas mais selvagens e remotas do Erg Chigaga perto de M'Hamid — um verdadeiro itinerário de dois desertos que poucas viagens a Marrocos tentam — além do norte, das cidades imperiais, de Aït Ben Haddou, Marraquexe e um dia inteiro e tranquilo em Essaouira.",
+      "routeCaption": "Tânger → Chefchaouen → Fez → Merzouga e Erg Chebbi → Zagora e Erg Chigaga → Ouarzazate → Aït Ben Haddou → Marraquexe → Essaouira.",
+      "highlights": [
+        "Tânger, onde a África encontra a Europa",
+        "Dois dias completos em Chefchaouen, a cidade azul",
+        "Fez el-Bali com um guia oficial local",
+        "Duas regiões desérticas: Erg Chebbi em Merzouga e Erg Chigaga perto de M'Hamid",
+        "O corredor pré-sariano por Rissani, Alnif e Tazzarine",
+        "Aït Ben Haddou (Património da UNESCO) e o desfiladeiro de Tizi n'Tichka",
+        "Um dia completo na costa atlântica, em Essaouira"
+      ],
+      "included": [
+        "Veículo privado com ar condicionado e motorista-guia durante todo o percurso",
+        "Alojamento durante 14 noites, incluindo duas noites num acampamento do deserto perto de Merzouga (Erg Chebbi) e uma noite num acampamento do deserto em Erg Chigaga",
+        "Guia oficial local para o dia na medina de Fez",
+        "Transfer de 4x4 entre M'Hamid e as dunas de Erg Chigaga",
+        "A experiência do deserto tanto em Erg Chebbi como em Erg Chigaga — passeio de camelo ao pôr do sol em cada um — quando incluído no orçamento confirmado",
+        "Recolha e transporte até ao hotel e ao aeroporto"
+      ],
+      "excluded": [
+        "Voos internacionais",
+        "Almoços e bebidas",
+        "Entradas em monumentos e museus",
+        "Atividades opcionais como passeios de 4x4, quad ou voo de balão",
+        "Gorjetas e despesas pessoais",
+        "Qualquer item não incluído no seu orçamento confirmado"
+      ],
+      "itineraryDays": [
+        {
+          "title": "Chegada a Tânger",
+          "desc": "O seu motorista privado recebe-o no aeroporto de Tânger ou no porto do ferry. Descubra o local onde a África encontra a Europa através do Estreito de Gibraltar — a Kasbah, a medina antiga e um miradouro sobre o estreito — antes de se instalar para a noite.",
+          "stops": [
+            "Recolha no aeroporto/porto",
+            "Kasbah de Tânger",
+            "Miradouro do Estreito de Gibraltar",
+            "Noite em Tânger (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Tânger → Chefchaouen",
+          "desc": "Direção sul, para as montanhas do Rif. A medina azulada de Chefchaouen surge ao início da tarde, deixando o resto do dia livre para explorar.",
+          "stops": [
+            "Montanhas do Rif",
+            "Medina de Chefchaouen (tarde)",
+            "Noite em Chefchaouen (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Um dia completo em Chefchaouen",
+          "desc": "Um dia inteiro a um ritmo tranquilo — as escadarias azuis da medina, a praça Uta el-Hammam, o museu da kasbah e o miradouro sobre a cidade.",
+          "stops": [
+            "Medina de Chefchaouen",
+            "Praça Uta el-Hammam",
+            "Miradouro na colina",
+            "Noite em Chefchaouen (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Chefchaouen → Fez",
+          "desc": "Para sul, através das colinas do Rif, até às ruínas romanas de Volubilis, seguindo-se Meknes, antes de chegar a Fez ao final do dia.",
+          "stops": [
+            "Ruínas romanas de Volubilis",
+            "Meknes",
+            "Noite em Fez (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Dia guiado em Fez",
+          "desc": "Um guia oficial local conduz-vos por um dia inteiro em Fez el-Bali — os portões do palácio real, a curtumaria Chouara, Al Quaraouiyine e os souks.",
+          "stops": [
+            "Medina de Fez el-Bali",
+            "Curtumaria Chouara",
+            "Noite em Fez (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Fez → Merzouga — passeio de camelo ao pôr do sol",
+          "desc": "Para sul através das florestas de cedros de Ifrane e do Atlas Médio, seguindo-se Midelt e os palmeirais do vale do Ziz até Merzouga. Transfer de 4x4 até ao seu acampamento de luxo no deserto para um passeio de camelo ao pôr do sol entre as dunas de Erg Chebbi.",
+          "stops": [
+            "Ifrane e o Atlas Médio",
+            "Vale do Ziz",
+            "Passeio de camelo ao pôr do sol",
+            "Noite no acampamento do deserto de Erg Chebbi (Jantar e pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Um dia completo em Erg Chebbi",
+          "desc": "Nascer do sol sobre as dunas, e depois um dia inteiro em torno de Merzouga — uma excursão de 4x4 pelo deserto mais vasto, tempo com os anfitriões berberes do acampamento, e novamente as dunas ao final da tarde, quando o calor abranda, antes de uma segunda noite sob as estrelas.",
+          "stops": [
+            "Nascer do sol sobre as dunas",
+            "Excursão de 4x4 pelo deserto",
+            "Noite no acampamento do deserto de Erg Chebbi (Jantar e pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Merzouga → Zagora — o corredor pré-sariano",
+          "desc": "Um trajeto longo mas gratificante por estrada asfaltada, bem ao sul do Atlas: passando por Rissani, onde oficinas junto à estrada cortam e polem os fósseis da região, e as pequenas localidades desérticas de Alnif e Tazzarine, antes de chegar a Zagora e ao vale do Draa, ladeado de palmeiras, ao final do dia. É a única jornada de transfer longo de toda a viagem — a recompensa é uma segunda região desértica mais tranquila, que quase nenhum itinerário marroquino alcança.",
+          "stops": [
+            "Oficinas de fósseis de Rissani",
+            "Alnif e Tazzarine",
+            "Noite em Zagora / vale do Draa (Jantar e pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Zagora → M'Hamid → Erg Chigaga",
+          "desc": "Uma estrada asfaltada para sul até M'Hamid, a última aldeia antes do deserto aberto — depois um transfer de 4x4 por uma pista de areia até Erg Chigaga, um campo de dunas mais selvagem e remoto do que Erg Chebbi, com algumas das dunas mais altas de Marrocos. Um segundo passeio de camelo ao pôr do sol, e uma noite num acampamento de luxo privado no deserto.",
+          "stops": [
+            "M'Hamid (fim da estrada asfaltada)",
+            "Transfer de 4x4 até às dunas",
+            "Passeio de camelo ao pôr do sol — Erg Chigaga",
+            "Noite no acampamento do deserto de Erg Chigaga (Jantar e pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Erg Chigaga → Ouarzazate",
+          "desc": "Despertar para ver o amanhecer sobre as dunas de Erg Chigaga — mais tranquilo e mais afastado de qualquer aldeia do que o amanhecer em Erg Chebbi — antes do transfer de 4x4 de volta a M'Hamid e da estrada asfaltada para norte, passando por Zagora e o vale do Draa, até Ouarzazate.",
+          "stops": [
+            "Amanhecer sobre as dunas — Erg Chigaga",
+            "Transfer de 4x4 até M'Hamid",
+            "Vale do Draa",
+            "Noite em Ouarzazate (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Ouarzazate → Aït Ben Haddou → Marraquexe",
+          "desc": "Visita ao ksar de Aït Ben Haddou, Património da UNESCO — as suas torres fortificadas de terra já serviram de cenário a mais produções cinematográficas e televisivas do que quase qualquer outro local de Marrocos — seguindo-se a travessia do Alto Atlas pelo desfiladeiro de Tizi n'Tichka, o desfiladeiro rodoviário mais alto do Norte de África, até Marraquexe.",
+          "stops": [
+            "Aït Ben Haddou (Património da UNESCO)",
+            "Desfiladeiro de Tizi n'Tichka",
+            "Noite em Marraquexe (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Um dia completo em Marraquexe",
+          "desc": "Um dia inteiro na Cidade Vermelha — o jardim Majorelle azul-cobalto, os estuques esculpidos do palácio da Bahia, e os souks da medina em torno de Jemaa el-Fna.",
+          "stops": [
+            "Jardim Majorelle",
+            "Palácio da Bahia",
+            "Medina e souks",
+            "Noite em Marraquexe (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Marraquexe → Essaouira",
+          "desc": "Uma mudança de ritmo para o último trecho: para oeste, até à costa atlântica. A tarde fica livre para a medina de Essaouira, Património da UNESCO, as muralhas da Sqala du Port, e o porto de pesca.",
+          "stops": [
+            "Medina de Essaouira",
+            "Sqala du Port",
+            "Noite em Essaouira (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Um dia completo em Essaouira",
+          "desc": "Um dia inteiro e tranquilo na costa após treze dias de estrada — as galerias de arte e tendas de especiarias da medina, a longa praia, ou uma visita a uma cooperativa feminina de óleo de argan nos arredores da cidade.",
+          "stops": [
+            "Medina e praia de Essaouira",
+            "Cooperativa de óleo de argan (opcional)",
+            "Noite em Essaouira (Pequeno-almoço)"
+          ]
+        },
+        {
+          "title": "Essaouira → Marraquexe, partida",
+          "desc": "O trajeto de regresso a Marraquexe para o seu voo de partida, ou transfer conforme acordado no seu itinerário confirmado.",
+          "stops": [
+            "Fim: Marraquexe"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Por que visitar duas regiões desérticas diferentes?",
+          "answer": "Erg Chebbi em Merzouga e Erg Chigaga perto de M'Hamid são experiências verdadeiramente distintas — Erg Chebbi é mais fácil de alcançar e conta com a infraestrutura de acampamentos mais desenvolvida da região, enquanto Erg Chigaga é mais selvagem, mais silencioso e mais afastado de qualquer aldeia, com algumas das dunas mais altas do sul. A maioria dos itinerários marroquinos visita apenas uma região; este visita ambas."
+        },
+        {
+          "question": "O trajeto de Merzouga a Zagora é muito longo?",
+          "answer": "Sim — com cerca de seis a sete horas por estrada asfaltada, é a única jornada de transfer verdadeiramente longa da viagem. Segue o corredor pré-sariano por Rissani, Alnif e Tazzarine, com paradas reais ao longo do caminho, em vez de um trajeto sem interrupções. Se preferir evitá-lo, pergunte-nos por uma versão deste percurso que visite apenas uma região desértica."
+        },
+        {
+          "question": "Qual é a diferença entre as estradas asfaltadas e os transfers no deserto?",
+          "answer": "Cada trecho entre cidades — incluindo a longa travessia de Merzouga a Zagora — é feito por estrada asfaltada no seu veículo privado. Apenas o último trecho de M'Hamid até às dunas de Erg Chigaga é um verdadeiro transfer de 4x4 sobre areia, não por estrada asfaltada."
+        },
+        {
+          "question": "Em que difere do tour de 14 dias Grande Marrocos?",
+          "answer": "O tour de 14 dias começa em Marraquexe, visita uma única região desértica, e termina ao longo da costa atlântica perto de Agadir antes de terminar em Casablanca. Este percurso começa em Tânger, visita duas regiões desérticas — Erg Chebbi e Erg Chigaga — e termina com um dia completo em Essaouira em vez de um trecho costeiro mais longo."
+        },
+        {
+          "question": "O percurso pode ser encurtado ou reorganizado?",
+          "answer": "Sim. Este itinerário é um ponto de partida — cidades e regiões podem ser adicionadas, removidas ou reorganizadas assim que sabermos o que é mais importante para si e de quantos dias dispõe realmente."
+        },
+        {
+          "question": "Posso reservar agora e pagar depois?",
+          "answer": "Sim. Enviar um pedido é gratuito e não o compromete a nada. Primeiro confirmamos consigo as datas, o itinerário e o preço final; um depósito de 20% garante depois a reserva, e os restantes 80% são pagos à chegada a Marrocos."
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "Telhados pintados de branco na medina de Tânger."
+        },
+        {
+          "caption": "Escadas azuis na medina de Chefchaouen."
+        },
+        {
+          "caption": "Os tanques de tingimento da curtumaria de Fez, vistos do alto."
+        },
+        {
+          "caption": "Caminhando sobre as dunas onduladas de Erg Chebbi na hora dourada."
+        },
+        {
+          "caption": "Um palmeiral e uma aldeia-kasbah no vale do Draa, a caminho de Zagora."
+        },
+        {
+          "caption": "As muralhas de terra da kasbah de Taourirt, em Ouarzazate."
+        },
+        {
+          "caption": "O ksar fortificado de Aït Ben Haddou."
+        },
+        {
+          "caption": "Um cavaleiro passa sob um arco de pedra na medina de Marraquexe."
+        },
+        {
+          "caption": "As muralhas atlânticas de Essaouira."
+        }
+      ]
     }
   },
   "blog": {

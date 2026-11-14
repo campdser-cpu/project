@@ -376,16 +376,20 @@ const ANCHOR = '3-day-sahara-marrakech';
   );
 
   const { tours } = await import('../src/data/content');
-  assert.equal(tours.length, 37, 'the catalogue is 37 tours');
+  assert.equal(tours.length, 40, 'the catalogue is 40 tours');
 
   // Every tour in the catalogue is published except those explicitly pending
-  // a quote — the 14-day grand journey, whose fourteen-day scope has no
+  // a quote — the 14-day grand journey and the three new 10/12/15-day Premium
+  // Long-Duration Collection tours, none of whose multi-week scope has any
   // priced-catalogue precedent, the four Day Trip products (2026 Product
   // Expansion batch), and the six Ouarzazate/Errachidia Sahara-crossing tours
   // (2026 Ouarzazate/Errachidia expansion), none of whose pricing has been
   // confirmed by the owner.
   const PENDING: string[] = [
     '14-day-grand-morocco-journey',
+    '10-day-morocco-highlights-sahara',
+    '12-day-northern-morocco-imperial-cities-sahara',
+    '15-day-ultimate-morocco-grand-adventure',
     'marrakech-ourika-valley-day-trip',
     'marrakech-ouzoud-waterfalls-day-trip',
     'marrakech-imlil-day-trip',

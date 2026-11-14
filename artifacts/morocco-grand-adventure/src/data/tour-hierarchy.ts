@@ -62,6 +62,9 @@ export const TOUR_DEPARTURE_CITY: Record<string, DepartureCity> = {
   'tangier-5-day': 'tangier',
   'marrakech-essaouira-2-day': 'marrakech',
   '14-day-grand-morocco-journey': 'marrakech',
+  '10-day-morocco-highlights-sahara': 'casablanca',
+  '12-day-northern-morocco-imperial-cities-sahara': 'tangier',
+  '15-day-ultimate-morocco-grand-adventure': 'tangier',
   'marrakech-ourika-valley-day-trip': 'marrakech',
   'marrakech-ouzoud-waterfalls-day-trip': 'marrakech',
   'marrakech-imlil-day-trip': 'marrakech',
@@ -238,10 +241,10 @@ export function getCityHub(slug: string): CityHub | undefined {
 
 export const CITY_HUB_DURATIONS: Record<DepartureCity, number[]> = {
   marrakech: [2, 3, 4, 5, 6, 7, 8, 9, 10, 14],
-  casablanca: [3, 4, 5, 6, 7, 8],
+  casablanca: [3, 4, 5, 6, 7, 8, 10],
   fes: [3, 4, 5, 6, 7, 8],
   agadir: [3, 4, 5, 6, 7, 8],
-  tangier: [3, 4, 5],
+  tangier: [3, 4, 5, 12, 15],
   ouarzazate: [2, 3],
   errachidia: [2, 3],
 };

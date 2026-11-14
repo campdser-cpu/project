@@ -4552,6 +4552,602 @@
           "caption": "Merzouga, een korte overstap van Errachidia."
         }
       ]
+    },
+    "10-day-morocco-highlights-sahara": {
+      "name": "10 Dagen Marokko Hoogtepunten & Sahara-avontuur",
+      "description": "Een privérondreis van tien dagen door de bekendste regio's van Marokko, voor reizigers die de hoogtepunten van het land willen zien zonder een huwelijksreisthema of twee weken tijd: de Atlantische kust bij Casablanca en Rabat, de blauwe stad Chefchaouen, de keizerlijke stad Fez, twee volledige nachten in een woestijnkamp bij Merzouga, de Dadesvallei en de Todra-kloof, de UNESCO-ksar van Aït Ben Haddou, en een afsluiting in Marrakech. Opgezet als de kortere versie van onze langere grote reizen — elke etappe bestaat al als onderdeel van een langere of kortere route, hier samengevoegd tot een reis van tien dagen.",
+      "routeCaption": "Casablanca → Rabat → Chefchaouen → Fez → Merzouga & Erg Chebbi → Todra-kloof → Dadesvallei → Aït Ben Haddou → Marrakech.",
+      "highlights": [
+        "De Hassan II-moskee in Casablanca en de Hassantoren in Rabat",
+        "Chefchaouen, de blauwe stad",
+        "Fez el-Bali met een officiële lokale gids",
+        "Twee volledige nachten in een luxe woestijnkamp bij Merzouga",
+        "De Todra-kloof en de Dadesvallei",
+        "Aït Ben Haddou (UNESCO) en de Tizi n'Tichka-pas",
+        "Afsluiting in Marrakech"
+      ],
+      "included": [
+        "Privé-voertuig met airconditioning en chauffeur-gids voor de hele route",
+        "Accommodatie voor 9 nachten, waarvan twee nachten in een woestijnkamp bij Merzouga",
+        "Officiële lokale gids voor de dag in de medina van Fez",
+        "De woestijnervaring bij Erg Chebbi — kameelrit bij zonsondergang — indien opgenomen in de bevestigde offerte",
+        "Ophalen en afzetten bij hotel en luchthaven"
+      ],
+      "excluded": [
+        "Internationale vluchten",
+        "Lunches en drankjes",
+        "Toegangsprijzen voor monumenten en musea",
+        "Optionele activiteiten zoals 4x4-tochten, quadritten of een luchtballonvaart",
+        "Fooien en persoonlijke uitgaven",
+        "Alles wat niet in uw bevestigde offerte staat"
+      ],
+      "itineraryDays": [
+        {
+          "title": "Aankomst in Casablanca",
+          "desc": "Uw privéchauffeur ontvangt u op de luchthaven van Casablanca voor het transfer naar de stad. Afhankelijk van uw aankomsttijd bezoekt u de Hassan II-moskee — een van de grootste moskeeën in de wereld, gebouwd op een platform boven de Atlantische Oceaan — voordat u zich voor de nacht installeert.",
+          "stops": [
+            "Ophalen op de luchthaven",
+            "Hassan II-moskee",
+            "Overnachting in Casablanca (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Casablanca → Rabat → Chefchaouen",
+          "desc": "Richting het noorden naar Rabat voor een stop bij de Hassantoren en de kasbah van de Oudayas op de klif, daarna verder naar de Rif-bergen. Aan het einde van de middag komen de blauwe steegjes van de medina van Chefchaouen in zicht.",
+          "stops": [
+            "Hassantoren, Rabat",
+            "Kasbah van de Oudayas",
+            "Overnachting in Chefchaouen (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Een volledige dag in Chefchaouen",
+          "desc": "Een hele dag om op een rustig tempo door Chefchaouen te dwalen — de blauwgetinte steegjes van de medina, het kasbahmuseum, het Uta el-Hammamplein en het uitkijkpunt boven de stad.",
+          "stops": [
+            "Medina van Chefchaouen",
+            "Uta el-Hammamplein",
+            "Uitkijkpunt op de heuvel",
+            "Overnachting in Chefchaouen (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Chefchaouen → Fez",
+          "desc": "Zuidwaarts door de uitlopers van de Rif naar de Romeinse ruïnes van Volubilis, de best bewaarde archeologische site van Marokko, daarna een korte stop in de keizerlijke stad Meknes voordat u vroeg in de avond in Fez aankomt.",
+          "stops": [
+            "Romeinse ruïnes van Volubilis",
+            "Meknes",
+            "Overnachting in Fez (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Begeleide dag in Fez",
+          "desc": "Een officiële lokale gids leidt u door Fez el-Bali, het grootste autovrije stadsgebied in de wereld — de poorten van het koninklijk paleis, de verfkuipen van de Chouara-leerlooierij gezien vanaf de terrassen, Al Qarawiyyin en de soeks van de medina.",
+          "stops": [
+            "Medina van Fez el-Bali",
+            "Chouara-leerlooierij",
+            "Overnachting in Fez (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Fez → Merzouga — kameelrit bij zonsondergang",
+          "desc": "De langste rit van de reis, en een van de meest indrukwekkende — zuidwaarts door de cederwouden van Ifrane en het Midden-Atlasgebergte, omlaag door de palmoases van de Ziz-vallei, tot Merzouga, waar de duinen van Erg Chebbi aan de horizon opdoemen. Transfer per 4x4 naar uw luxe woestijnkamp, net op tijd voor een kameelrit bij zonsondergang tussen de duinen.",
+          "stops": [
+            "Ifrane en het Midden-Atlasgebergte",
+            "Ziz-vallei",
+            "Kameelrit bij zonsondergang",
+            "Overnachting in het woestijnkamp Erg Chebbi (Diner & Ontbijt)"
+          ]
+        },
+        {
+          "title": "Een volledige dag bij Erg Chebbi",
+          "desc": "Wakker worden vóór zonsopgang om de zon over de duinen te zien opkomen, en dan een hele dag rond Merzouga in plaats van direct te vertrekken — een 4x4-tocht door de wijdere woestijn, tijd met de Berbergastheren van het kamp, en opnieuw de duinen in de koelere late namiddag, voor een tweede nacht onder de sterren.",
+          "stops": [
+            "Zonsopgang over de duinen",
+            "4x4-woestijntocht",
+            "Overnachting in het woestijnkamp Erg Chebbi (Diner & Ontbijt)"
+          ]
+        },
+        {
+          "title": "Merzouga → Todra-kloof → Dadesvallei",
+          "desc": "Westwaarts via Tinghir naar de Todra-kloof, waar de weg zich versmalt onder 300 meter hoge canyonwanden, voordat u verder reist naar de Dadesvallei voor de nacht, midden tussen rode rotsformaties en slingerende haarspeldbochten die lokaal bekend staan als de Vallei van de Duizend Kasbahs.",
+          "stops": [
+            "Todra-kloof",
+            "Uitkijkpunten in de Dadesvallei",
+            "Overnachting in de Dadesvallei (Diner & Ontbijt)"
+          ]
+        },
+        {
+          "title": "Dadesvallei → Aït Ben Haddou → Marrakech",
+          "desc": "Verder via Ouarzazate, voorheen het centrum van de Marokkaanse filmindustrie, naar de door UNESCO erkende ksar van Aït Ben Haddou — de versterkte, van aarde gebouwde torens hebben in meer producties dienstgedaan dan vrijwel elke andere locatie in het land. Vandaar oversteek van het Hoge Atlasgebergte via de Tizi n'Tichka-pas, de hoogste wegpas van Noord-Afrika, en afdaling naar Marrakech in de avond.",
+          "stops": [
+            "Ouarzazate",
+            "Aït Ben Haddou (UNESCO)",
+            "Tizi n'Tichka-pas",
+            "Overnachting in Marrakech (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Marrakech en vertrek",
+          "desc": "Afhankelijk van uw vluchttijd genereert u een laatste ochtend in de Rode Stad — misschien de kobaltblauwe Majorelle-tuin, het Bahia-paleis, of een laatste wandeling door de soeks — voordat uw privétransfer naar de luchthaven van Marrakech, of zoals overeengekomen in uw bevestigde reisplan.",
+          "stops": [
+            "Majorelle-tuin (optioneel)",
+            "Bahia-paleis (optioneel)",
+            "Einde: Marrakech"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Waarom wordt deze reis op offerte aangeboden en niet tegen een vaste prijs?",
+          "answer": "Een privéroute van tien dagen varieert per seizoen, tempo en gekozen accommodatiecategorie op een manier die een enkele hoofdprijs niet eerlijk kan weergeven. We bevestigen het werkelijke bedrag zodra we uw data, groepsgrootte en voorkeuren kennen."
+        },
+        {
+          "question": "Zijn tien dagen genoeg om de hoogtepunten van Marokko te zien?",
+          "answer": "Ja — deze route omvat de bekendste regio's van het land, het noorden, de keizerlijke steden, de Sahara en Marrakech, zonder elke dag een puur transfer te maken, met twee volledige nachten in het woestijnkamp in plaats van één. Als u meer tijd heeft, vraag ons naar de versies van 12 of 15 dagen van een vergelijkbare route."
+        },
+        {
+          "question": "Hoe verschilt dit van de 14-daagse Grand Morocco-reis?",
+          "answer": "Deze route is ontworpen voor tien in plaats van veertien dagen, slaat het Atlantische-kuststuk naar Essaouira en Agadir over, en eindigt in Marrakech in plaats van terug te keren naar Casablanca — een kortere, directere versie voor reizigers die de hoogtepunten willen zonder twee weken te hebben."
+        },
+        {
+          "question": "Kan de route worden verkort of herschikt?",
+          "answer": "Ja. Dit reisplan is een startpunt — steden en regio's kunnen worden toegevoegd, weggelaten of herschikt zodra we weten wat voor u het belangrijkst is en hoeveel dagen u daadwerkelijk heeft."
+        },
+        {
+          "question": "Kan ik nu boeken en later betalen?",
+          "answer": "Ja. Het versturen van een aanvraag is gratis en verplicht u tot niets. We bevestigen eerst met u de data, het reisplan en de uiteindelijke prijs; een aanbetaling van 20% stelt daarna de boeking veilig, en de resterende 80% wordt betaald bij aankomst in Marokko."
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "Het minaret van de Hassan II-moskee torent boven Casablanca uit."
+        },
+        {
+          "caption": "De Hassantoren en het mausoleum van Mohammed V in Rabat."
+        },
+        {
+          "caption": "Een blauwe trap tussen ambachtswinkels in Chefchaouen."
+        },
+        {
+          "caption": "Handgeweven tapijten te zien in de medina van Fez."
+        },
+        {
+          "caption": "Een kameelrit bij zonsondergang tussen de duinen van Erg Chebbi."
+        },
+        {
+          "caption": "De canyonwanden van de Todra-kloof, in het Hoge Atlasgebergte."
+        },
+        {
+          "caption": "Een kasbahdorp in de Dadesvallei."
+        },
+        {
+          "caption": "De voetgangersbrug over de Ounila-rivier naar Aït Ben Haddou."
+        },
+        {
+          "caption": "Het paviljoen van de Menara-tuinen weerspiegeld in het bassin, in Marrakech."
+        }
+      ]
+    },
+    "12-day-northern-morocco-imperial-cities-sahara": {
+      "name": "12 Dagen Noord-Marokko, Keizerlijke Steden & Sahara",
+      "description": "Een privérondreis van twaalf dagen die begint waar de meeste Marokko-routes niet komen: Tanger, op het ontmoetingspunt van de Middellandse Zee, de Atlantische Oceaan en twee continenten. Vandaar zuidwaarts door de Rif naar Chefchaouen met een echt verblijf van twee nachten, de keizerlijke stad Fez, twee volledige nachten in een woestijnkamp bij Merzouga, de Dadesvallei en de Todra-kloof, Aït Ben Haddou, en een dag in de voetheuvels van de Hoge Atlas bij Imlil voordat de reis in Marrakech eindigt. Geen enkele kortere tour vanuit Tanger bereikt vandaag de Sahara of Marrakech — dit is echt nieuw terrein, niet dezelfde route in een andere lengte.",
+      "routeCaption": "Tanger → Chefchaouen → Fez → Merzouga & Erg Chebbi → Todra-kloof → Dadesvallei → Aït Ben Haddou → Marrakech → Imlil en het Atlasgebergte.",
+      "highlights": [
+        "Tanger, waar Afrika en Europa samenkomen",
+        "Twee volledige dagen in Chefchaouen, de blauwe stad",
+        "Fez el-Bali met een officiële lokale gids",
+        "Twee volledige nachten in een luxe woestijnkamp bij Merzouga",
+        "De Todra-kloof en de Dadesvallei",
+        "Aït Ben Haddou (UNESCO) en de Tizi n'Tichka-pas",
+        "Een dag in het Atlasgebergte bij Imlil",
+        "Afsluiting in Marrakech"
+      ],
+      "included": [
+        "Privé-voertuig met airconditioning en chauffeur-gids voor de hele route",
+        "Accommodatie voor 11 nachten, waarvan twee nachten in een woestijnkamp bij Merzouga",
+        "Officiële lokale gids voor de dag in de medina van Fez",
+        "De woestijnervaring bij Erg Chebbi — kameelrit bij zonsondergang — indien opgenomen in de bevestigde offerte",
+        "De dagtocht naar het Atlasgebergte bij Imlil",
+        "Ophalen en afzetten bij hotel en luchthaven"
+      ],
+      "excluded": [
+        "Internationale vluchten",
+        "Lunches en drankjes",
+        "Toegangsprijzen voor monumenten en musea",
+        "Optionele activiteiten zoals 4x4-tochten, quadritten of een luchtballonvaart",
+        "Fooien en persoonlijke uitgaven",
+        "Alles wat niet in uw bevestigde offerte staat"
+      ],
+      "itineraryDays": [
+        {
+          "title": "Aankomst in Tanger",
+          "desc": "Uw privéchauffeur ontvangt u op de luchthaven van Tanger of bij de veerboothaven. Ontdek de stad waar Afrika via de Straat van Gibraltar Europa ontmoet — de kasbah, de oude medina en een uitkijkpunt over de straat — voordat u zich voor de nacht installeert.",
+          "stops": [
+            "Ophalen op luchthaven/haven",
+            "Kasbah van Tanger",
+            "Uitkijkpunt bij de Straat van Gibraltar",
+            "Overnachting in Tanger (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Tanger → Chefchaouen",
+          "desc": "Een korte, pittoreske rit zuidwaarts naar de Rif-bergen. De blauwgetinte steegjes van de medina van Chefchaouen komen vroeg in de middag in zicht, met nog tijd om u te installeren en te verkennen voor het avondeten.",
+          "stops": [
+            "Rif-bergen",
+            "Medina van Chefchaouen (middag)",
+            "Overnachting in Chefchaouen (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Een volledige dag in Chefchaouen",
+          "desc": "Een hele dag in een bewust rustiger tempo — de blauwe trappen en ambachtswinkels van de medina, het Uta el-Hammamplein, het kasbahmuseum en het uitkijkpunt boven de stad.",
+          "stops": [
+            "Medina van Chefchaouen",
+            "Uta el-Hammamplein",
+            "Uitkijkpunt op de heuvel",
+            "Overnachting in Chefchaouen (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Chefchaouen → Fez",
+          "desc": "Zuidwaarts door de uitlopers van de Rif naar de Romeinse ruïnes van Volubilis, daarna de keizerlijke stad Meknes met een stop bij de monumentale Bab Mansour-poort, voordat u in de avond in Fez aankomt.",
+          "stops": [
+            "Romeinse ruïnes van Volubilis",
+            "Meknes — Bab Mansour",
+            "Overnachting in Fez (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Begeleide dag in Fez",
+          "desc": "Een officiële lokale gids leidt u een hele dag door Fez el-Bali — de poorten van het koninklijk paleis, de Chouara-leerlooierij, Al Qarawiyyin en de soeks van het grootste autovrije stadsgebied in de wereld.",
+          "stops": [
+            "Medina van Fez el-Bali",
+            "Chouara-leerlooierij",
+            "Overnachting in Fez (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Fez → Merzouga — kameelrit bij zonsondergang",
+          "desc": "Zuidwaarts door de cederwouden rond Ifrane, het 'kleine Zwitserland' van Marokko, met een echte kans om berberapen in de bomen te zien, daarna via Azrou, Midelt en de palmoases van de Ziz-vallei tot Merzouga. Transfer per 4x4 naar uw luxe woestijnkamp voor een kameelrit bij zonsondergang tussen de duinen van Erg Chebbi.",
+          "stops": [
+            "Cederwoud van Ifrane",
+            "Ziz-vallei",
+            "Kameelrit bij zonsondergang",
+            "Overnachting in het woestijnkamp Erg Chebbi (Diner & Ontbijt)"
+          ]
+        },
+        {
+          "title": "Een volledige dag bij Erg Chebbi",
+          "desc": "Zonsopgang over de duinen, en dan een hele dag rond Merzouga in plaats van een gehaast vertrek — een 4x4-tocht door de wijdere woestijn, tijd met de Berbergastheren van het kamp, en opnieuw de duinen in de koelere late namiddag, voor een tweede nacht onder de sterren.",
+          "stops": [
+            "Zonsopgang over de duinen",
+            "4x4-woestijntocht",
+            "Overnachting in het woestijnkamp Erg Chebbi (Diner & Ontbijt)"
+          ]
+        },
+        {
+          "title": "Merzouga → Todra-kloof → Dadesvallei",
+          "desc": "Westwaarts via Tinghir naar de Todra-kloof, waar de weg zich versmalt onder 300 meter hoge canyonwanden, daarna verder naar de Dadesvallei voor de nacht, door een landschap van rode rotsformaties en kasbahdorpen die bekend staan als de Vallei van de Duizend Kasbahs.",
+          "stops": [
+            "Todra-kloof",
+            "Uitkijkpunten in de Dadesvallei",
+            "Overnachting in de Dadesvallei (Diner & Ontbijt)"
+          ]
+        },
+        {
+          "title": "Dadesvallei → Aït Ben Haddou → Marrakech",
+          "desc": "Verder via Ouarzazate naar de door UNESCO erkende ksar van Aït Ben Haddou, daarna oversteek van het Hoge Atlasgebergte via de Tizi n'Tichka-pas naar Marrakech.",
+          "stops": [
+            "Ouarzazate",
+            "Aït Ben Haddou (UNESCO)",
+            "Tizi n'Tichka-pas",
+            "Overnachting in Marrakech (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Een volledige dag in Marrakech",
+          "desc": "Een hele dag in de Rode Stad — de kobaltblauwe Majorelle-tuin, het gebeeldhouwde stucwerk van het Bahia-paleis, en de soeks van de medina rond Jemaa el-Fna.",
+          "stops": [
+            "Majorelle-tuin",
+            "Bahia-paleis",
+            "Medina en soeks",
+            "Overnachting in Marrakech (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Dagtocht — Atlasgebergte en Imlil",
+          "desc": "Een dag weg van de stad, de uitlopers van het Hoge Atlasgebergte in — het Berberdorp Imlil, uitgangspunt voor de Toubkal, de hoogste piek van Noord-Afrika. Een rustige wandeling door walnotenbossen en terrasdorpen, een lunch met uitzicht op de bergen, en terugkeer naar Marrakech in de avond.",
+          "stops": [
+            "Dorp Imlil",
+            "Wandeling in de uitlopers van het Hoge Atlasgebergte",
+            "Overnachting in Marrakech (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Vertrek vanuit Marrakech",
+          "desc": "Transfer naar de luchthaven van Marrakech, of zoals overeengekomen in uw bevestigde reisplan.",
+          "stops": [
+            "Einde: Marrakech"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Waarom beginnen in Tanger in plaats van Marrakech of Casablanca?",
+          "answer": "Tanger plaatst de Rif-bergen en Chefchaouen helemaal aan het begin van de reis in plaats van aan het einde, en laat u de Straat van Gibraltar en het ontmoetingspunt van twee continenten zien voordat u zuidwaarts reist — een werkelijk andere eerste indruk van Marokko dan de gebruikelijke start in Marrakech of Casablanca."
+        },
+        {
+          "question": "Omvat de Imlil-dag de beklimming van de Toubkal?",
+          "answer": "Nee — de beklimming van de Toubkal is op zichzelf een technische, meerdaagse trektocht. Dit is een rustige dagwandeling door walnotenbossen en terrasdorpen rond Imlil, met uitzicht op de bergen en een blik op het begin van het Toubkal-pad, geen poging tot beklimming."
+        },
+        {
+          "question": "Waarom wordt deze reis op offerte aangeboden en niet tegen een vaste prijs?",
+          "answer": "Een privéroute van twaalf dagen varieert per seizoen, tempo en gekozen accommodatiecategorie op een manier die een enkele hoofdprijs niet eerlijk kan weergeven. We bevestigen het werkelijke bedrag zodra we uw data, groepsgrootte en voorkeuren kennen."
+        },
+        {
+          "question": "Kan de route worden verkort of herschikt?",
+          "answer": "Ja. Dit reisplan is een startpunt — steden en regio's kunnen worden toegevoegd, weggelaten of herschikt zodra we weten wat voor u het belangrijkst is en hoeveel dagen u daadwerkelijk heeft."
+        },
+        {
+          "question": "Kan ik nu boeken en later betalen?",
+          "answer": "Ja. Het versturen van een aanvraag is gratis en verplicht u tot niets. We bevestigen eerst met u de data, het reisplan en de uiteindelijke prijs; een aanbetaling van 20% stelt daarna de boeking veilig, en de resterende 80% wordt betaald bij aankomst in Marokko."
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "Daken en een klokkentoren in Tanger, waar Afrika en Europa samenkomen."
+        },
+        {
+          "caption": "Handgemaakte manden voor een blauwe winkel in Chefchaouen."
+        },
+        {
+          "caption": "Arbeiders tussen de verfkuipen van de leerlooierij van Fez."
+        },
+        {
+          "caption": "De zonsondergang bekeken vanaf de duinen van Erg Chebbi."
+        },
+        {
+          "caption": "Een waterval onder de oranje kliffen van de Todra-kloof."
+        },
+        {
+          "caption": "Een uitkijkpunt over de Dadesvallei."
+        },
+        {
+          "caption": "De torens van de ksar van Aït Ben Haddou van boven gezien."
+        },
+        {
+          "caption": "Straatleven in de smalle steegjes van de medina van Marrakech."
+        },
+        {
+          "caption": "De Hoge-Atlasvallei rond Imlil, poort naar de Toubkal."
+        }
+      ]
+    },
+    "15-day-ultimate-morocco-grand-adventure": {
+      "name": "15 Dagen Het Ultieme Marokko Grand Adventure",
+      "description": "Onze langste en meest complete privéroute: vijftien dagen van Tanger in het noorden tot Essaouira aan de Atlantische kust, met twee volledig verschillende Sahara-woestijnregio's onderweg. Waar onze 14-daagse Grand Marokko-tour één woestijnregio en de Atlantische kust bij Agadir bestrijkt, bezoekt deze route zowel Erg Chebbi bij Merzouga als de wildere, afgelegen duinen van Erg Chigaga bij M'Hamid — een echte dubbele-woestijnroute die maar weinig Marokko-reizen aandurven — plus het noorden, de keizerlijke steden, Aït Ben Haddou, Marrakech en een volledige, rustige dag in Essaouira.",
+      "routeCaption": "Tanger → Chefchaouen → Fez → Merzouga & Erg Chebbi → Zagora & Erg Chigaga → Ouarzazate → Aït Ben Haddou → Marrakech → Essaouira.",
+      "highlights": [
+        "Tanger, waar Afrika en Europa samenkomen",
+        "Twee volledige dagen in Chefchaouen, de blauwe stad",
+        "Fez el-Bali met een officiële lokale gids",
+        "Twee woestijnregio's: Erg Chebbi bij Merzouga en Erg Chigaga nabij M'Hamid",
+        "De pre-Saharacorridor via Rissani, Alnif en Tazzarine",
+        "Aït Ben Haddou (UNESCO) en de Tizi n'Tichka-pas",
+        "Een volledige dag aan de Atlantische kust in Essaouira"
+      ],
+      "included": [
+        "Privé-voertuig met airconditioning en chauffeur-gids voor de hele route",
+        "Accommodatie voor 14 nachten, waarvan twee nachten in een woestijnkamp bij Merzouga (Erg Chebbi) en één nacht in een woestijnkamp bij Erg Chigaga",
+        "Officiële lokale gids voor de dag in de medina van Fez",
+        "4x4-transfer tussen M'Hamid en de duinen van Erg Chigaga",
+        "De woestijnervaring bij zowel Erg Chebbi als Erg Chigaga — kameelrit bij zonsondergang bij elk — indien opgenomen in de bevestigde offerte",
+        "Ophalen en afzetten bij hotel en luchthaven"
+      ],
+      "excluded": [
+        "Internationale vluchten",
+        "Lunches en drankjes",
+        "Toegangsprijzen voor monumenten en musea",
+        "Optionele activiteiten zoals 4x4-tochten, quadritten of een luchtballonvaart",
+        "Fooien en persoonlijke uitgaven",
+        "Alles wat niet in uw bevestigde offerte staat"
+      ],
+      "itineraryDays": [
+        {
+          "title": "Aankomst in Tanger",
+          "desc": "Uw privéchauffeur ontvangt u op de luchthaven van Tanger of bij de veerboothaven. Ontdek de plek waar Afrika via de Straat van Gibraltar Europa ontmoet — de kasbah, de oude medina en een uitkijkpunt over de straat — voordat u zich voor de nacht installeert.",
+          "stops": [
+            "Ophalen op luchthaven/haven",
+            "Kasbah van Tanger",
+            "Uitkijkpunt bij de Straat van Gibraltar",
+            "Overnachting in Tanger (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Tanger → Chefchaouen",
+          "desc": "Richting het zuiden naar de Rif-bergen. De blauwgetinte medina van Chefchaouen komt vroeg in de middag in zicht, met de rest van de dag vrij om te verkennen.",
+          "stops": [
+            "Rif-bergen",
+            "Medina van Chefchaouen (middag)",
+            "Overnachting in Chefchaouen (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Een volledige dag in Chefchaouen",
+          "desc": "Een hele dag op een rustig tempo — de blauwe trappen van de medina, het Uta el-Hammamplein, het kasbahmuseum en het uitkijkpunt boven de stad.",
+          "stops": [
+            "Medina van Chefchaouen",
+            "Uta el-Hammamplein",
+            "Uitkijkpunt op de heuvel",
+            "Overnachting in Chefchaouen (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Chefchaouen → Fez",
+          "desc": "Zuidwaarts door de uitlopers van de Rif naar de Romeinse ruïnes van Volubilis, daarna Meknes, voordat u in de avond in Fez aankomt.",
+          "stops": [
+            "Romeinse ruïnes van Volubilis",
+            "Meknes",
+            "Overnachting in Fez (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Begeleide dag in Fez",
+          "desc": "Een officiële lokale gids leidt u een hele dag door Fez el-Bali — de poorten van het koninklijk paleis, de Chouara-leerlooierij, Al Qarawiyyin en de soeks.",
+          "stops": [
+            "Medina van Fez el-Bali",
+            "Chouara-leerlooierij",
+            "Overnachting in Fez (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Fez → Merzouga — kameelrit bij zonsondergang",
+          "desc": "Zuidwaarts door de cederwouden van Ifrane en het Midden-Atlasgebergte, daarna via Midelt en de palmoases van de Ziz-vallei tot Merzouga. Transfer per 4x4 naar uw luxe woestijnkamp voor een kameelrit bij zonsondergang tussen de duinen van Erg Chebbi.",
+          "stops": [
+            "Ifrane en het Midden-Atlasgebergte",
+            "Ziz-vallei",
+            "Kameelrit bij zonsondergang",
+            "Overnachting in het woestijnkamp Erg Chebbi (Diner & Ontbijt)"
+          ]
+        },
+        {
+          "title": "Een volledige dag bij Erg Chebbi",
+          "desc": "Zonsopgang over de duinen, en dan een hele dag rond Merzouga — een 4x4-tocht door de wijdere woestijn, tijd met de Berbergastheren van het kamp, en opnieuw de duinen in de koelere late namiddag, voor een tweede nacht onder de sterren.",
+          "stops": [
+            "Zonsopgang over de duinen",
+            "4x4-woestijntocht",
+            "Overnachting in het woestijnkamp Erg Chebbi (Diner & Ontbijt)"
+          ]
+        },
+        {
+          "title": "Merzouga → Zagora — de pre-Saharacorridor",
+          "desc": "Een lange maar lonende rit over geasfalteerde weg, ver ten zuiden van de Atlas: via Rissani, waar werkplaatsen langs de weg de fossielen van de streek slijpen en polijsten, en de kleine woestijnstadjes Alnif en Tazzarine, voordat u in de avond Zagora en de met palmen omzoomde Draavallei bereikt. Dit is de enige lange transferdag van de hele reis — de beloning is een tweede, rustiger woestijnregio die bijna geen enkele Marokko-reis bereikt.",
+          "stops": [
+            "Fossielwerkplaatsen van Rissani",
+            "Alnif en Tazzarine",
+            "Overnachting in Zagora / Draavallei (Diner & Ontbijt)"
+          ]
+        },
+        {
+          "title": "Zagora → M'Hamid → Erg Chigaga",
+          "desc": "Een geasfalteerde weg zuidwaarts naar M'Hamid, het laatste dorp voor de open woestijn — daarna een 4x4-transfer over het zandpad naar Erg Chigaga, een wilder en afgelegener duinenveld dan Erg Chebbi, met enkele van de hoogste duinen van Marokko. Een tweede kameelrit bij zonsondergang, en een nacht in een privé-luxe woestijnkamp.",
+          "stops": [
+            "M'Hamid (einde van de geasfalteerde weg)",
+            "4x4-transfer naar de duinen",
+            "Kameelrit bij zonsondergang — Erg Chigaga",
+            "Overnachting in het woestijnkamp Erg Chigaga (Diner & Ontbijt)"
+          ]
+        },
+        {
+          "title": "Erg Chigaga → Ouarzazate",
+          "desc": "Wakker worden voor de zonsopgang over de duinen van Erg Chigaga — rustiger en verder van elke stad dan de zonsopgang bij Erg Chebbi — voor de 4x4-transfer terug naar M'Hamid en de geasfalteerde rit noordwaarts, via Zagora en de Draavallei, tot Ouarzazate.",
+          "stops": [
+            "Zonsopgang over de duinen — Erg Chigaga",
+            "4x4-transfer naar M'Hamid",
+            "Draavallei",
+            "Overnachting in Ouarzazate (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Ouarzazate → Aït Ben Haddou → Marrakech",
+          "desc": "Bezoek aan de door UNESCO erkende ksar van Aït Ben Haddou — de versterkte, van aarde gebouwde torens hebben in meer film- en televisieproducties dienstgedaan dan vrijwel elke andere locatie in Marokko — daarna oversteek van het Hoge Atlasgebergte via de Tizi n'Tichka-pas, de hoogste wegpas van Noord-Afrika, naar Marrakech.",
+          "stops": [
+            "Aït Ben Haddou (UNESCO)",
+            "Tizi n'Tichka-pas",
+            "Overnachting in Marrakech (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Een volledige dag in Marrakech",
+          "desc": "Een hele dag in de Rode Stad — de kobaltblauwe Majorelle-tuin, het gebeeldhouwde stucwerk van het Bahia-paleis, en de soeks van de medina rond Jemaa el-Fna.",
+          "stops": [
+            "Majorelle-tuin",
+            "Bahia-paleis",
+            "Medina en soeks",
+            "Overnachting in Marrakech (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Marrakech → Essaouira",
+          "desc": "Een wisseling van tempo voor de laatste etappe: westwaarts naar de Atlantische kust. De middag is vrij voor de door UNESCO erkende medina van Essaouira, de muren van de Sqala du Port, en de vissershaven.",
+          "stops": [
+            "Medina van Essaouira",
+            "Sqala du Port",
+            "Overnachting in Essaouira (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Een volledige dag in Essaouira",
+          "desc": "Een hele, rustige dag aan de kust na dertien dagen op de weg — de kunstgalerieën en kruidenwinkels van de medina, het lange strand, of een bezoek aan een vrouwencoöperatie voor arganolie net buiten de stad.",
+          "stops": [
+            "Medina en strand van Essaouira",
+            "Arganolie-coöperatie (optioneel)",
+            "Overnachting in Essaouira (Ontbijt)"
+          ]
+        },
+        {
+          "title": "Essaouira → Marrakech, vertrek",
+          "desc": "De rit terug naar Marrakech voor uw thuisvlucht, of transfer zoals overeengekomen in uw bevestigde reisplan.",
+          "stops": [
+            "Einde: Marrakech"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Waarom twee verschillende woestijnregio's bezoeken?",
+          "answer": "Erg Chebbi bij Merzouga en Erg Chigaga nabij M'Hamid zijn werkelijk verschillende ervaringen — Erg Chebbi is makkelijker te bereiken en heeft de best ontwikkelde kampinfrastructuur van de regio, terwijl Erg Chigaga wilder, stiller en verder van elke stad is, met enkele van de hoogste duinen in het zuiden. De meeste Marokko-reizen bezoeken slechts één regio; deze bezoekt beide."
+        },
+        {
+          "question": "Is de rit van Merzouga naar Zagora erg lang?",
+          "answer": "Ja — met ongeveer zes tot zeven uur op geasfalteerde weg is het de enige echt lange transferdag van de reis. De route volgt de pre-Saharacorridor via Rissani, Alnif en Tazzarine, met echte stops onderweg, in plaats van een rit zonder onderbreking. Als u dit liever vermijdt, vraag ons naar een versie van deze route die slechts één woestijnregio bezoekt."
+        },
+        {
+          "question": "Wat is het verschil tussen de geasfalteerde wegen en de woestijntransfers?",
+          "answer": "Elke etappe tussen steden — inclusief de lange oversteek van Merzouga naar Zagora — verloopt over geasfalteerde weg in uw privévoertuig. Alleen het laatste stuk van M'Hamid naar de duinen van Erg Chigaga is een echte 4x4-transfer over zand, niet over geasfalteerde weg."
+        },
+        {
+          "question": "Hoe verschilt dit van de 14-daagse Grand Morocco-reis?",
+          "answer": "De 14-daagse reis begint in Marrakech, bezoekt één woestijnregio en eindigt langs de Atlantische kust bij Agadir voordat deze in Casablanca afsluit. Deze route begint in Tanger, bezoekt twee woestijnregio's — Erg Chebbi en Erg Chigaga — en eindigt met een volledige dag in Essaouira in plaats van een langer kuststuk."
+        },
+        {
+          "question": "Kan de route worden verkort of herschikt?",
+          "answer": "Ja. Dit reisplan is een startpunt — steden en regio's kunnen worden toegevoegd, weggelaten of herschikt zodra we weten wat voor u het belangrijkst is en hoeveel dagen u daadwerkelijk heeft."
+        },
+        {
+          "question": "Kan ik nu boeken en later betalen?",
+          "answer": "Ja. Het versturen van een aanvraag is gratis en verplicht u tot niets. We bevestigen eerst met u de data, het reisplan en de uiteindelijke prijs; een aanbetaling van 20% stelt daarna de boeking veilig, en de resterende 80% wordt betaald bij aankomst in Marokko."
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "Witgekalkte daken in de medina van Tanger."
+        },
+        {
+          "caption": "Blauwe treden in de medina van Chefchaouen."
+        },
+        {
+          "caption": "De verfkuipen van de leerlooierij van Fez, van boven gezien."
+        },
+        {
+          "caption": "Wandelen over de golvende duinen van Erg Chebbi tijdens het gouden uur."
+        },
+        {
+          "caption": "Een palmoase en een kasbahdorp in de Draavallei, op de weg naar Zagora."
+        },
+        {
+          "caption": "De aarden muren van de kasbah Taourirt in Ouarzazate."
+        },
+        {
+          "caption": "De versterkte ksar van Aït Ben Haddou."
+        },
+        {
+          "caption": "Een ruiter passeert een stenen poort in de medina van Marrakech."
+        },
+        {
+          "caption": "De Atlantische muren van Essaouira."
+        }
+      ]
     }
   },
   "blog": {
