@@ -34,9 +34,16 @@ function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   el.setAttribute('content', content);
 }
 
-export function LocalizedHead() {
+export function LocalizedHead({ ssrPath }: { ssrPath?: string } = {}) {
   const { lang } = useLanguage();
-  const pathname = usePathname();
+  // `ssrPath` mirrors App.tsx's own usePathname({ssrPath}) usage: undefined
+  // on the client (normal browser-reading behavior, unchanged), set only by
+  // the server-rendering entry point so this hook doesn't crash on the
+  // nonexistent `location` global in Node. This component still renders null
+  // and does all its real work in the effect below, which never runs during
+  // SSR either way — the prop exists only to keep this render-phase hook call
+  // safe, so the server and client trees stay structurally identical.
+  const pathname = usePathname({ ssrPath });
   const { rest } = parseLangPath(pathname);
 
   useEffect(() => {

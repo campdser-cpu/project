@@ -975,10 +975,10 @@ export const tours: Tour[] = [
     // MGA_THREE_DAY_ENRICHED_V1
   },
   {
-    id: "3-day-sahara-agadir", name: "3-Day Private Sahara Route from Agadir", duration: "3 Days / 2 Nights", category: "Private · Quote Only", quoteOnly: false,
+    id: "3-day-sahara-agadir", name: "3-Day Private Sahara Route from Agadir", duration: "3 Days / 2 Nights", category: "Desert & Adventure", quoteOnly: false,
     highlights: ["Agadir Atlantic coast", "Southern Morocco landscapes", "Ouarzazate / pre-Sahara", "Merzouga and Erg Chebbi", "Private onward planning"],
     price: "425", pricingTiers: { 1: 600, 2: 425, 3: 410, 4: 395, 5: 380 }, image: "/images/catalog/luxury-desert-camp-sunset-merzouga.webp",
-    description: "A private three-day Sahara planning route starting in Agadir. The Moroccan National Tourist Office confirms Agadir as a gateway toward the Sahara and documents the southern Morocco connection toward the desert. A personalised price is quoted for this route rather than published in advance; the exact total depends on your party size and the accommodation you choose, and is confirmed around your dates before booking.",
+    description: "A private three-day Sahara planning route starting in Agadir. The Moroccan National Tourist Office confirms Agadir as a gateway toward the Sahara and documents the southern Morocco connection toward the desert. Per-traveler pricing depends on your party size; the exact total is confirmed around your dates before booking.",
     routeIds: ["agadir", "ouarzazate", "merzouga", "erg-chebbi"], routeCaption: "Agadir → southern Morocco / Ouarzazate area → Merzouga & Erg Chebbi. Exact road stops, nights and final destination are confirmed in the private quote.",
     itineraryDays: [
       { day: 1, title: "Agadir → Southern Morocco → Ouarzazate area", desc: "Head inland from Agadir through southern Morocco. The day is designed around the practical road journey rather than a fabricated checklist of fixed stops.", stops: ["Agadir", "Southern Morocco", "Ouarzazate area"] },
@@ -1325,7 +1325,7 @@ export const tours: Tour[] = [
       {
         day: 2,
         title: "Marrakech for Two — Gardens, Palaces & the Souks",
-        desc: "Begin the day with a private hot air balloon drift over the Atlas at dawn, then explore the cobalt-blue Majorelle Garden and the exquisite courtyards of Bahia Palace. Wander the medina's souks together before returning to your riad for a relaxed evening.",
+        desc: "Start the day at your own pace, with an optional private hot air balloon drift over the Atlas at dawn for those who'd like to add it. Later, explore the cobalt-blue Majorelle Garden and the exquisite courtyards of Bahia Palace, then wander the medina's souks together before returning to your riad for a relaxed evening.",
         stops: ["Hot air balloon at dawn (optional)", "Majorelle Garden", "Bahia Palace", "Medina & souks", "Overnight: Marrakech"],
         stopDetails: [
           { title: "Hot air balloon (optional)", time: "Dawn", desc: "A private hot air balloon drift over the Atlas." },
@@ -1948,7 +1948,7 @@ export const tours: Tour[] = [
   image: "/images/curated/hassan-ii-mosque-ornate-bronze-door-casablanca.webp",
   routeIds: ["casablanca", "rabat", "chefchaouen", "meknes", "fes"],
   routeCaption: "Casablanca → Rabat → Asilah → Chefchaouen → Meknès & Volubilis → Fes.",
-  description: "A relaxed private route from Casablanca to Fes along Morocco's Atlantic and northern highlights, with a gentler pace than a shorter circuit. It follows the coast past Rabat to the walled medina of Asilah, turns inland to the Blue City of Chefchaouen, and continues through imperial Meknès and the Roman site of Volubilis to finish in Fes. The itinerary is confirmed around your dates on a basis. A personalised price is quoted for this route rather than published in advance; the exact total depends on your party size and the accommodation you choose, and is confirmed around your dates before booking.",
+  description: "A relaxed private route from Casablanca to Fes along Morocco's Atlantic and northern highlights, with a gentler pace than a shorter circuit. It follows the coast past Rabat to the walled medina of Asilah, turns inland to the Blue City of Chefchaouen, and continues through imperial Meknès and the Roman site of Volubilis to finish in Fes. A personalised price is quoted for this route rather than published in advance; the exact total depends on your party size and the accommodation you choose, and is confirmed around your dates before booking.",
   itineraryDays: [
     { day: 1, title: "Casablanca → Rabat → Asilah", desc: "Admire the Hassan II Mosque and Casablanca's seafront, stop in Rabat for the Udayas Kasbah and Hassan Tower, then continue up the coast to the whitewashed medina of Asilah for the night.", stops: ["Hassan II Mosque", "Rabat", "Asilah", "Overnight: Asilah"],
       stopDetails: [
@@ -2010,7 +2010,7 @@ export const tours: Tour[] = [
   image: "/images/tours/camel-trek-sunset-erg-chebbi.webp",
   routeIds: ["casablanca", "fes", "ifrane", "merzouga", "erg-chebbi", "meknes"],
   routeCaption: "Casablanca → Fes → Meknès & Volubilis → Middle Atlas → Merzouga & Erg Chebbi → Fes.",
-  description: "A private route from Casablanca east to Fes and then south into the Sahara, with a night in the dunes at Erg Chebbi before returning to Fes. It pairs the imperial cities and the Roman site of Volubilis with the cedar forests of the Middle Atlas, the palm-filled Ziz Valley and a sunset camel trek in Merzouga. Offered on a basis with details confirmed around your dates. A personalised price is quoted for this route rather than published in advance; the exact total depends on your party size and the accommodation you choose, and is confirmed around your dates before booking.",
+  description: "A private route from Casablanca east to Fes and then south into the Sahara, with a night in the dunes at Erg Chebbi before returning to Fes. It pairs the imperial cities and the Roman site of Volubilis with the cedar forests of the Middle Atlas, the palm-filled Ziz Valley and a sunset camel trek in Merzouga. A personalised price is quoted for this route rather than published in advance; the exact total depends on your party size and the accommodation you choose, and is confirmed around your dates before booking.",
   itineraryDays: [
     { day: 1, title: "Casablanca → Meknès → Volubilis → Fes", desc: "Leave Casablanca after the Hassan II Mosque, visit imperial Meknès and the Roman ruins of Volubilis, and arrive in Fes for the night.", stops: ["Hassan II Mosque", "Meknès", "Volubilis", "Overnight: Fes"],
       stopDetails: [
@@ -2076,7 +2076,7 @@ export const tours: Tour[] = [
   image: "/images/curated/hassan-ii-mosque-exterior-arches-golden-hour-casablanca.webp",
   routeIds: ["casablanca", "rabat", "chefchaouen", "fes", "ifrane", "merzouga", "erg-chebbi", "todra-gorge", "dades-valley", "ait-ben-haddou", "marrakech"],
   routeCaption: "Casablanca → Rabat → Chefchaouen → Fes → Middle Atlas → Merzouga → Dades & Todra → Marrakech → Casablanca. A complete loop of northern and southern Morocco.",
-  description: "A private eight-day loop beginning and ending in Casablanca that takes in the imperial cities, the Blue City, the Sahara and the Red City. Highlights include Rabat, Chefchaouen, a guided day in Fes, a night in the dunes at Erg Chebbi, the Todra and Dades gorges, the Aït Ben Haddou ksar and the bustle of Marrakech. This grand itinerary is offered on a basis, with every night and inclusion confirmed around your dates. A personalised price is quoted for this route rather than published in advance; the exact total depends on your party size and the accommodation you choose, and is confirmed around your dates before booking.",
+  description: "A private eight-day loop beginning and ending in Casablanca that takes in the imperial cities, the Blue City, the Sahara and the Red City. Highlights include Rabat, Chefchaouen, a guided day in Fes, a night in the dunes at Erg Chebbi, the Todra and Dades gorges, the Aït Ben Haddou ksar and the bustle of Marrakech. A personalised price is quoted for this route rather than published in advance; the exact total depends on your party size and the accommodation you choose, and is confirmed around your dates before booking.",
   itineraryDays: [
     { day: 1, title: "Casablanca Airport → Rabat → Chefchaouen", desc: "Your driver meets you at Casablanca airport, then the route takes in the Hassan II Mosque before continuing via Rabat's Atlantic kasbah and Hassan Tower to the blue-washed streets of Chefchaouen for the night.", stops: ["Airport pickup", "Hassan II Mosque", "Rabat", "Chefchaouen", "Overnight: Chefchaouen"],
       stopDetails: [
@@ -2223,7 +2223,7 @@ export const tours: Tour[] = [
   image: "/images/dest/dades-valley.webp",
   routeIds: ["fes", "ifrane", "merzouga", "erg-chebbi", "todra-gorge", "dades-valley", "ait-ben-haddou", "marrakech"],
   routeCaption: "Fes → Ifrane → Middle Atlas → Merzouga → Todra & Dades → Aït Ben Haddou → Marrakech. A one-way route from Fes to the Red City.",
-  description: "A private one-way journey that links Fes and Marrakech across the very best of the south. It drops through the cedar-fringed Middle Atlas to the dunes of Erg Chebbi for a night in the desert, then traces the Todra and Dades gorges and crosses the High Atlas past Aït Ben Haddou to finish in Marrakech. Offered on a basis, with details confirmed around your dates. A personalised price is quoted for this route rather than published in advance; the exact total depends on your party size and the accommodation you choose, and is confirmed around your dates before booking.",
+  description: "A private one-way journey that links Fes and Marrakech across the very best of the south. It drops through the cedar-fringed Middle Atlas to the dunes of Erg Chebbi for a night in the desert, then traces the Todra and Dades gorges and crosses the High Atlas past Aït Ben Haddou to finish in Marrakech. A personalised price is quoted for this route rather than published in advance; the exact total depends on your party size and the accommodation you choose, and is confirmed around your dates before booking.",
   itineraryDays: [
     { day: 1, title: "Fes → Ifrane → Middle Atlas → Ziz Valley → Merzouga", desc: "Travel south through Ifrane and the cedar forests of the Middle Atlas, follow the oases of the Ziz Valley, and arrive in Merzouga for the night.", stops: ["Ifrane", "Middle Atlas cedar forest", "Ziz Valley", "Overnight: Merzouga"],
       stopDetails: [
@@ -2370,7 +2370,7 @@ export const tours: Tour[] = [
   image: "/images/tours/ait-ben-haddou-rooftop-view.webp",
   routeIds: ["agadir", "ouarzazate", "ait-ben-haddou", "marrakech"],
   routeCaption: "Agadir → Taroudant → Ouarzazate → Aït Ben Haddou → Marrakech.",
-  description: "A private route linking coastal Agadir with Marrakech across the Anti-Atlas and High Atlas. It passes the walled souks of Taroudant, the saffron fields of Taliouine, the kasbah country of Ouarzazate and the famous ksar of Aït Ben Haddou, with two nights left to enjoy Marrakech. Offered on a basis, with details confirmed around your dates. A personalised price is quoted for this route rather than published in advance; the exact total depends on your party size and the accommodation you choose, and is confirmed around your dates before booking.",
+  description: "A private route linking coastal Agadir with Marrakech across the Anti-Atlas and High Atlas. It passes the walled souks of Taroudant, the saffron fields of Taliouine, the kasbah country of Ouarzazate and the famous ksar of Aït Ben Haddou, with two nights left to enjoy Marrakech. A personalised price is quoted for this route rather than published in advance; the exact total depends on your party size and the accommodation you choose, and is confirmed around your dates before booking.",
   itineraryDays: [
     { day: 1, title: "Agadir → Taroudant → Taliouine → Ouarzazate", desc: "Depart Agadir through the Souss plains to Taroudant's ramparts and crafts market, climb the saffron terraces of Taliouine and cross the Anti-Atlas to Ouarzazate for the night.", stops: ["Taroudant", "Taliouine", "Anti-Atlas", "Overnight: Ouarzazate"],
       stopDetails: [
@@ -2425,7 +2425,7 @@ export const tours: Tour[] = [
   image: "/images/catalog/berber-camel-guide-sahara-merzouga.webp",
   routeIds: ["agadir", "ouarzazate", "ait-ben-haddou", "dades-valley", "todra-gorge", "merzouga", "marrakech"],
   routeCaption: "Agadir → Taroudant → Ouarzazate → Aït Ben Haddou → Dades & Todra → Merzouga → Marrakech.",
-  description: "A private one-way route from the Agadir coast to Marrakech across the kasbah country and the Sahara. It crosses Taroudant and the saffron terraces of Taliouine, explores Ouarzazate and Aït Ben Haddou, threads the Dades and Todra gorges, and spends a sunset with a camel trek and a desert-camp night at Erg Chebbi before finishing in Marrakech. Offered on a basis, with details confirmed around your dates. A personalised price is quoted for this route rather than published in advance; the exact total depends on your party size and the accommodation you choose, and is confirmed around your dates before booking.",
+  description: "A private one-way route from the Agadir coast to Marrakech across the kasbah country and the Sahara. It crosses Taroudant and the saffron terraces of Taliouine, explores Ouarzazate and Aït Ben Haddou, threads the Dades and Todra gorges, and spends a sunset with a camel trek and a desert-camp night at Erg Chebbi before finishing in Marrakech. A personalised price is quoted for this route rather than published in advance; the exact total depends on your party size and the accommodation you choose, and is confirmed around your dates before booking.",
   itineraryDays: [
     { day: 1, title: "Agadir → Taroudant → Taliouine → Ouarzazate", desc: "Head inland through the Souss plains, stop at the walled souk city of Taroudant and the saffron fields of Taliouine, then cross the Anti-Atlas to Ouarzazate for the night.", stops: ["Taroudant", "Taliouine", "Anti-Atlas", "Overnight: Ouarzazate"],
       stopDetails: [

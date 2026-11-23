@@ -232,6 +232,9 @@ export type TranslationSet = {
   error_not_found: string;
   error_not_found_sub: string;
   error_go_home: string;
+  error_boundary_heading: string;
+  error_boundary_message: string;
+  error_boundary_reload: string;
   // ── Units ─────────────────────────────────────────────────────────────────
   days: string;
   nights: string;

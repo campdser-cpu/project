@@ -7,7 +7,13 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { languages, type Lang } from '@/i18n/index';
 
-export const RAW_BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Optional chaining + fallback: `import.meta.env` only exists under Vite's
+// own transform (client and SSR builds alike) — it is `undefined` when this
+// module is imported directly via `tsx` (the deterministic test runner,
+// scripts/prerender.ts's own toolchain). The fallback ('/') matches Vite's
+// own default `base` value exactly, so this changes nothing for either real
+// build; it only makes this file importable from plain-tsx regression tests.
+export const RAW_BASE = (import.meta.env?.BASE_URL ?? '/').replace(/\/$/, '');
 const CODES = languages.map((l) => l.code) as string[];
 const STORAGE_KEY = 'mga_lang';
 
@@ -87,6 +93,22 @@ export function langHref(lang: Lang, rest: string, search = '', hash = ''): stri
   const clean = rest === '/' ? '' : rest;
   const safe = clean && clean.startsWith('/') ? clean : clean ? '/' + clean : '';
   return `${RAW_BASE}/${lang}${safe}${search}${hash}`;
+}
+
+// wouter's own <Link href="/"> computes `router.base + targetPath`, which
+// for the home route gives `${base}/` (trailing slash) — but this site's one
+// real, established convention for a locale's homepage URL has NO trailing
+// slash (confirmed directly against the live prerendered output's own
+// canonical/hreflang tags, and matched by langHref()'s home special-case
+// above: `rest === '/' ? '' : rest`). Passed as wouter's `Router hrefs` prop,
+// this makes every <Link> site-wide agree with that convention up front,
+// instead of relying on LanguageContext's mount-time anchor-rewrite effect to
+// silently correct the mismatch after the fact — which is what produced a
+// real hydration-mismatch warning under real SSR (the effect's correction
+// happens too, so what React's consistency check briefly observes is
+// wouter's own "/en/" being overwritten to "/en").
+export function normalizeHomeHref(href: string, homeBase: string): string {
+  return href === `${homeBase}/` ? homeBase : href;
 }
 
 export function localizeInternalHref(href: string, lang: Lang): string {

@@ -158,6 +158,7 @@ export default function DestinationDetail() {
             width={1200}
             height={675}
             decoding="async"
+            fetchPriority="high"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/50 mix-blend-multiply" />

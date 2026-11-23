@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Link } from 'wouter';
 import { Home, ChevronRight } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -34,29 +35,43 @@ export function TourBreadcrumbs({ items }: TourBreadcrumbsProps) {
       <BreadcrumbList className="[&>li]:text-white/85">
         {all.map((crumb, i) => {
           const isLast = i === all.length - 1;
+          // BreadcrumbItem and BreadcrumbSeparator each render their own <li>
+          // (see ../ui/breadcrumb.tsx) — both must be siblings directly under
+          // BreadcrumbList's <ol>, never one nested inside the other.
+          // Nesting BreadcrumbSeparator inside BreadcrumbItem (as this used
+          // to do) produces <li><li>...</li></li>, which is invalid HTML:
+          // browsers silently repair it during parsing by hoisting the inner
+          // <li> out to become a sibling, which is why this was never
+          // visibly broken, but it is a real structural difference from
+          // what React actually rendered — exactly the kind of bug real SSR
+          // hydration (as opposed to createRoot's destructive replace) can
+          // catch, since it compares against the parsed DOM instead of just
+          // overwriting it.
           return (
-            <BreadcrumbItem key={`${crumb.label}-${i}`}>
-              {isLast || !crumb.href ? (
-                isLast ? (
-                  <BreadcrumbPage className="text-white/95 font-semibold">{crumb.label}</BreadcrumbPage>
+            <Fragment key={`${crumb.label}-${i}`}>
+              <BreadcrumbItem>
+                {isLast || !crumb.href ? (
+                  isLast ? (
+                    <BreadcrumbPage className="text-white/95 font-semibold">{crumb.label}</BreadcrumbPage>
+                  ) : (
+                    <span className={LINK_CLASS}>
+                      {i === 0 ? <Home className="w-3.5 h-3.5" aria-hidden="true" /> : null}
+                      {crumb.label}
+                    </span>
+                  )
                 ) : (
-                  <span className={LINK_CLASS}>
+                  <Link href={crumb.href} className={LINK_CLASS}>
                     {i === 0 ? <Home className="w-3.5 h-3.5" aria-hidden="true" /> : null}
                     {crumb.label}
-                  </span>
-                )
-              ) : (
-                <Link href={crumb.href} className={LINK_CLASS}>
-                  {i === 0 ? <Home className="w-3.5 h-3.5" aria-hidden="true" /> : null}
-                  {crumb.label}
-                </Link>
-              )}
+                  </Link>
+                )}
+              </BreadcrumbItem>
               {!isLast && (
                 <BreadcrumbSeparator>
                   <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </BreadcrumbSeparator>
               )}
-            </BreadcrumbItem>
+            </Fragment>
           );
         })}
       </BreadcrumbList>
