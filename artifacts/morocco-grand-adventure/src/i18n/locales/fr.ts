@@ -349,6 +349,8 @@ export default {
   sticky_custom_trip: "Voyage sur mesure",
   sticky_whatsapp: "WhatsApp",
   sticky_call_now: "Appeler maintenant",
+  sticky_email: "E-mail",
+  email_inquiry_subject: "Demande de voyage au Maroc",
   wa_book_now: "Réserver maintenant",
   wa_msg_home: "Bonjour Morocco Grand Adventure ! Je souhaite voyager au Maroc. Pourriez-vous m'aider à organiser un circuit privé ?",
   wa_msg_contact: "Bonjour Morocco Grand Adventure ! Je souhaite entrer en contact avec votre équipe au sujet d'un voyage au Maroc. Pourriez-vous m'aider ?",

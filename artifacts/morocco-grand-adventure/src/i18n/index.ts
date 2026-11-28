@@ -362,7 +362,12 @@ export type TranslationSet = {
   sticky_custom_trip: string;
   sticky_whatsapp: string;
   sticky_call_now: string;
+  sticky_email: string;
   wa_book_now: string;
+  // Mailto subject for the sticky bar's Email button — the real tour/page
+  // name (when known) is appended at runtime, the same way the WhatsApp
+  // message names it; see StickyBookingCTA.tsx.
+  email_inquiry_subject: string;
   // ── Contextual WhatsApp inquiry messages ──────────────────────────────────
   // {url} is always the exact absolute page URL the visitor is on;
   // {tour}/{name} are the real tour/page name — substituted at runtime by

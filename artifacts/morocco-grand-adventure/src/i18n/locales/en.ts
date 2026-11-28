@@ -556,6 +556,8 @@ export default {
     sticky_custom_trip: "Custom Trip",
     sticky_whatsapp: "WhatsApp",
     sticky_call_now: "Call Now",
+    sticky_email: "Email",
+    email_inquiry_subject: "Morocco Trip Inquiry",
     wa_book_now: "Book Now",
     wa_msg_home: "Hello Morocco Grand Adventure! I am interested in travelling to Morocco. Could you please help me plan a private tour?",
     wa_msg_contact: "Hello Morocco Grand Adventure! I would like to get in touch with your team regarding a Morocco trip. Could you please assist me?",
