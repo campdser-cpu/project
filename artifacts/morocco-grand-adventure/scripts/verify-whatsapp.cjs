@@ -131,7 +131,7 @@ chk(waBtn.includes('contactInfo.whatsapp') && waBtn.includes('encodeURIComponent
 
 // 7. Functional check: encoding `base?text=<contextual>` round-trips to the intended message.
 function waLink(msg) {
-  return `https://wa.me/212699846818?text=${encodeURIComponent(msg)}`;
+  return `https://wa.me/212635066234?text=${encodeURIComponent(msg)}`;
 }
 const sample =
   'New Bespoke Journey Request\n\nBasics:\n- Route: Casablanca to Marrakech\n' +
@@ -139,7 +139,7 @@ const sample =
   'Casablanca, Rabat, Merzouga, Erg Chebbi, Todra Gorge';
 const built = waLink(sample);
 const decoded = decodeURIComponent(built.split('?text=')[1]);
-chk(built.includes('wa.me/212699846818?text='), 'functional: base is a number deep link');
+chk(built.includes('wa.me/212635066234?text='), 'functional: base is a number deep link');
 chk(decoded.includes('Route: Casablanca to Marrakech'), 'functional: message preserves route');
 chk(decoded.includes('Travelers: 8'), 'functional: message preserves travelers');
 chk(decoded.includes('Todra Gorge'), 'functional: message preserves destinations');

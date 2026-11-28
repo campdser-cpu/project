@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { CheckCircle2, ChevronRight, MapPin, Route, Compass, FileText } from 'lucide-react';
 import { Layout } from './layout/Layout';
 import { contactInfo, destinations, tours } from '@/data/content';
@@ -8,6 +8,7 @@ import { SiWhatsapp } from 'react-icons/si';
 import { StructuredData, buildBreadcrumb } from './seo/StructuredData';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { trackEvent } from '@/lib/analytics';
+import { contextualWhatsAppMessage } from './ui/WhatsAppButton';
 
 export type ExperiencePageProps = {
   id: string;
@@ -38,7 +39,9 @@ export function ExperiencePage({
   ctaLink = "/contact",
   trustBadges = [],
 }: ExperiencePageProps) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const [location] = useLocation();
+  const whatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, lang, t, { pageName: title }))}`;
   const resolvedCtaText = ctaText ?? t('exp_book_experience');
   const finalCtaLink = ctaLink;
   const bottomCtaLink = id === 'day-trips' ? '/build-your-day-trip' : '/trip-builder';
@@ -84,7 +87,7 @@ export function ExperiencePage({
                 {resolvedCtaText}
               </Link>
               <a
-                href={contactInfo.whatsapp}
+                href={whatsappHref}
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => trackEvent('whatsapp_click', { source_page: id, placement: 'hero' })}
@@ -172,7 +175,7 @@ export function ExperiencePage({
               {bottomCtaText}
             </Link>
             <a
-              href={contactInfo.whatsapp}
+              href={whatsappHref}
               target="_blank"
               rel="noreferrer"
               onClick={() => trackEvent('whatsapp_click', { source_page: id, placement: 'bottom' })}

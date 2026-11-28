@@ -145,14 +145,14 @@ export function Layout({ children }: LayoutProps) {
         {t('layout_skip_content')}
       </a>
       <header>
-        <Navbar />
+        <Navbar whatsAppContext={whatsAppContext} />
       </header>
       <main id="main-content" className="flex-grow flex flex-col relative" tabIndex={-1}>{children}</main>
       {destinationMatch && <TopicalLinks destinationId={destinationMatch[1]} />}
       {tourMatch && <TopicalLinks tourId={tourMatch[1]} />}
       {isDestinationsHub && <TopicalLinks context="destinations-hub" />}
       {isTripBuilder && <TopicalLinks context="trip-builder" />}
-      <Footer />
+      <Footer whatsAppContext={whatsAppContext} />
       {idle && <WhatsAppButton tour={whatsAppContext?.tour} destination={whatsAppContext?.destination} />}
       {idle && <Suspense fallback={null}><ConciergeChat /></Suspense>}
       <ScrollToTop />

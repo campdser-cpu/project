@@ -17,7 +17,7 @@
 // are described as locations/scenes.
 // ─────────────────────────────────────────────────────────────────────────────
 import { useEffect, useState } from 'react';
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { Layout } from '../components/layout/Layout';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { contactInfo } from '@/data/content';
@@ -26,6 +26,7 @@ import { getLocalizedStudentTour } from '@/i18n/content';
 import { upcomingDepartures } from '@/data/student-group-departures';
 import { DepartureCalendar } from '../components/student-tours/DepartureCalendar';
 import { JoinStudentTour } from '../components/student-tours/JoinStudentTour';
+import { contextualWhatsAppMessage } from '../components/ui/WhatsAppButton';
 import { trackEvent } from '@/lib/analytics';
 import { StructuredData, buildImageObjectSchema } from '@/components/seo/StructuredData';
 
@@ -63,10 +64,9 @@ function Eyebrow({ children, onDark = false }: { children: React.ReactNode; onDa
 
 export default function StudentTours() {
   const { t, lang } = useLanguage();
+  const [location] = useLocation();
 
-  const wa = `${contactInfo.whatsapp}?text=${encodeURIComponent(
-    'Hello Morocco Grand Adventure — I would like to plan a Student Tour for a university group.',
-  )}`;
+  const wa = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, lang, t, { pageName: t('st_h1') }))}`;
 
   const subjects = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
     n: String(n).padStart(2, '0'),

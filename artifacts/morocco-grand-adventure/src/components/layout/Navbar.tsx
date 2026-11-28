@@ -9,9 +9,9 @@ import { getLocalizedDestinations } from '@/i18n/content';
 import { useLanguage, languages } from '@/contexts/LanguageContext';
 import { parseLangPath, langHref } from '@/lib/i18n-routing';
 import { fmtTemplate } from '../tours/intl';
-import { contextualWhatsAppMessage } from '../ui/WhatsAppButton';
+import { contextualWhatsAppMessage, type WhatsAppButtonContext } from '../ui/WhatsAppButton';
 
-export function Navbar() {
+export function Navbar({ whatsAppContext }: { whatsAppContext?: WhatsAppButtonContext } = {}) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [destOpen, setDestOpen] = useState(false);
@@ -26,7 +26,7 @@ export function Navbar() {
   // WhatsAppButton already use, so the nav bar's "Book via WhatsApp" opens a
   // page-relevant chat instead of a blank one — it previously carried no
   // ?text= at all, unlike every other WhatsApp CTA on the site.
-  const navWhatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location))}`;
+  const navWhatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, lang, t, whatsAppContext))}`;
   const currentLang = languages.find((l) => l.code === lang) ?? languages[0];
   const destinations = getLocalizedDestinations(lang);
 

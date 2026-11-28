@@ -18,6 +18,7 @@ import { catalogImage } from '@/data/imageCatalog';
 import { SOURCES } from '@/data/sources';
 import NotFound from '@/pages/not-found';
 import { ChevronRight } from 'lucide-react';
+import { contextualWhatsAppMessage } from '@/components/ui/WhatsAppButton';
 
 function pagePath(page: HubPage): string {
   if (page.kind === 'merzouga') return `/merzouga-guide/${page.slug}`;
@@ -72,6 +73,7 @@ export function TravelInfoTopic() {
 // ── Shared renderer ──────────────────────────────────────────────────────────
 export function SeoHubPage({ page }: { page: HubPage }) {
     const { lang, t } = useLanguage();
+  const whatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(pagePath(page), lang, t, { pageName: page.title }))}`;
   const tours = getLocalizedTours(lang);
   const destinations = getLocalizedDestinations(lang);
   const guideTitle = (s: string) => getLocalizedGuide(s, lang)?.title ?? ALL_HUB_PAGES.find((p) => p.slug === s)?.title ?? s;
@@ -423,7 +425,7 @@ export function SeoHubPage({ page }: { page: HubPage }) {
                 {t('guide_cta_build')}
               </Link>
               <a
-                href={contactInfo.whatsapp}
+                href={whatsappHref}
                 target="_blank"
                 rel="noreferrer"
                 className="bg-[#25D366] text-[#0d2b1d] px-8 py-4 rounded-full font-bold flex items-center gap-2 hover:bg-[#1fb959] transition-all"

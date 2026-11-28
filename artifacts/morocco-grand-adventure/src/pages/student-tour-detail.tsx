@@ -696,7 +696,7 @@ export default function StudentTourDetail() {
               </Link>
             </div>
             <div className="mx-auto mt-8 max-w-md rounded-2xl bg-white p-6 text-left shadow-xl">
-              <TourInquiryForm tourName={tour.title} lang={lang} t={t} />
+              <TourInquiryForm tourName={tour.title} tourSlug={tour.slug} lang={lang} t={t} />
             </div>
           </div>
         </section>

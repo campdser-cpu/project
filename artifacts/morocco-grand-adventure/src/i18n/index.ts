@@ -363,6 +363,16 @@ export type TranslationSet = {
   sticky_whatsapp: string;
   sticky_call_now: string;
   wa_book_now: string;
+  // ── Contextual WhatsApp inquiry messages ──────────────────────────────────
+  // {url} is always the exact absolute page URL the visitor is on;
+  // {tour}/{name} are the real tour/page name — substituted at runtime by
+  // buildContextualWhatsAppMessage() in components/ui/WhatsAppButton.tsx via
+  // plain string replace (no i18n templating dependency).
+  wa_msg_home: string;
+  wa_msg_contact: string;
+  wa_msg_tour: string;
+  wa_msg_page: string;
+  wa_msg_generic: string;
   layout_skip_content: string;
   app_loading: string;
   // ── FAQ page ──────────────────────────────────────────────────────────────

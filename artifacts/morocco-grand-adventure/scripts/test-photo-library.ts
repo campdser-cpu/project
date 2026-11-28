@@ -60,7 +60,7 @@ assert.ok(tb.includes('Day-by-day itinerary'), 'trip-builder must carry the gene
 // 6. Functional round-trip: the WhatsApp message survives URL encoding.
 const sample =
   'New Bespoke Journey Request\n\n- Route: Casablanca to Marrakech\n- Travelers: 4\n- Interests: Sahara & camels';
-const built = `https://wa.me/212699846818?text=${encodeURIComponent(sample)}`;
+const built = `https://wa.me/212635066234?text=${encodeURIComponent(sample)}`;
 const decoded = decodeURIComponent(built.split('?text=')[1]);
 assert.ok(decoded.includes('Route: Casablanca to Marrakech'));
 assert.ok(decoded.includes('Interests: Sahara & camels'), 'values containing & must survive encoding');

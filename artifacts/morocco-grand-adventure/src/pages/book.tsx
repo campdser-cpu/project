@@ -7,6 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { BOOK_COPY } from '@/data/book-copy';
 import { HowBookingWorks } from '../components/tours/HowBookingWorks';
 import { useNumberField } from '@/hooks/use-number-field';
+import { absolutePageUrl } from '@/components/ui/WhatsAppButton';
 
 
 export default function Book() {
@@ -42,9 +43,10 @@ export default function Book() {
       `Tour / experience: ${trip || 'To be discussed'}`,
       ...(rooms ? [`Room arrangement: ${rooms}`] : []),
       `Message: ${message || 'None'}`,
+      `Page: ${absolutePageUrl(lang, '/book')}`,
     ].join('\n');
     return `${contactInfo.whatsapp}?text=${encodeURIComponent(text)}`;
-  }, [name, email, phone, date, travelers, trip, rooms, message]);
+  }, [name, email, phone, date, travelers, trip, rooms, message, lang]);
 
   async function submit(event: FormEvent) {
     event.preventDefault();

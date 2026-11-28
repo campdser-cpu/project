@@ -19,6 +19,7 @@ import { CheckCircle2, Mail } from 'lucide-react';
 import { SiWhatsapp } from 'react-icons/si';
 import { BOOK_COPY } from '@/data/book-copy';
 import { waPromoLink } from '@/lib/promo';
+import { absolutePageUrl } from '@/components/ui/WhatsAppButton';
 import { useNumberField } from '@/hooks/use-number-field';
 
 /** Same resolution order as the contact page: an env override, else same-origin /api. */
@@ -26,6 +27,8 @@ const API_BASE = (typeof import.meta !== 'undefined' && import.meta.env.VITE_API
 
 type Props = {
   tourName: string;
+  /** Used to link the exact tour page in the WhatsApp message; omitted if unknown. */
+  tourSlug?: string;
   lang: string;
   /** Carried over from the booking panel so nothing is typed twice. */
   travelDate?: string;
@@ -39,7 +42,7 @@ type Status = 'idle' | 'sending' | 'success' | 'error';
 const inputClass =
   'w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15';
 
-export function TourInquiryForm({ tourName, lang, travelDate = '', travelers: party = 2, t, className }: Props) {
+export function TourInquiryForm({ tourName, tourSlug, lang, travelDate = '', travelers: party = 2, t, className }: Props) {
   const c = BOOK_COPY[lang] ?? BOOK_COPY.en;
   const [open, setOpen] = useState(false);
   const [name, setName] = useState('');
@@ -63,6 +66,7 @@ export function TourInquiryForm({ tourName, lang, travelDate = '', travelers: pa
     `${c.name}: ${name || '—'}`,
     `${c.email}: ${email || '—'}`,
     `${c.message}: ${message || '—'}`,
+    ...(tourSlug ? [`Page: ${absolutePageUrl(lang, `/student-tours/${tourSlug}`)}`] : []),
   ].join('\n');
   const whatsappHref = waPromoLink(`${tourName}\n\n${summary}`);
 

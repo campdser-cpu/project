@@ -557,6 +557,11 @@ export default {
     sticky_whatsapp: "WhatsApp",
     sticky_call_now: "Call Now",
     wa_book_now: "Book Now",
+    wa_msg_home: "Hello Morocco Grand Adventure! I am interested in travelling to Morocco. Could you please help me plan a private tour?",
+    wa_msg_contact: "Hello Morocco Grand Adventure! I would like to get in touch with your team regarding a Morocco trip. Could you please assist me?",
+    wa_msg_tour: "Hello Morocco Grand Adventure! I am interested in your {tour} tour. I would love to receive more information about the itinerary, availability and price. Here is the tour I am viewing: {url}",
+    wa_msg_page: "Hello Morocco Grand Adventure! I am interested in {name}. Could you please provide more information about this experience, availability and price? Here is the page: {url}",
+    wa_msg_generic: "Hello Morocco Grand Adventure! I am interested in your Morocco tours and experiences. Here is the page I am viewing: {url}",
     layout_skip_content: "Skip to content",
     app_loading: "Loading...",
     // ── FAQ page ──

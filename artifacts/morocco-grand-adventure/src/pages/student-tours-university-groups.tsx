@@ -9,20 +9,20 @@
 // Capacity language is deliberately non-committal: "can be considered with
 // advance planning", never a guarantee of availability.
 // ─────────────────────────────────────────────────────────────────────────────
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { Layout } from '../components/layout/Layout';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { contactInfo } from '@/data/content';
+import { contextualWhatsAppMessage } from '../components/ui/WhatsAppButton';
 
 const GOLD = '#C9A84C';
 const IMG = '/images/student-tours';
 
 export default function StudentToursUniversityGroups() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const [location] = useLocation();
 
-  const wa = `${contactInfo.whatsapp}?text=${encodeURIComponent(
-    'Hello Morocco Grand Adventure — I am coordinating a university group trip to Morocco.',
-  )}`;
+  const wa = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, lang, t, { pageName: t('ug_h1') }))}`;
 
   const bands = [1, 2, 3, 4, 5].map((n) => ({ t: t(`ug_s${n}_t`), d: t(`ug_s${n}_d`) }));
   const factors = [1, 2, 3, 4, 5, 6].map((n) => ({ t: t(`ug_f${n}_t`), d: t(`ug_f${n}_d`) }));

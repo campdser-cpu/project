@@ -1,4 +1,4 @@
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { MapPin, Sparkles, Route, Clock } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Layout } from '../layout/Layout';
@@ -18,6 +18,7 @@ import {
 } from '@/data/tour-hierarchy';
 import { SiWhatsapp } from 'react-icons/si';
 import { fmtTemplate } from './intl';
+import { contextualWhatsAppMessage } from '../ui/WhatsAppButton';
 
 const SITE_URL = 'https://www.moroccograndadventure.com';
 const FALLBACK_IMG = '/images/dest/merzouga.webp';
@@ -34,6 +35,7 @@ function durationLabelKey(days: number): string {
 
 export function TourCityHub({ hub }: { hub: CityHub }) {
   const { t, lang } = useLanguage();
+  const [location] = useLocation();
   const tours = getLocalizedTours(lang)
     .filter((tour) => TOUR_DEPARTURE_CITY[tour.id] === hub.id)
     .sort((a, b) => tourDurationDays(a.duration) - tourDurationDays(b.duration));
@@ -52,6 +54,7 @@ export function TourCityHub({ hub }: { hub: CityHub }) {
 
   const cityName = t(`hub_${hub.id}_name`);
   const hubTitle = t(`hub_${hub.id}_title`);
+  const whatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, lang, t, { pageName: hubTitle }))}`;
 
   const crumbs = [
     { label: t('nav_tours'), href: '/tours' },
@@ -114,7 +117,7 @@ export function TourCityHub({ hub }: { hub: CityHub }) {
               <Sparkles className="w-4 h-4" aria-hidden="true" /> {t('nav_build_journey')}
             </Link>
             <a
-              href={contactInfo.whatsapp}
+              href={whatsappHref}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 bg-[#25D366] text-[#0d2b1d] px-6 py-3 rounded-full font-bold hover:bg-[#1fb959] transition-colors"

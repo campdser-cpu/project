@@ -35,6 +35,7 @@ import { ladderPrice } from '@/data/pricing/ladder';
 import { buildMailtoHref } from '@/lib/inquiryChannels';
 import { trackEvent } from '@/lib/analytics';
 import { useNumberField } from '@/hooks/use-number-field';
+import { absolutePageUrl } from '@/components/ui/WhatsAppButton';
 
 type Props = {
   t: (key: string) => string;
@@ -214,8 +215,9 @@ export function TailorJourney({
     if (camp) lines.push(`Desert camp: ${camp}`);
     if (pace) lines.push(`Pace: ${pace}`);
     if (notes.trim()) lines.push(`Notes: ${notes.trim()}`);
+    if (tourId) lines.push(`Page: ${absolutePageUrl(lang, `/tours/${tourId}`)}`);
     return lines.join('\n');
-  }, [tripName, date, travellers, days, style, comfort, arrangement, camp, pace, notes]);
+  }, [tripName, date, travellers, days, style, comfort, arrangement, camp, pace, notes, tourId, lang]);
 
   const whatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(summary)}`;
   // No email field is collected in this widget (kept deliberately minimal —

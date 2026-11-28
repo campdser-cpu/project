@@ -12,12 +12,13 @@
 // carries the /{lang} prefix). Prefixing them with the language again produced
 // /en/en/merzouga-guide/... and a 404 behind every "Read the guide" card.
 // ─────────────────────────────────────────────────────────────────────────────
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { SiWhatsapp } from 'react-icons/si';
 import { Layout } from '../components/layout/Layout';
 import { StructuredData, buildBreadcrumb } from '../components/seo/StructuredData';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { contactInfo } from '@/data/content';
+import { contextualWhatsAppMessage } from '../components/ui/WhatsAppButton';
 import { MERZOUGA_GUIDES, COMPARISONS } from '@/data/seoHub';
 import { localizedComparisonMeta } from '@/data/comparison-meta-i18n';
 import { getLocalizedGuide, guideOverlayExists } from '@/i18n/guides';
@@ -99,8 +100,9 @@ const STORY_LAYOUT = {
 
 export default function MerzougaGuide() {
   const { t, lang } = useLanguage();
+  const [location] = useLocation();
   const copy = useMerzougaHubCopy(lang);
-  const wa = contactInfo.whatsapp;
+  const wa = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, lang, t, { pageName: t('mg_breadcrumb') }))}`;
 
   const guide = (slug: string) => getLocalizedGuide(slug, lang) ?? MERZOUGA_GUIDES.find((p) => p.slug === slug);
   const englishOnly = (slug: string) => lang !== 'en' && !guideOverlayExists(lang, slug);

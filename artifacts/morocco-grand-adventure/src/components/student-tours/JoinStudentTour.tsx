@@ -29,6 +29,7 @@ import {
 import { contactInfo } from '@/data/content';
 import { trackEvent } from '@/lib/analytics';
 import { ContactChoiceButtons } from '@/components/ui/ContactChoiceButtons';
+import { absolutePageUrl } from '@/components/ui/WhatsAppButton';
 import type { InquiryPayload } from '@/lib/inquiryChannels';
 import {
   type StudentGroupDeparture,
@@ -112,8 +113,9 @@ export function JoinStudentTour({ open, onOpenChange, tourSlug, tourTitle, depar
       lines.push(`Remaining on arrival: ${formatMoney(breakdown.remaining, breakdown.currency)}`);
     }
     if (notes.trim()) lines.push(`Special requests: ${notes.trim()}`);
+    lines.push(`Page: ${absolutePageUrl(lang, `/student-tours/${tourSlug}`)}`);
     return lines;
-  }, [tourTitle, departure, departureId, travelers, fullName, email, whatsappNumber, nationality, university, notes, breakdown, depositPercent]);
+  }, [tourTitle, departure, departureId, travelers, fullName, email, whatsappNumber, nationality, university, notes, breakdown, depositPercent, lang, tourSlug]);
 
   // Visitor-facing, localized — what the on-screen summary step actually renders.
   const displaySummary = useMemo(() => {

@@ -13,9 +13,8 @@
 // content.ts as before, unaffected by this split.
 // ─────────────────────────────────────────────────────────────────────────────
 export const contactInfo = {
-  whatsapp: "https://wa.me/212699846818",
-  whatsappNumber: "+212 699 846 818",
-  phone: "+212 699 846 818",
+  whatsapp: "https://wa.me/212635066234",
+  whatsappNumber: "+212 635 066 234",
   instagram: "https://www.instagram.com/morocco_grand_adventure/",
   email: "moroccograndadventure@gmail.com",
   website: "https://www.moroccograndadventure.com",

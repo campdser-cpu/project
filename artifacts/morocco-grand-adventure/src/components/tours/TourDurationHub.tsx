@@ -1,4 +1,4 @@
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { Clock, Route, MapPin } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Layout } from '../layout/Layout';
@@ -9,6 +9,7 @@ import { TourCard } from './TourCard';
 import { TourBreadcrumbs } from './TourBreadcrumbs';
 import { CityHub, TOUR_DEPARTURE_CITY, tourDurationDays } from '@/data/tour-hierarchy';
 import { fmtTemplate, renderWithLinks } from './intl';
+import { contextualWhatsAppMessage } from '../ui/WhatsAppButton';
 
 type TourDurationHubProps = {
   hub: CityHub;
@@ -25,6 +26,7 @@ const FALLBACK_IMG = '/images/dest/merzouga.webp';
  */
 export function TourDurationHub({ hub, durationDays }: TourDurationHubProps) {
   const { t, lang } = useLanguage();
+  const [location] = useLocation();
   const allTours = getLocalizedTours(lang);
   const tours = allTours
     .filter((tour) => TOUR_DEPARTURE_CITY[tour.id] === hub.id && tourDurationDays(tour.duration) === durationDays)
@@ -41,6 +43,7 @@ export function TourDurationHub({ hub, durationDays }: TourDurationHubProps) {
   const cityName = t(`hub_${hub.id}_name`);
   const hubTitle = t(`hub_${hub.id}_title`);
   const crumbLabel = fmtTemplate(t('hub_dur_crumb'), { days: durationDays, city: cityName });
+  const whatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, lang, t, { pageName: crumbLabel }))}`;
   const crumbs = [
     { label: t('nav_tours'), href: '/tours' },
     { label: hubTitle, href: `/tours/from-${hub.slug}` },
@@ -228,7 +231,7 @@ export function TourDurationHub({ hub, durationDays }: TourDurationHubProps) {
               </Link>
               . {t('hub_dur_faq_questions')}{' '}
               <a
-                href={contactInfo.whatsapp}
+                href={whatsappHref}
                 target="_blank"
                 rel="noreferrer"
                 className="text-primary underline-offset-4 hover:underline"

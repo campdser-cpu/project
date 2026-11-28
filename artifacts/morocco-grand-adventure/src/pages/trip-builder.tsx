@@ -7,6 +7,7 @@ import { trackEvent } from '@/lib/analytics';
 import { buildMailtoHref } from '@/lib/inquiryChannels';
 import { categoryLabel, getLocalizedDestinations } from '@/i18n/content';
 import { fmtTemplate } from '@/components/tours/intl';
+import { absolutePageUrl } from '@/components/ui/WhatsAppButton';
 import { SiWhatsapp } from 'react-icons/si';
 import { useNumberField } from '@/hooks/use-number-field';
 import {
@@ -370,10 +371,11 @@ export default function TripBuilder() {
         if (contactCountry) lines.push(`- Country: ${contactCountry}`);
         if (contactPhone) lines.push(`- Phone/WhatsApp: ${contactPhone}`);
       }
+      lines.push('', `Page: ${absolutePageUrl(lang, '/trip-builder')}`);
       return lines;
     };
     return { whatsapp: build((s) => `*${s}*`), plain: build((s) => s) };
-  }, [t, arrival, departure, days, travelers, budget, currency, accommodation, exactDate, approxMonth, months, selectedInterests, selectedDestinations, itineraryData, localizedDestinations, contactName, contactEmail, contactCountry, contactPhone]);
+  }, [t, lang, arrival, departure, days, travelers, budget, currency, accommodation, exactDate, approxMonth, months, selectedInterests, selectedDestinations, itineraryData, localizedDestinations, contactName, contactEmail, contactCountry, contactPhone]);
 
   const whatsappLink = useMemo(() => {
     // Multi-line message built with real newlines, then URL-encoded as a

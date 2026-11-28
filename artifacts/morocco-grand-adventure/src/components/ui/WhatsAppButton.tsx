@@ -15,68 +15,64 @@ export type WhatsAppButtonContext = {
   article?: {
     title: string;
   };
+  /** Generic "this {name}" fallback for any page type that isn't a tour,
+   * destination or blog article (experience/city-hub/duration-hub/guide/
+   * student-tours pages, etc.) — the real page title, supplied by the page
+   * itself so the message names the exact thing the visitor is looking at. */
+  pageName?: string;
+  /** Fully pre-built message, used as-is (escape hatch for flows — Trip
+   * Builder, TailorJourney, booking forms — that already construct their own
+   * structured, business-specific summary). */
   message?: string;
 };
 
 /**
- * Build a contextual WhatsApp intro message based on the current route
- * so travelers get a page-relevant message instead of a generic one.
+ * The exact absolute URL of the given in-app path, in the given language —
+ * matches this site's own canonical convention (home has no trailing slash;
+ * see normalizeHomeHref in lib/i18n-routing.ts) so a pasted link always
+ * resolves to the real page.
  */
-export function defaultMessageForRoute(path: string): string {
-  const base = (msg: string) =>
-    `Hello Morocco Grand Adventure, ${msg} I'd like to travel around available dates for my group. Could you please send me the available options and details?`;
-
-  if (path === '/' || path === '') {
-    return 'Hello Morocco Grand Adventure, I’m interested in planning a Morocco trip with you. I’d like to travel around available dates for my group. Could you please send me the available options and details?';
-  }
-  if (/^\/desert-tours/.test(path)) return base('I’m interested in a Sahara desert trip.');
-  if (/^\/camel-trekking/.test(path)) return base('I’m interested in camel trekking.');
-  if (/^\/4x4-tours/.test(path)) return base('I’m interested in a 4x4 desert tour.');
-  // More specific city/duration hub first, so it doesn't fall into the
-  // generic single-tour line below (e.g. /tours/from-marrakech/3-days).
-  if (/^\/tours\/from-/.test(path)) return base('I’m interested in a private Morocco tour from this city — could you help me choose an itinerary?');
-  if (/^\/tours\/.+/.test(path)) return base('I’m interested in this tour — could you check availability for me?');
-  if (/^\/tours$/.test(path)) return base('I’m interested in a private Morocco tour — I’d like help choosing an itinerary.');
-  if (/^\/blog\/.+/.test(path)) return base('I’m interested in this Morocco itinerary from your blog.');
-  if (/^\/luxury-camp/.test(path)) return base('I’m interested in your luxury desert camp.');
-  if (/^\/marrakech-tours/.test(path)) return base('I’m interested in a Marrakech tour.');
-  if (/^\/fes-tours/.test(path)) return base('I’m interested in a Fès tour.');
-  if (/^\/agadir-tours/.test(path)) return base('I’m interested in an Agadir tour.');
-  if (/^\/casablanca-tours/.test(path)) return base('I’m interested in a Casablanca tour.');
-  if (/^\/day-trips/.test(path)) return base('I’m interested in a day trip.');
-  if (/^\/merzouga-guide/.test(path)) return base('I’m interested in a Merzouga desert trip.');
-  if (/^\/destinations\/.+/.test(path)) return base('I’m interested in this destination.');
-  if (/^\/destinations/.test(path)) return base('I’m interested in visiting Morocco.');
-  if (/^\/trip-builder/.test(path)) return base('I’d like help building a custom Morocco trip.');
-  if (/^\/about/.test(path)) return base('I’d like to learn more and plan a trip.');
-  return base('I’m interested in your Morocco tours.');
+export function absolutePageUrl(lang: string, path: string): string {
+  const base = `${contactInfo.website}/${lang}`;
+  return path === '/' || path === '' ? base : `${base}${path}`;
 }
+
+type TFunction = (key: string) => string;
 
 /**
- * Shared by WhatsAppButton and StickyBookingCTA so both the desktop floating
- * button and the mobile sticky bar say the same thing for the same page —
- * priority: explicit message → tour/destination/article context → generic
- * route-derived default. Keeping this in one place means a tour/destination
- * page is never "contextual on desktop, generic on mobile" by accident.
+ * Build a localized, contextual WhatsApp intro message so travelers get a
+ * page-relevant message (naming the real tour/page and linking back to the
+ * exact page they were on) instead of a generic one, in the language of the
+ * page they're browsing. Shared by every WhatsApp entry point on the site —
+ * priority: explicit message → tour → destination/article/page name →
+ * home/contact → generic fallback. Keeping this in one place means a tour
+ * page is never "contextual on desktop, generic on mobile" by accident, and
+ * every entry point gains new context types for free.
  */
-export function contextualWhatsAppMessage(path: string, ctx?: WhatsAppButtonContext): string {
+export function contextualWhatsAppMessage(
+  path: string,
+  lang: string,
+  t: TFunction,
+  ctx?: WhatsAppButtonContext,
+): string {
   if (ctx?.message) return ctx.message;
+  const url = absolutePageUrl(lang, path);
   if (ctx?.tour?.name) {
-    return `Hello Morocco Grand Adventure, I'm interested in ${ctx.tour.name}. I'd like to travel around available dates for my group. Could you please send me the available options and details?`;
+    return t('wa_msg_tour').replace('{tour}', ctx.tour.name).replace('{url}', url);
   }
-  if (ctx?.destination?.name) {
-    return `Hello Morocco Grand Adventure, I'm interested in a ${ctx.destination.name} desert trip. I'd like to travel around available dates for my group. Could you please send me the available options and details?`;
+  const name = ctx?.destination?.name ?? ctx?.article?.title ?? ctx?.pageName;
+  if (name) {
+    return t('wa_msg_page').replace('{name}', name).replace('{url}', url);
   }
-  if (ctx?.article?.title) {
-    return `Hello Morocco Grand Adventure, I'm interested in "${ctx.article.title}". I'd like to travel around available dates for my group. Could you please send me the available options and details?`;
-  }
-  return defaultMessageForRoute(path);
+  if (path === '/' || path === '') return t('wa_msg_home');
+  if (/^\/contact/.test(path)) return t('wa_msg_contact');
+  return t('wa_msg_generic').replace('{url}', url);
 }
 
-export function WhatsAppButton({ tour, destination, article, message }: WhatsAppButtonContext = {}) {
-  const { t } = useLanguage();
+export function WhatsAppButton({ tour, destination, article, pageName, message }: WhatsAppButtonContext = {}) {
+  const { t, lang } = useLanguage();
   const [location] = useLocation();
-  const whatsappMessage = contextualWhatsAppMessage(location, { tour, destination, article, message });
+  const whatsappMessage = contextualWhatsAppMessage(location, lang, t, { tour, destination, article, pageName, message });
 
   return (
     // Hidden below lg: on phones, StickyBookingCTA already surfaces a WhatsApp

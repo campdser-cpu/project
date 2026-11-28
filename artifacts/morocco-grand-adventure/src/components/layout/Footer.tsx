@@ -1,17 +1,17 @@
 import { Logo } from './Logo';
 import { Link, useLocation } from 'wouter';
-import { Instagram, Mail, MapPin, Phone } from 'lucide-react';
+import { Instagram, Mail, MapPin } from 'lucide-react';
 import { contactInfo } from '@/data/contactInfo';
 import { CITY_HUBS } from '@/data/tour-hierarchy';
 import { getLocalizedDestinations, getLocalizedTours } from '@/i18n/content';
 import { SiWhatsapp, SiYoutube, SiTiktok, SiFacebook, SiTripadvisor } from 'react-icons/si';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { contextualWhatsAppMessage } from '../ui/WhatsAppButton';
+import { contextualWhatsAppMessage, type WhatsAppButtonContext } from '../ui/WhatsAppButton';
 
 const AUTHORITY_DESTINATION_IDS = ['marrakech', 'fes', 'ait-ben-haddou', 'dades-valley', 'merzouga', 'erg-chebbi'];
 const AUTHORITY_TOUR_IDS = ['3-day-sahara-marrakech', '5-day-imperial-cities', '7-day-imperial-cities-sahara-escape'];
 
-export function Footer() {
+export function Footer({ whatsAppContext }: { whatsAppContext?: WhatsAppButtonContext } = {}) {
   const { t, lang } = useLanguage();
   const [location] = useLocation();
   const destinations = getLocalizedDestinations(lang);
@@ -21,7 +21,7 @@ export function Footer() {
   // Same route-aware message builder used by StickyBookingCTA, WhatsAppButton
   // and now the nav bar — the footer's WhatsApp link previously carried no
   // ?text= at all, opening a blank chat unlike every other WhatsApp CTA.
-  const footerWhatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location))}`;
+  const footerWhatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, lang, t, whatsAppContext))}`;
 
   return (
     <footer className="bg-[#102a1e] text-white pt-16 sm:pt-20 pb-10">
@@ -37,7 +37,7 @@ export function Footer() {
             <p className="text-white/70 text-sm leading-relaxed">{t('footer_tagline')}</p>
             <div className="flex items-center gap-2">
               <a href="https://www.instagram.com/morocco_grand_adventure/" target="_blank" rel="noreferrer" aria-label={t('social_follow_instagram_aria')} className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"><Instagram className="w-5 h-5" aria-hidden="true" /></a>
-              <a href={contactInfo.whatsapp} target="_blank" rel="noreferrer" aria-label={t('social_whatsapp_contact_aria')} className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"><SiWhatsapp className="w-5 h-5" aria-hidden="true" /></a>
+              <a href={footerWhatsappHref} target="_blank" rel="noreferrer" aria-label={t('social_whatsapp_contact_aria')} className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"><SiWhatsapp className="w-5 h-5" aria-hidden="true" /></a>
               <a href="https://youtube.com/@moroccograndadventure" target="_blank" rel="noreferrer" aria-label={t('social_subscribe_youtube_aria')} className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"><SiYoutube className="w-5 h-5" aria-hidden="true" /></a>
               <a href="https://www.tiktok.com/@morocco.grand.adv" target="_blank" rel="noreferrer" aria-label={t('social_follow_tiktok_aria')} className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"><SiTiktok className="w-5 h-5" aria-hidden="true" /></a>
               <a href="https://www.facebook.com/share/1DFzDX72P3/" target="_blank" rel="noreferrer" aria-label={t('social_like_facebook_aria')} className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"><SiFacebook className="w-5 h-5" aria-hidden="true" /></a>
@@ -90,7 +90,6 @@ export function Footer() {
             <h3 className="font-serif text-xl font-medium mb-4 sm:mb-6 text-primary">{t('footer_contact')}</h3>
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-white/70"><MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" /><span>{t('footer_address')}<br/><a href="https://www.google.com/maps/search/?api=1&query=Morocco%20Grand%20Adventure%20Merzouga" target="_blank" rel="noreferrer" className="text-primary hover:underline text-xs mt-1 inline-block">{t('footer_view_google_maps')}</a></span></li>
-              <li className="flex items-center gap-3 text-white/70"><Phone className="w-5 h-5 text-primary shrink-0" aria-hidden="true" /><a href={`tel:${contactInfo.phone}`} className="hover:text-primary transition-colors break-all">{contactInfo.phone}</a></li>
               <li className="flex items-center gap-3 text-white/70"><SiWhatsapp className="w-5 h-5 text-primary shrink-0" aria-hidden="true" /><a href={footerWhatsappHref} target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">{t('footer_whatsapp')}</a></li>
               <li className="flex items-center gap-3 text-white/70"><Mail className="w-5 h-5 text-primary shrink-0" aria-hidden="true" /><a href={`mailto:${contactInfo.email}`} className="hover:text-primary transition-colors break-all">{contactInfo.email}</a></li>
             </ul>

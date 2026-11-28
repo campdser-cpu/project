@@ -4,6 +4,7 @@ import { Mail, MapPin } from 'lucide-react';
 import { SiWhatsapp, SiInstagram, SiYoutube, SiTiktok, SiFacebook } from 'react-icons/si';
 import { useState } from 'react';
 import { contactInfo } from '@/data/content';
+import { contextualWhatsAppMessage, absolutePageUrl } from '@/components/ui/WhatsAppButton';
 
 // The API endpoint for inquiry submissions — server-side, keeps the email
 // address off the client.  In production set VITE_API_URL (or deploy the API
@@ -11,7 +12,8 @@ import { contactInfo } from '@/data/content';
 const API_BASE = (typeof import.meta !== 'undefined' && import.meta.env.VITE_API_URL) || '/api';
 
 export default function Contact() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const contactWhatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage('/contact', lang, t))}`;
   const [isSent, setIsSent] = useState(false);
   const [isError, setIsError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -60,6 +62,7 @@ export default function Contact() {
       values.tourInterest ? `Tour/activity: ${values.tourInterest}.` : '',
       values.accommodation ? `Accommodation: ${values.accommodation}.` : '',
       values.message ? `Details: ${values.message}` : '',
+      `Page: ${absolutePageUrl(lang, '/contact')}`,
     ].filter(Boolean).join(' ');
 
     try {
@@ -105,13 +108,13 @@ export default function Contact() {
                 <h3 className="font-serif text-3xl text-foreground mb-8">{t('contact_sub')}</h3>
                 
                 <div className="space-y-8">
-                  <a href={contactInfo.whatsapp} target="_blank" rel="noreferrer" className="flex items-center gap-6 group">
+                  <a href={contactWhatsappHref} target="_blank" rel="noreferrer" className="flex items-center gap-6 group">
                     <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
                       <SiWhatsapp className="w-8 h-8" aria-hidden="true" />
                     </div>
                     <div>
                       <p className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-1">{t('contact_fastest')}</p>
-                      <p className="text-xl text-foreground font-medium group-hover:text-primary transition-colors">WhatsApp: +212 699 846 818</p>
+                      <p className="text-xl text-foreground font-medium group-hover:text-primary transition-colors">WhatsApp: {contactInfo.whatsappNumber}</p>
                     </div>
                   </a>
 

@@ -19,7 +19,7 @@ import { TripadvisorWidget } from '../components/ui/TripadvisorWidget';
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from '../components/ui/carousel';
 import { TourCard } from '../components/tours/TourCard';
 import { HowBookingWorks } from '../components/tours/HowBookingWorks';
-import { defaultMessageForRoute } from '../components/ui/WhatsAppButton';
+import { contextualWhatsAppMessage } from '../components/ui/WhatsAppButton';
 import { fmtTemplate } from '../components/tours/intl';
 import { trackEvent } from '@/lib/analytics';
 import { CITY_HUBS, TOUR_DEPARTURE_CITY, FEATURED_TOUR_IDS, SAHARA_CROSSING_TOUR_IDS, DAY_TRIP_PRODUCT_IDS, type DepartureCity } from '@/data/tour-hierarchy';
@@ -94,13 +94,16 @@ function MapSection() {
 // (HOME_TRUST_CARDS) replaces it with genuinely useful, evidence-based
 // reasons to book, per the same design-system conventions already used by
 // the "Why Choose Us" and "Where to start" sections on this page.
-type TrustCard = { titleKey: string; descKey: string; icon: LucideIcon; href: string; kind: 'internal' | 'hash' | 'external' };
+// `waMessage: true` cards compute their real href at render time (inside the
+// component, where `t`/`lang` are in scope) rather than storing a precomputed
+// string here at module scope, where no translation function exists yet.
+type TrustCard = { titleKey: string; descKey: string; icon: LucideIcon; href: string; kind: 'internal' | 'hash' | 'external'; waMessage?: boolean };
 const HOME_TRUST_CARDS: TrustCard[] = [
   { titleKey: 'home_trust_card1_title', descKey: 'home_trust_card1_desc', icon: Route, href: '/trip-builder', kind: 'internal' },
   { titleKey: 'home_trust_card2_title', descKey: 'home_trust_card2_desc', icon: MapPin, href: '/about', kind: 'internal' },
   { titleKey: 'home_trust_card3_title', descKey: 'home_trust_card3_desc', icon: Users, href: '/about', kind: 'internal' },
   { titleKey: 'home_trust_card4_title', descKey: 'home_trust_card4_desc', icon: Star, href: '#reviews', kind: 'hash' },
-  { titleKey: 'home_trust_card5_title', descKey: 'home_trust_card5_desc', icon: MessageCircle, href: `${contactInfo.whatsapp}?text=${encodeURIComponent(defaultMessageForRoute('/'))}`, kind: 'external' },
+  { titleKey: 'home_trust_card5_title', descKey: 'home_trust_card5_desc', icon: MessageCircle, href: contactInfo.whatsapp, kind: 'external', waMessage: true },
 ];
 
 // Trust signals. Each one is verifiable: the first two are counted from
@@ -884,6 +887,9 @@ export default function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-6">
             {HOME_TRUST_CARDS.map((card, index) => {
+              const href = card.waMessage
+                ? `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage('/', lang, t))}`
+                : card.href;
               const inner = (
                 <>
                   <div className="bg-primary/10 p-3 rounded-full text-primary shrink-0 w-fit">
@@ -913,10 +919,10 @@ export default function Home() {
                   transition={{ delay: index * 0.08 }}
                 >
                   {card.kind === 'internal' ? (
-                    <Link href={card.href} className={cardClass}>{inner}</Link>
+                    <Link href={href} className={cardClass}>{inner}</Link>
                   ) : (
                     <a
-                      href={card.href}
+                      href={href}
                       target={card.kind === 'external' ? '_blank' : undefined}
                       rel={card.kind === 'external' ? 'noopener noreferrer' : undefined}
                       className={cardClass}
@@ -1043,7 +1049,7 @@ export default function Home() {
                   {t('section_planner_cta')} <ChevronRight className="w-5 h-5" />
                 </Link>
                 <a
-                  href={`${contactInfo.whatsapp}?text=${encodeURIComponent(defaultMessageForRoute('/'))}`}
+                  href={`${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage('/', lang, t))}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-background border border-border text-foreground px-6 md:px-10 py-3.5 md:py-4 rounded-full font-bold tracking-wide hover:border-primary/50 hover:text-primary transition-all hover:-translate-y-1"

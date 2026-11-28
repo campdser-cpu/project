@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Phone, Calendar } from 'lucide-react';
+import { Calendar } from 'lucide-react';
 import { contactInfo } from '@/data/content';
 import { SiWhatsapp } from 'react-icons/si';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -33,7 +33,7 @@ export function StickyBookingCTA({ context }: { context?: WhatsAppButtonContext 
   // tour/destination-aware message builder as the desktop button (via the
   // optional `context` prop Layout.tsx supplies) so mobile and desktop
   // travelers land in an equally well-primed, equally specific conversation.
-  const whatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, context))}`;
+  const whatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, lang, t, context))}`;
 
   return (
     <AnimatePresence>
@@ -45,7 +45,7 @@ export function StickyBookingCTA({ context }: { context?: WhatsAppButtonContext 
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
           className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-background/95 backdrop-blur-md border-t border-border shadow-[0_-4px_20px_rgba(0,0,0,0.1)]"
         >
-          <div className="grid grid-cols-3 gap-2 p-3">
+          <div className="grid grid-cols-2 gap-2 p-3">
             <Link
               href="/contact?mode=booking"
               className="flex items-center justify-center gap-2 bg-primary text-primary-foreground px-3 py-3 rounded-xl font-bold text-xs tracking-wide"
@@ -59,12 +59,6 @@ export function StickyBookingCTA({ context }: { context?: WhatsAppButtonContext 
               className="flex items-center justify-center gap-2 bg-[#25D366] text-[#0d2b1d] px-3 py-3 rounded-xl font-bold text-xs tracking-wide"
             >
               <SiWhatsapp className="w-4 h-4 shrink-0" aria-hidden="true" /> {t('sticky_whatsapp')}
-            </a>
-            <a
-              href={`tel:${contactInfo.phone.replace(/\s/g, '')}`}
-              className="flex items-center justify-center gap-2 bg-foreground text-background px-3 py-3 rounded-xl font-bold text-xs tracking-wide"
-            >
-              <Phone className="w-4 h-4 shrink-0" /> {t('sticky_call_now')}
             </a>
           </div>
         </motion.div>
