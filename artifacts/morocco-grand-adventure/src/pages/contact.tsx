@@ -4,6 +4,7 @@ import { Mail, MapPin } from 'lucide-react';
 import { SiWhatsapp, SiInstagram, SiYoutube, SiTiktok, SiFacebook } from 'react-icons/si';
 import { useState } from 'react';
 import { contactInfo } from '@/data/content';
+import { absoluteUrl } from '@/lib/shareUrl';
 
 // The API endpoint for inquiry submissions — server-side, keeps the email
 // address off the client.  In production set VITE_API_URL (or deploy the API
@@ -11,7 +12,7 @@ import { contactInfo } from '@/data/content';
 const API_BASE = (typeof import.meta !== 'undefined' && import.meta.env.VITE_API_URL) || '/api';
 
 export default function Contact() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [isSent, setIsSent] = useState(false);
   const [isError, setIsError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -60,7 +61,7 @@ export default function Contact() {
       values.tourInterest ? `Tour/activity: ${values.tourInterest}.` : '',
       values.accommodation ? `Accommodation: ${values.accommodation}.` : '',
       values.message ? `Details: ${values.message}` : '',
-    ].filter(Boolean).join(' ');
+    ].filter(Boolean).join(' ') + `\n\nPage visited:\n${absoluteUrl(lang, '/contact')}`;
 
     try {
       const res = await fetch(`${API_BASE}/inquiry`, {

@@ -28,6 +28,7 @@ import { DepartureCalendar } from '../components/student-tours/DepartureCalendar
 import { JoinStudentTour } from '../components/student-tours/JoinStudentTour';
 import { trackEvent } from '@/lib/analytics';
 import { StructuredData, buildImageObjectSchema } from '@/components/seo/StructuredData';
+import { absoluteUrl } from '@/lib/shareUrl';
 
 const IMG = '/images/student-tours';
 
@@ -65,7 +66,7 @@ export default function StudentTours() {
   const { t, lang } = useLanguage();
 
   const wa = `${contactInfo.whatsapp}?text=${encodeURIComponent(
-    'Hello Morocco Grand Adventure — I would like to plan a Student Tour for a university group.',
+    `Hello Morocco Grand Adventure — I would like to plan a Student Tour for a university group.\n\nPage visited:\n${absoluteUrl(lang, '/student-tours')}`,
   )}`;
 
   const subjects = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({

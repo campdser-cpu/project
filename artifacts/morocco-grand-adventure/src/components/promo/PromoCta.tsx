@@ -1,5 +1,7 @@
+import { useLocation } from 'wouter';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { waPromoLink } from '@/lib/promo';
+import { absoluteUrl } from '@/lib/shareUrl';
 import { usePromoActive } from './PromoProvider';
 
 type Props = {
@@ -12,10 +14,12 @@ type Props = {
 
 /** WhatsApp call-to-action that opens a chat pre-filled with the promo message. */
 export function PromoCta({ tourName, size = 'md', full = false, className = '' }: Props) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const [location] = useLocation();
   const active = usePromoActive();
   if (!active) return null;
-  const message = tourName ? `${t('promo_wa_message')}\n\n— ${tourName}` : t('promo_wa_message');
+  const baseMessage = tourName ? `${t('promo_wa_message')}\n\n— ${tourName}` : t('promo_wa_message');
+  const message = `${baseMessage}\n\nPage visited:\n${absoluteUrl(lang, location)}`;
   return (
     <a
       href={waPromoLink(message)}

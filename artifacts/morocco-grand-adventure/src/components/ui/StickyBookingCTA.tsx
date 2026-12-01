@@ -33,7 +33,7 @@ export function StickyBookingCTA({ context }: { context?: WhatsAppButtonContext 
   // tour/destination-aware message builder as the desktop button (via the
   // optional `context` prop Layout.tsx supplies) so mobile and desktop
   // travelers land in an equally well-primed, equally specific conversation.
-  const whatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, context))}`;
+  const whatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, lang, context))}`;
 
   return (
     <AnimatePresence>

@@ -26,7 +26,7 @@ export function Navbar() {
   // WhatsAppButton already use, so the nav bar's "Book via WhatsApp" opens a
   // page-relevant chat instead of a blank one — it previously carried no
   // ?text= at all, unlike every other WhatsApp CTA on the site.
-  const navWhatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location))}`;
+  const navWhatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, lang))}`;
   const currentLang = languages.find((l) => l.code === lang) ?? languages[0];
   const destinations = getLocalizedDestinations(lang);
 

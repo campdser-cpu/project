@@ -21,6 +21,7 @@
 // rings are visible; nothing depends on hover; no animation.
 // ─────────────────────────────────────────────────────────────────────────────
 import { useId, useMemo, useState } from 'react';
+import { useLocation } from 'wouter';
 import { CalendarDays, ChevronDown, Mail, Users } from 'lucide-react';
 import { SiWhatsapp } from 'react-icons/si';
 import { contactInfo } from '@/data/content';
@@ -33,6 +34,8 @@ import {
 } from '@/data/pricing/rooms';
 import { ladderPrice } from '@/data/pricing/ladder';
 import { buildMailtoHref } from '@/lib/inquiryChannels';
+import { absoluteUrl } from '@/lib/shareUrl';
+import type { Lang } from '@/i18n';
 import { trackEvent } from '@/lib/analytics';
 import { useNumberField } from '@/hooks/use-number-field';
 
@@ -45,8 +48,8 @@ type Props = {
    * configuration — which today is every one of them — stay quote-only.
    */
   tourId?: string;
-  /** Locale, for formatting a price once one exists. */
-  lang?: string;
+  /** Locale, for formatting a price once one exists and for the page URL sent with the WhatsApp message. */
+  lang?: Lang;
   /** Localized path to the request form, e.g. /fr/book. */
   bookHref: string;
   /** Starting day count — the tour's own duration where there is one. */
@@ -158,6 +161,7 @@ export function TailorJourney({
   className = '',
 }: Props) {
   const uid = useId();
+  const [location] = useLocation();
   const [open, setOpen] = useState(false);
   const [date, setDate] = useState('');
   const [travellers, setTravellers] = useState(2);
@@ -217,7 +221,11 @@ export function TailorJourney({
     return lines.join('\n');
   }, [tripName, date, travellers, days, style, comfort, arrangement, camp, pace, notes]);
 
-  const whatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(summary)}`;
+  // The page URL is appended only to the WhatsApp message, not to `summary`
+  // itself, so the email channel below (which reuses `summary` verbatim) is
+  // unaffected.
+  const whatsappMessage = `${summary}\n\nPage visited:\n${absoluteUrl(lang, location)}`;
+  const whatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`;
   // No email field is collected in this widget (kept deliberately minimal —
   // see the file header), so a real POST /api/inquiry submission isn't
   // possible here without the sender's own address. A mailto: link is the

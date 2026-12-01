@@ -13,15 +13,16 @@ import { Link } from 'wouter';
 import { Layout } from '../components/layout/Layout';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { contactInfo } from '@/data/content';
+import { absoluteUrl } from '@/lib/shareUrl';
 
 const GOLD = '#C9A84C';
 const IMG = '/images/student-tours';
 
 export default function StudentToursUniversityGroups() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   const wa = `${contactInfo.whatsapp}?text=${encodeURIComponent(
-    'Hello Morocco Grand Adventure — I am coordinating a university group trip to Morocco.',
+    `Hello Morocco Grand Adventure — I am coordinating a university group trip to Morocco.\n\nPage visited:\n${absoluteUrl(lang, '/student-tours/university-groups')}`,
   )}`;
 
   const bands = [1, 2, 3, 4, 5].map((n) => ({ t: t(`ug_s${n}_t`), d: t(`ug_s${n}_d`) }));

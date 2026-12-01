@@ -3,6 +3,7 @@ import { useRoute, Link } from 'wouter';
 import { Layout } from '../components/layout/Layout';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { contactInfo } from '@/data/content';
+import { absoluteUrl } from '@/lib/shareUrl';
 import {
   getStudentTour,
   isLandscape,
@@ -221,7 +222,7 @@ export default function StudentTourDetail() {
   if (!tour) return <NotFound />;
 
   const wa = `${contactInfo.whatsapp}?text=${encodeURIComponent(
-    `Hello Morocco Grand Adventure, I'm a group leader interested in the ${tour.title}. I'd like to discuss dates, group size and how the itinerary could be adapted for our students.`,
+    `Hello Morocco Grand Adventure, I'm a group leader interested in the ${tour.title}. I'd like to discuss dates, group size and how the itinerary could be adapted for our students.\n\nPage visited:\n${absoluteUrl(lang, `/student-tours/${tour.slug}`)}`,
   )}`;
 
   const others = studentTours.filter((s) => s.slug !== tour.slug).map((s) => getLocalizedStudentTour(s, lang));
@@ -598,7 +599,7 @@ export default function StudentTourDetail() {
                   const seats = seatsAvailable(d);
                   const joinable = isJoinable(d);
                   const joinWa = `${contactInfo.whatsapp}?text=${encodeURIComponent(
-                    `Hello Morocco Grand Adventure, I'd like to join the ${tour.title} group departing ${d.startDate} to ${d.endDate}.`,
+                    `Hello Morocco Grand Adventure, I'd like to join the ${tour.title} group departing ${d.startDate} to ${d.endDate}.\n\nPage visited:\n${absoluteUrl(lang, `/student-tours/${tour.slug}`)}`,
                   )}`;
                   return (
                     <div key={d.id} className="border p-7" style={{ borderColor: RULE }}>

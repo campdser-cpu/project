@@ -14,12 +14,13 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { MessageSquare, X, Send, User, Bot, ArrowRight } from 'lucide-react';
 import { SiWhatsapp } from 'react-icons/si';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { tours } from '@/data/content';
 import { waPromoLink } from '@/lib/promo';
+import { absoluteUrl } from '@/lib/shareUrl';
 import { trackEvent } from '@/lib/analytics';
 
 const API_BASE = (typeof import.meta !== 'undefined' && import.meta.env.VITE_API_URL) || '/api';
@@ -38,6 +39,7 @@ type Message = {
 
 export function ConciergeChat() {
   const { t, lang } = useLanguage();
+  const [location] = useLocation();
   const prefersReducedMotion = useReducedMotion();
 
   const QUICK_REPLIES = [t('ai_quick_plan'), t('ai_quick_sahara'), t('ai_quick_honeymoon'), t('ai_quick_family')];
@@ -65,7 +67,7 @@ export function ConciergeChat() {
   };
 
   const whatsappHref = (context: string) =>
-    waPromoLink(`Hello Morocco Grand Adventure, I was chatting with your concierge about: "${context}". Could you help me with the details?`);
+    waPromoLink(`Hello Morocco Grand Adventure, I was chatting with your concierge about: "${context}". Could you help me with the details?\n\nPage visited:\n${absoluteUrl(lang, location)}`);
 
   async function handleSend(text: string) {
     const question = text.trim();

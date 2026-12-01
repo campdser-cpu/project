@@ -5,6 +5,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { contactInfo, destinations, destinationImageAlt } from '@/data/content';
 import { trackEvent } from '@/lib/analytics';
 import { buildMailtoHref } from '@/lib/inquiryChannels';
+import { absoluteUrl } from '@/lib/shareUrl';
 import { categoryLabel, getLocalizedDestinations } from '@/i18n/content';
 import { fmtTemplate } from '@/components/tours/intl';
 import { SiWhatsapp } from 'react-icons/si';
@@ -378,8 +379,11 @@ export default function TripBuilder() {
   const whatsappLink = useMemo(() => {
     // Multi-line message built with real newlines, then URL-encoded as a
     // whole (manual %0A + raw interpolation breaks on values containing & or #).
-    return `${contactInfo.whatsapp}?text=${encodeURIComponent(summaryLines.whatsapp.join('\n'))}`;
-  }, [summaryLines]);
+    // The page URL is appended only here, not in `summaryLines`, so the email
+    // channel below (which reuses summaryLines.plain) is unaffected.
+    const message = `${summaryLines.whatsapp.join('\n')}\n\nPage visited:\n${absoluteUrl(lang, '/trip-builder')}`;
+    return `${contactInfo.whatsapp}?text=${encodeURIComponent(message)}`;
+  }, [summaryLines, lang]);
 
   const emailLink = useMemo(
     () => buildMailtoHref(

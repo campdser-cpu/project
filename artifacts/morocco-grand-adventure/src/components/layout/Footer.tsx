@@ -21,7 +21,7 @@ export function Footer() {
   // Same route-aware message builder used by StickyBookingCTA, WhatsAppButton
   // and now the nav bar — the footer's WhatsApp link previously carried no
   // ?text= at all, opening a blank chat unlike every other WhatsApp CTA.
-  const footerWhatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location))}`;
+  const footerWhatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, lang))}`;
 
   return (
     <footer className="bg-[#102a1e] text-white pt-16 sm:pt-20 pb-10">

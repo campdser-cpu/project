@@ -17,6 +17,7 @@
 // "Book Now, Pay Later" promise made everywhere else on the site.
 // ─────────────────────────────────────────────────────────────────────────────
 import { useEffect, useId, useMemo, useState } from 'react';
+import { useLocation } from 'wouter';
 import { CheckCircle2, ChevronLeft } from 'lucide-react';
 import { SiWhatsapp } from 'react-icons/si';
 import {
@@ -30,6 +31,8 @@ import { contactInfo } from '@/data/content';
 import { trackEvent } from '@/lib/analytics';
 import { ContactChoiceButtons } from '@/components/ui/ContactChoiceButtons';
 import type { InquiryPayload } from '@/lib/inquiryChannels';
+import { absoluteUrl } from '@/lib/shareUrl';
+import type { Lang } from '@/i18n';
 import {
   type StudentGroupDeparture,
   seatsAvailable,
@@ -66,6 +69,7 @@ function formatMoney(amount: number, currency: string, lang?: string): string {
 
 export function JoinStudentTour({ open, onOpenChange, tourSlug, tourTitle, departures, initialDepartureId, lang, t }: Props) {
   const uid = useId();
+  const [location] = useLocation();
   const joinable = useMemo(() => departures.filter(isJoinable), [departures]);
   const [step, setStep] = useState<Step>('departure');
   const [departureId, setDepartureId] = useState(initialDepartureId ?? joinable[0]?.id ?? '');
@@ -136,8 +140,11 @@ export function JoinStudentTour({ open, onOpenChange, tourSlug, tourTitle, depar
     return rows;
   }, [t, tourTitle, departure, travelers, fullName, email, whatsappNumber, nationality, university, notes, breakdown, depositPercent, lang]);
 
+  // The page URL is appended only to the WhatsApp message; emailBody below
+  // reuses whatsappSummaryLines directly and is unaffected.
   const whatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(
-    [`Hi Morocco Grand Adventure! I'd like to join: ${tourTitle}`, ...whatsappSummaryLines.slice(1)].join('\n'),
+    [`Hi Morocco Grand Adventure! I'd like to join: ${tourTitle}`, ...whatsappSummaryLines.slice(1)].join('\n')
+      + `\n\nPage visited:\n${absoluteUrl(lang as Lang, location)}`,
   )}`;
 
   const emailSubject = `New Student Tour Booking Request — ${tourTitle}`;

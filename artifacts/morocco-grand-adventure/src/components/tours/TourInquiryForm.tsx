@@ -15,10 +15,13 @@
 // channel in one click, so an inquiry is never lost.
 // ─────────────────────────────────────────────────────────────────────────────
 import { useEffect, useId, useState, type FormEvent } from 'react';
+import { useLocation } from 'wouter';
 import { CheckCircle2, Mail } from 'lucide-react';
 import { SiWhatsapp } from 'react-icons/si';
 import { BOOK_COPY } from '@/data/book-copy';
 import { waPromoLink } from '@/lib/promo';
+import { absoluteUrl } from '@/lib/shareUrl';
+import type { Lang } from '@/i18n';
 import { useNumberField } from '@/hooks/use-number-field';
 
 /** Same resolution order as the contact page: an env override, else same-origin /api. */
@@ -41,6 +44,7 @@ const inputClass =
 
 export function TourInquiryForm({ tourName, lang, travelDate = '', travelers: party = 2, t, className }: Props) {
   const c = BOOK_COPY[lang] ?? BOOK_COPY.en;
+  const [location] = useLocation();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -64,7 +68,7 @@ export function TourInquiryForm({ tourName, lang, travelDate = '', travelers: pa
     `${c.email}: ${email || '—'}`,
     `${c.message}: ${message || '—'}`,
   ].join('\n');
-  const whatsappHref = waPromoLink(`${tourName}\n\n${summary}`);
+  const whatsappHref = waPromoLink(`${tourName}\n\n${summary}\n\nPage visited:\n${absoluteUrl(lang as Lang, location)}`);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

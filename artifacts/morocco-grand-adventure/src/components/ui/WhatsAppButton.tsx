@@ -3,6 +3,8 @@ import { SiWhatsapp } from 'react-icons/si';
 import { contactInfo } from '@/data/contactInfo';
 import { useLocation } from 'wouter';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { absoluteUrl } from '@/lib/shareUrl';
+import type { Lang } from '@/i18n';
 
 export type WhatsAppButtonContext = {
   tour?: {
@@ -58,25 +60,32 @@ export function defaultMessageForRoute(path: string): string {
  * priority: explicit message → tour/destination/article context → generic
  * route-derived default. Keeping this in one place means a tour/destination
  * page is never "contextual on desktop, generic on mobile" by accident.
+ *
+ * Always ends with the exact page the visitor messaged us from (reusing the
+ * same absoluteUrl() the site's own ShareButton already uses to build real,
+ * canonical links), so a reply never has to ask "which tour/page is this?".
  */
-export function contextualWhatsAppMessage(path: string, ctx?: WhatsAppButtonContext): string {
-  if (ctx?.message) return ctx.message;
-  if (ctx?.tour?.name) {
-    return `Hello Morocco Grand Adventure, I'm interested in ${ctx.tour.name}. I'd like to travel around available dates for my group. Could you please send me the available options and details?`;
-  }
-  if (ctx?.destination?.name) {
-    return `Hello Morocco Grand Adventure, I'm interested in a ${ctx.destination.name} desert trip. I'd like to travel around available dates for my group. Could you please send me the available options and details?`;
-  }
-  if (ctx?.article?.title) {
-    return `Hello Morocco Grand Adventure, I'm interested in "${ctx.article.title}". I'd like to travel around available dates for my group. Could you please send me the available options and details?`;
-  }
-  return defaultMessageForRoute(path);
+export function contextualWhatsAppMessage(path: string, lang: Lang, ctx?: WhatsAppButtonContext): string {
+  const base = (() => {
+    if (ctx?.message) return ctx.message;
+    if (ctx?.tour?.name) {
+      return `Hello Morocco Grand Adventure, I'm interested in ${ctx.tour.name}. I'd like to travel around available dates for my group. Could you please send me the available options and details?`;
+    }
+    if (ctx?.destination?.name) {
+      return `Hello Morocco Grand Adventure, I'm interested in a ${ctx.destination.name} desert trip. I'd like to travel around available dates for my group. Could you please send me the available options and details?`;
+    }
+    if (ctx?.article?.title) {
+      return `Hello Morocco Grand Adventure, I'm interested in "${ctx.article.title}". I'd like to travel around available dates for my group. Could you please send me the available options and details?`;
+    }
+    return defaultMessageForRoute(path);
+  })();
+  return `${base}\n\nPage visited:\n${absoluteUrl(lang, path)}`;
 }
 
 export function WhatsAppButton({ tour, destination, article, message }: WhatsAppButtonContext = {}) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [location] = useLocation();
-  const whatsappMessage = contextualWhatsAppMessage(location, { tour, destination, article, message });
+  const whatsappMessage = contextualWhatsAppMessage(location, lang, { tour, destination, article, message });
 
   return (
     // Hidden below lg: on phones, StickyBookingCTA already surfaces a WhatsApp
