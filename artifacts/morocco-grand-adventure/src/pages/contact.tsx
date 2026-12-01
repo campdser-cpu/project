@@ -111,7 +111,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <p className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-1">{t('contact_fastest')}</p>
-                      <p className="text-xl text-foreground font-medium group-hover:text-primary transition-colors">WhatsApp: +212 699 846 818</p>
+                      <p className="text-xl text-foreground font-medium group-hover:text-primary transition-colors">WhatsApp: +212 646 331 081</p>
                     </div>
                   </a>
 
