@@ -181,8 +181,17 @@ export function buildTourSchema(
     description: tour.description ?? tour.name,
     image: `${SITE_URL}${tour.image}`,
     url,
+    // Organization, not TravelAgency: TravelAgency is a LocalBusiness
+    // subtype, and Google/Schema.org validators that check this @id
+    // reference as its own standalone node (rather than merging it with the
+    // full, address-bearing TravelAgency block in index.html) flag it as an
+    // invalid LocalBusiness missing a required address — this was SEMrush's
+    // "10 invalid LocalBusiness items" finding, one per tour page. Plain
+    // Organization has no address requirement, so the same @id reference is
+    // valid on its own while still resolving to the one real entity (same
+    // pattern already used for `publisher` on blog posts below).
     provider: {
-      '@type': 'TravelAgency',
+      '@type': 'Organization',
       '@id': ORGANIZATION_ID,
       name: BRAND,
       url: SITE_URL,

@@ -2,9 +2,10 @@ import { Layout } from '../components/layout/Layout';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Mail, MapPin } from 'lucide-react';
 import { SiWhatsapp, SiInstagram, SiYoutube, SiTiktok, SiFacebook } from 'react-icons/si';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { contactInfo } from '@/data/content';
 import { absoluteUrl } from '@/lib/shareUrl';
+import { trackEvent } from '@/lib/analytics';
 
 // The API endpoint for inquiry submissions — server-side, keeps the email
 // address off the client.  In production set VITE_API_URL (or deploy the API
@@ -18,6 +19,15 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [serverError, setServerError] = useState('');
   const [waFallback, setWaFallback] = useState('');
+  // Fires once per page view, on the visitor's first interaction with any
+  // field — not on every keystroke, and not a confirmed inquiry (see
+  // contact_form_submit/quote_request below for that distinction).
+  const hasStartedForm = useRef(false);
+  const handleFormStart = () => {
+    if (hasStartedForm.current) return;
+    hasStartedForm.current = true;
+    trackEvent('contact_form_start', { language: lang });
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -25,6 +35,11 @@ export default function Contact() {
     setIsError(false);
     setServerError('');
     setWaFallback('');
+    // Fires on every submit attempt, regardless of outcome — a distinct,
+    // separate signal from quote_request below, which only fires once the
+    // backend has actually confirmed delivery. Never conflate the two: a
+    // click here is not yet a qualified inquiry.
+    trackEvent('contact_form_submit', { language: lang });
 
     const form = e.currentTarget;
     const formData = new FormData(form);
@@ -77,6 +92,10 @@ export default function Contact() {
         setIsError(true);
       } else {
         setIsSent(true);
+        // The one point in this flow where the backend has actually
+        // confirmed delivery — the real "qualified inquiry" signal, as
+        // opposed to contact_form_submit above (a mere click/attempt).
+        trackEvent('quote_request', { language: lang, source_page: 'contact', channel: 'form' });
       }
     } catch (err) {
       // API not reachable — fall back to the official WhatsApp channel.
@@ -176,7 +195,7 @@ export default function Contact() {
 
             {/* Contact Form */}
             <div>
-              <form id="contact-form" className="bg-card border border-border p-10 rounded-3xl" onSubmit={handleSubmit}>
+              <form id="contact-form" className="bg-card border border-border p-10 rounded-3xl" onSubmit={handleSubmit} onFocus={handleFormStart}>
                 <h3 className="font-serif text-3xl text-foreground mb-8">{t('contact_send')}</h3>
                 
                 {isSent && (

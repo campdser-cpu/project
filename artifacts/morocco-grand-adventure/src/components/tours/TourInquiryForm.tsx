@@ -21,6 +21,7 @@ import { SiWhatsapp } from 'react-icons/si';
 import { BOOK_COPY } from '@/data/book-copy';
 import { waPromoLink } from '@/lib/promo';
 import { absoluteUrl } from '@/lib/shareUrl';
+import { trackEvent } from '@/lib/analytics';
 import type { Lang } from '@/i18n';
 import { useNumberField } from '@/hooks/use-number-field';
 
@@ -94,6 +95,9 @@ export function TourInquiryForm({ tourName, lang, travelDate = '', travelers: pa
       const data = await response.json().catch(() => ({}));
       if (!response.ok || !data.success) throw new Error(data.error || 'Request failed');
       setStatus('success');
+      // The backend has actually confirmed delivery — the real "qualified
+      // inquiry" signal, distinct from a mere form-open or submit click.
+      trackEvent('quote_request', { language: lang, source_page: 'tour_detail', channel: 'form', tour: tourName });
     } catch {
       setStatus('error');
     }

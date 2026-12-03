@@ -1,4 +1,4 @@
-import { FormEvent, useMemo, useState } from 'react';
+import { FormEvent, useMemo, useRef, useState } from 'react';
 import { CalendarDays, CheckCircle2, Mail, MessageCircle, ShieldCheck, Users } from 'lucide-react';
 import { useLocation } from 'wouter';
 import { Layout } from '../components/layout/Layout';
@@ -8,6 +8,7 @@ import { BOOK_COPY } from '@/data/book-copy';
 import { HowBookingWorks } from '../components/tours/HowBookingWorks';
 import { useNumberField } from '@/hooks/use-number-field';
 import { absoluteUrl } from '@/lib/shareUrl';
+import { trackEvent } from '@/lib/analytics';
 
 
 export default function Book() {
@@ -31,6 +32,12 @@ export default function Book() {
   const [rooms] = useState(initialRooms);
   const [message, setMessage] = useState(params.get('notes') || '');
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const hasStartedForm = useRef(false);
+  const handleFormStart = () => {
+    if (hasStartedForm.current) return;
+    hasStartedForm.current = true;
+    trackEvent('booking_form_start', { language: lang, source_page: 'book' });
+  };
 
   const whatsappHref = useMemo(() => {
     const text = [
@@ -50,6 +57,9 @@ export default function Book() {
   async function submit(event: FormEvent) {
     event.preventDefault();
     setStatus('sending');
+    // Attempt signal — fires on every submit click, distinct from the
+    // confirmed-success quote_request below.
+    trackEvent('booking_form_submit', { language: lang, source_page: 'book' });
     try {
       const response = await fetch('/api/inquiry', {
         method: 'POST',
@@ -70,6 +80,9 @@ export default function Book() {
       const data = await response.json().catch(() => ({}));
       if (!response.ok || !data.success) throw new Error(data.error || 'Request failed');
       setStatus('success');
+      // The backend has actually confirmed delivery — the real "qualified
+      // inquiry" signal, as opposed to booking_form_submit above.
+      trackEvent('quote_request', { language: lang, source_page: 'book', channel: 'form' });
     } catch {
       setStatus('error');
     }
@@ -81,7 +94,7 @@ export default function Book() {
 
   return <Layout><main dir={lang === 'ar' ? 'rtl' : 'ltr'} className="min-h-screen bg-background pt-32 pb-24"><div className="container mx-auto max-w-5xl px-4"><header className="text-center mb-12"><span className="text-primary text-sm font-bold tracking-[0.2em] uppercase">{c.badge}</span><h1 className="mt-4 font-serif text-4xl md:text-6xl text-foreground">{c.title}</h1><p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">{c.subtitle}</p><p className="mt-5 max-w-3xl mx-auto rounded-2xl border border-primary/20 bg-primary/5 p-4 text-sm leading-relaxed text-foreground">{c.promise}</p></header>
     <div className="grid lg:grid-cols-[1.25fr_.75fr] gap-8 items-start">
-      <form onSubmit={submit} className="bg-card border border-border rounded-[2rem] shadow-xl p-6 md:p-10 space-y-7">
+      <form onSubmit={submit} onFocus={handleFormStart} className="bg-card border border-border rounded-[2rem] shadow-xl p-6 md:p-10 space-y-7">
         <div className="grid md:grid-cols-2 gap-5">
           <Field label={c.name} required><input value={name} onChange={e=>setName(e.target.value)} required autoComplete="name" className={inputClass} /></Field>
           <Field label={c.email} required><input type="email" value={email} onChange={e=>setEmail(e.target.value)} required autoComplete="email" className={inputClass} /></Field>

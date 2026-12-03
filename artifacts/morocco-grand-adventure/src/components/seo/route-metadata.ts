@@ -44,35 +44,35 @@ export const FR_HOME_META: RouteMeta = {
 };
 
 const TOUR_META: Record<string, RouteMeta> = {
-  '3-day-sahara-marrakech': { title: '3-Day Luxury Sahara Tour from Marrakech', description: "Cross the High Atlas to Aït Ben Haddou, the Dades and Todra gorges, then a sunset camel trek into Erg Chebbi for a night in a luxury desert camp under the stars.", ogImage: '/images/curated/berber-guide-camel-sahara-desert-merzouga.webp' },
+  '3-day-sahara-marrakech': { title: '3-Day Luxury Sahara Tour from Marrakech | Erg Chebbi Camp', description: "Cross the High Atlas to Aït Ben Haddou, the Dades and Todra gorges, then a sunset camel trek into Erg Chebbi for a night in a luxury desert camp under the stars.", ogImage: '/images/curated/berber-guide-camel-sahara-desert-merzouga.webp' },
   '3-day-sahara-agadir': { title: '3-Day Private Sahara Tour from Agadir to Merzouga | Morocco', description: 'A private three-day route from Agadir to the Sahara at Merzouga, via southern Morocco and Ouarzazate. Route and desert night confirmed with your dates.', ogImage: '/images/catalog/luxury-desert-camp-sunset-merzouga.webp' },
   '5-day-imperial-cities': { title: '5-Day Imperial Cities & Desert Morocco Tour', description: 'Explore Marrakech, Meknès, Fes and Chefchaouen before a night in the Sahara on a private Morocco tour.', ogImage: '/images/tours/ait-ben-haddou-ounila-reflection.jpg' },
   '7-day-imperial-cities-sahara-escape': { title: '7-Day Imperial Cities & Sahara Escape — Grand Morocco Tour', description: 'Seven private days from Marrakech to the Sahara and back — Aït Ben Haddou, the Dades and Todra gorges, two nights at Erg Chebbi, then imperial Fes.', ogImage: '/images/curated/ait-ben-haddou-bridge-town-unesco-morocco.webp' },
   'honeymoon-morocco': { title: 'Romantic Morocco Honeymoon — 10 Day Luxury Private Tour', description: 'A romantic private Morocco journey combining cities, desert experiences and time designed for couples.', ogImage: '/images/tours/couple-sunset-erg-chebbi.jpg' },
-  '8-day-marrakech-essaouira-agadir-sahara': { title: '8-Day Marrakech, Essaouira, Agadir & Sahara Desert Adventure', description: 'Eight private days from Marrakech to Essaouira and Agadir, across the Atlas to Aït Ben Haddou and Erg Chebbi — camel trek and a night in a desert camp.', ogImage: '/images/curated/todra-gorge-river-canyon-high-atlas.webp' },
+  '8-day-marrakech-essaouira-agadir-sahara': { title: '8-Day Marrakech, Essaouira & Agadir | Sahara Desert Tour', description: 'Eight private days from Marrakech to Essaouira and Agadir, across the Atlas to Aït Ben Haddou and Erg Chebbi — camel trek and a night in a desert camp.', ogImage: '/images/curated/todra-gorge-river-canyon-high-atlas.webp' },
   'family-morocco-adventure': { title: 'Family Morocco Adventure — 9-Day Private & Kid-Friendly Tour', description: 'A 9-day private family tour of Morocco — Marrakech, an Atlas mule ride, a Sahara camel trek and kasbahs, with a relaxed pace designed for kids and parents.', ogImage: '/images/curated/cascading-waterfall-todra-gorge.webp' },
   '2-day-zagora-desert-marrakech': { title: '2-Day Zagora Desert Tour from Marrakech | Morocco', description: 'A private two-day route from Marrakech through Aït Ben Haddou, Ouarzazate and the Draa Valley to Zagora.', ogImage: '/images/catalog/draa-valley-oasis-palm-grove.webp' },
   '4-day-marrakech-merzouga-sahara': { title: '4-Day Marrakech to Merzouga Sahara Tour | Morocco', description: 'Take four days from Marrakech to Merzouga via Aït Ben Haddou, Dades and Todra, with more time around Erg Chebbi.', ogImage: '/images/tours/dune-walk-erg-chebbi.jpg' },
   '5-day-great-south-morocco': { title: '5-Day Great South Morocco Tour | Private Desert Journey', description: 'Explore Aït Ben Haddou, Dades, Todra, Merzouga and the Draa Valley on a private five-day southern Morocco route.', ogImage: '/images/dest/draa-valley.webp' },
   '3-day-fes-merzouga-sahara': { title: '3-Day Private Fes to Merzouga Desert Tour | Morocco', description: "Travel privately from Fes through Ifrane's cedar forest and the Ziz Valley to Merzouga, for a sunset Sahara experience and a night at Erg Chebbi.", ogImage: '/images/catalog/sahara-bivouac-stars-merzouga.webp' },
   '4-day-fes-marrakech-via-merzouga': { title: '4-Day Fes to Marrakech via Merzouga | Morocco Tour', description: 'A private one-way journey from Fes to Marrakech via Merzouga, Todra Gorge, Dades Valley and Aït Ben Haddou.', ogImage: '/images/tours/land-cruiser-todra-gorge.jpg' },
-  'fes-4-day': { title: '4-Day Fes to Merzouga Sahara Route', description: 'A private round trip from Fes to the Sahara across the Middle Atlas, the Ziz Valley and the dunes of Erg Chebbi.', ogImage: '/images/curated/tannery-workers-dyeing-pits-fes.webp' },
-  'fes-5-day': { title: '5-Day Fes to Marrakech via Merzouga, Dades & the Atlas', description: 'A one-way private route from Fes to Marrakech through the Sahara, the gorges and the High Atlas.', ogImage: '/images/dest/dades-valley.webp' },
+  'fes-4-day': { title: '4-Day Fes Sahara Round Trip | Ziz Valley & Erg Chebbi', description: 'A private round trip from Fes to the Sahara across the Middle Atlas, the Ziz Valley and the dunes of Erg Chebbi.', ogImage: '/images/curated/tannery-workers-dyeing-pits-fes.webp' },
+  'fes-5-day': { title: '5-Day Fes to Marrakech Private Tour | Sahara & High Atlas', description: 'A one-way private route from Fes to Marrakech through the Sahara, the gorges and the High Atlas.', ogImage: '/images/dest/dades-valley.webp' },
   '3-day-ouarzazate-merzouga-fes': { title: '3-Day Ouarzazate to Fes Desert Tour | Morocco Sahara', description: 'A private one-way route from Ouarzazate through Dades, Todra and two nights at Merzouga, returning via the Ziz Valley and Ifrane to Fes.', ogImage: '/images/dest/dades-valley.webp' },
   '3-day-ouarzazate-merzouga-marrakech': { title: '3-Day Ouarzazate to Marrakech Desert Tour | Morocco Sahara', description: 'A private loop from Ouarzazate through Dades, Todra and two nights at Merzouga, returning via Aït Ben Haddou and the Tizi n’Tichka pass to Marrakech.', ogImage: '/images/dest/merzouga.webp' },
   '2-day-ouarzazate-merzouga-sahara': { title: '2-Day Ouarzazate to Merzouga Desert Tour | Morocco Sahara', description: 'A compact private round trip from Ouarzazate into the Sahara at Merzouga — a sunset camel trek, one desert-camp night and sunrise over Erg Chebbi.', ogImage: '/images/dest/erg-chebbi.webp' },
   '3-day-errachidia-merzouga-marrakech': { title: '3-Day Errachidia to Marrakech Desert Tour | Morocco Sahara', description: 'A private one-way route from Errachidia to Merzouga and on to Marrakech via Ouarzazate, Aït Ben Haddou and the Tizi n’Tichka pass.', ogImage: '/images/dest/merzouga.webp' },
   '3-day-errachidia-merzouga-fes': { title: '3-Day Errachidia to Fes Desert Tour | Morocco Sahara', description: 'A private one-way route from Errachidia to Merzouga and on to Fes via Rissani, Erfoud, the Ziz Valley and Ifrane.', ogImage: '/images/dest/erg-chebbi.webp' },
   '2-day-errachidia-merzouga': { title: '2-Day Errachidia to Merzouga Desert Tour | Morocco Sahara', description: 'A short private round trip from Errachidia to Merzouga — one night at a desert camp with a sunset camel trek and sunrise over the dunes.', ogImage: '/images/catalog/luxury-desert-camp-sunset-merzouga.webp' },
-  'fes-8-day': { title: '8-Day Fes Imperial Cities & Sahara Grand Tour', description: 'A private eight-day journey from Fes through Meknès, Volubilis and the Sahara to a guided day in Marrakech.', ogImage: '/images/curated/leather-tanning-vats-fes-medina.webp' },
-  'agadir-4-day': { title: '4-Day Agadir to Marrakech via Taroudant & the Atlas', description: 'A private route from Agadir to Marrakech through Taroudant, Ouarzazate and Aït Ben Haddou, with time to enjoy Marrakech.', ogImage: '/images/tours/ait-ben-haddou-rooftop-view.jpg' },
-  'agadir-5-day': { title: '5-Day Agadir to Marrakech via Ouarzazate & Merzouga', description: 'A one-way private route from Agadir to Marrakech through the kasbahs, the gorges and the Erg Chebbi Sahara.', ogImage: '/images/catalog/berber-camel-guide-sahara-merzouga.webp' },
-  'agadir-8-day': { title: '8-Day Agadir Southern Morocco Grand Circuit', description: 'A private eight-day loop from Agadir through Taroudant, Ouarzazate, the Sahara, the Draa Valley and Marrakech.', ogImage: '/images/dest/agadir.webp' },
-  'marrakech-4-day': { title: '4-Day Marrakech to Merzouga Sahara Explorer', description: 'A private four-day loop from Marrakech to the Sahara, visiting Aït Ben Haddou, the Dades and Todra gorges and a night in the Erg Chebbi dunes.', ogImage: '/images/tours/guided-walk-todra-gorge.jpg' },
+  'fes-8-day': { title: '8-Day Fes to Marrakech Tour | Meknès, Volubilis & Sahara', description: 'A private eight-day journey from Fes through Meknès, Volubilis and the Sahara to a guided day in Marrakech.', ogImage: '/images/curated/leather-tanning-vats-fes-medina.webp' },
+  'agadir-4-day': { title: '4-Day Agadir to Marrakech Tour | Taroudant & Ouarzazate', description: 'A private route from Agadir to Marrakech through Taroudant, Ouarzazate and Aït Ben Haddou, with time to enjoy Marrakech.', ogImage: '/images/tours/ait-ben-haddou-rooftop-view.jpg' },
+  'agadir-5-day': { title: '5-Day Agadir to Marrakech Tour | Kasbahs & Sahara Desert', description: 'A one-way private route from Agadir to Marrakech through the kasbahs, the gorges and the Erg Chebbi Sahara.', ogImage: '/images/catalog/berber-camel-guide-sahara-merzouga.webp' },
+  'agadir-8-day': { title: '8-Day Agadir Grand Circuit | Sahara & Draa Valley Tour', description: 'A private eight-day loop from Agadir through Taroudant, Ouarzazate, the Sahara, the Draa Valley and Marrakech.', ogImage: '/images/dest/agadir.webp' },
+  'marrakech-4-day': { title: '4-Day Marrakech Sahara Loop | Dades & Todra Gorges Tour', description: 'A private four-day loop from Marrakech to the Sahara, visiting Aït Ben Haddou, the Dades and Todra gorges and a night in the Erg Chebbi dunes.', ogImage: '/images/tours/guided-walk-todra-gorge.jpg' },
   'casablanca-3-day': { title: '3-Day Private Tour: Casablanca to Fes via Chefchaouen', description: 'A private route from Casablanca to Fes, with a night in blue-washed Chefchaouen, imperial Meknès, Roman Volubilis and a guided day in the Fes medina.', ogImage: '/images/curated/hassan-tower-mohammed-v-mausoleum-rabat.webp' },
-  'casablanca-4-day': { title: '4-Day Casablanca to Fes via the Atlantic Coast & Chefchaouen', description: 'A relaxed private route from Casablanca to Fes along the Atlantic coast with Chefchaouen, Meknès and Volubilis.', ogImage: '/images/curated/hassan-ii-mosque-ornate-bronze-door-casablanca.webp' },
-  'casablanca-5-day': { title: '5-Day Casablanca to Merzouga & Fes Desert Route', description: 'A private route from Casablanca to Fes and the Sahara, with a night in the Erg Chebbi dunes and a sunset camel trek.', ogImage: '/images/tours/camel-trek-sunset-erg-chebbi.jpg' },
-  'casablanca-8-day': { title: '8-Day Casablanca Grand Morocco Circuit (Imperial Cities & Sahara)', description: 'A private eight-day loop from Casablanca through Rabat, Chefchaouen, Fes, the Sahara, the gorges and Marrakech.', ogImage: '/images/curated/hassan-ii-mosque-exterior-arches-golden-hour-casablanca.webp' },
+  'casablanca-4-day': { title: '4-Day Casablanca to Fes Tour | Atlantic Coast & Chefchaouen', description: 'A relaxed private route from Casablanca to Fes along the Atlantic coast with Chefchaouen, Meknès and Volubilis.', ogImage: '/images/curated/hassan-ii-mosque-ornate-bronze-door-casablanca.webp' },
+  'casablanca-5-day': { title: '5-Day Casablanca to Fes Tour | Sahara Desert Route', description: 'A private route from Casablanca to Fes and the Sahara, with a night in the Erg Chebbi dunes and a sunset camel trek.', ogImage: '/images/tours/camel-trek-sunset-erg-chebbi.jpg' },
+  'casablanca-8-day': { title: '8-Day Casablanca Grand Circuit | Imperial Cities & Sahara', description: 'A private eight-day loop from Casablanca through Rabat, Chefchaouen, Fes, the Sahara, the gorges and Marrakech.', ogImage: '/images/curated/hassan-ii-mosque-exterior-arches-golden-hour-casablanca.webp' },
   'tangier-3-day': { title: '3-Day Tangier, Chefchaouen & Tétouan North Morocco Tour', description: 'A private round trip from Tangier through Tétouan, the blue city of Chefchaouen and the Akchour valley waterfalls.', ogImage: '/images/dest/chefchaouen.webp' },
   'tangier-5-day': { title: '5-Day Tangier to Fes via Chefchaouen & the Rif', description: 'A one-way private route from Tangier through Tétouan, Chefchaouen, the Akchour valley and the Middle Atlas to Fes.', ogImage: '/images/dest/akchour.webp' },
   'marrakech-essaouira-2-day': { title: '2-Day Marrakech to Essaouira Atlantic Coast Tour', description: 'A private two-day escape from Marrakech to the Atlantic coast at Essaouira — UNESCO medina, ramparts and the harbour.', ogImage: '/images/catalog/essaouira-sqala-du-port-atlantic.webp' },
@@ -81,10 +81,10 @@ const TOUR_META: Record<string, RouteMeta> = {
   '12-day-northern-morocco-imperial-cities-sahara': { title: '12-Day Morocco Tour from Tangier — North & Sahara', description: 'A private 12-day Morocco tour from Tangier: Chefchaouen, Fes, the Sahara at Merzouga, the Atlas Mountains and Marrakech.', ogImage: '/images/stock/ait-ben-haddou-ksar-palm-oasis-morocco.webp' },
   '15-day-ultimate-morocco-grand-adventure': { title: '15-Day Morocco Grand Tour — Two Deserts, North to Coast', description: 'The ultimate 15-day private Morocco journey: the north, imperial cities, two Sahara desert regions, and Essaouira.', ogImage: '/images/stock/mhamid-erg-chigaga-desert-camp-morocco.webp' },
   // ── Day Trips (first batch — 2026, Product Expansion Audit) ──────────────────
-  'marrakech-ourika-valley-day-trip': { title: 'Marrakech to Ourika Valley Day Trip', description: 'A private day trip from Marrakech into the Ourika Valley — Berber villages, the Setti Fatma waterfalls and an argan oil cooperative, under an hour from the city.', ogImage: '/images/dest/ourika-valley.webp' },
-  'marrakech-ouzoud-waterfalls-day-trip': { title: 'Marrakech to Ouzoud Waterfalls Day Trip', description: "A private day trip from Marrakech to the Ouzoud Falls — Morocco's best-known waterfalls, about 150 km from the city, with riverside paths and Barbary macaques.", ogImage: '/images/dest/ouzoud.webp' },
-  'marrakech-imlil-day-trip': { title: 'Marrakech to Imlil Day Trip', description: 'A private day trip from Marrakech into the High Atlas to Imlil, the Toubkal trailhead village, about 90 minutes from the city.', ogImage: '/images/dest/imlil.webp' },
-  'agadir-taghazout-day-trip': { title: 'Agadir to Taghazout Day Trip', description: "A private day trip from Agadir to Taghazout, the Atlantic surf village 20 minutes up the coast — a working harbour, Anchor Point's surf break and seafront cafés.", ogImage: '/images/dest/taghazout.webp' },
+  'marrakech-ourika-valley-day-trip': { title: 'Marrakech to Ourika Valley Day Trip | Atlas Waterfalls', description: 'A private day trip from Marrakech into the Ourika Valley — Berber villages, the Setti Fatma waterfalls and an argan oil cooperative, under an hour from the city.', ogImage: '/images/dest/ourika-valley.webp' },
+  'marrakech-ouzoud-waterfalls-day-trip': { title: "Marrakech to Ouzoud Waterfalls Day Trip | Morocco's Best Falls", description: "A private day trip from Marrakech to the Ouzoud Falls — Morocco's best-known waterfalls, about 150 km from the city, with riverside paths and Barbary macaques.", ogImage: '/images/dest/ouzoud.webp' },
+  'marrakech-imlil-day-trip': { title: 'Marrakech to Imlil Day Trip | High Atlas Toubkal Trailhead', description: 'A private day trip from Marrakech into the High Atlas to Imlil, the Toubkal trailhead village, about 90 minutes from the city.', ogImage: '/images/dest/imlil.webp' },
+  'agadir-taghazout-day-trip': { title: 'Agadir to Taghazout Day Trip | Atlantic Surf Village', description: "A private day trip from Agadir to Taghazout, the Atlantic surf village 20 minutes up the coast — a working harbour, Anchor Point's surf break and seafront cafés.", ogImage: '/images/dest/taghazout.webp' },
 };
 const TOUR_ALIASES: Record<string,string> = {
   '3-days-marrakech-to-merzouga-desert-tour':'3-day-sahara-marrakech',
@@ -1547,18 +1547,20 @@ export function getLocalizedRouteMeta(rest: string, lang: Lang = 'en'): RouteMet
     }
   }
 
-  // 3.5 Tour hub pages — metadata built from the authored per-locale dictionary
-  //     (hub_<city>_title / hub_<city>_intro / tours_heading / tours_sub).
+  // 3.5 Tour city-hub pages (/tours/from-<city>) — metadata built from the
+  //     authored per-locale dictionary (hub_<city>_title / hub_<city>_intro).
   //     These keys are hand-authored in every locale file; if a locale lacks a
   //     key, t() falls back to English (never a literal key, never invented copy).
-  if (normalized === '/tours') {
-    const heading = translate(lang, 'tours_heading');
-    if (heading && heading !== 'tours_heading') {
-      const sub = translate(lang, 'tours_sub');
-      const description = sub && sub !== 'tours_sub' ? truncate(`${heading} — ${sub}`) : truncate(heading);
-      return { title: heading, description };
-    }
-  }
+  //
+  //     The bare /tours hub itself used to be intercepted here too, returning
+  //     plain tours_heading/tours_sub — which is the EXACT SAME string as the
+  //     page's own <h1> (also tours_heading), making the <title> tag a
+  //     word-for-word duplicate of the H1 on every locale (SEMrush: duplicate
+  //     H1/title on /en/tours). That branch is removed; /tours now falls
+  //     through to step 1 (LOCALIZED_ROUTE_META) or the final getRouteMeta()
+  //     fallback below, both of which already carry a distinct, longer,
+  //     already-authored title for every locale that was simply being
+  //     shadowed by this branch.
   const toursHub = normalized.match(/^\/tours\/from-([a-z]+)$/);
   if (toursHub) {
     const city = toursHub[1];

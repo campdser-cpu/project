@@ -304,7 +304,11 @@ export default function PremiumAboutSection() {
                 id="verified-reviews"
                 data={buildReviewSchema(
                   trustReviews.map((r) => ({ name: r.name, text: r.text, rating: r.rating })),
-                  { id: 'https://www.moroccograndadventure.com/#organization', type: 'TravelAgency', name: 'Morocco Grand Adventure' },
+                  // Organization, not TravelAgency — see the matching note in
+                  // StructuredData.tsx's buildTourSchema: a LocalBusiness
+                  // subtype referenced here without its address is invalid on
+                  // its own, and Review/AggregateRating work the same on Organization.
+                  { id: 'https://www.moroccograndadventure.com/#organization', type: 'Organization', name: 'Morocco Grand Adventure' },
                 )}
               />
             </aside>

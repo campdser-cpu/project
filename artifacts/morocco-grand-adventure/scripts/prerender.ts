@@ -1891,6 +1891,22 @@ function metaFor(rest: string, lang: Lang): ReturnType<typeof getRouteMeta> {
   // behavior — the localized entity-data fallback below is handled by
   // getLocalizedRouteMeta, so we must not re-derive it here (it would override
   // TOUR_META/DESTINATION_META for English).
+  //
+  // The STATIC_TITLE_KEYS nav-label substitution below is a best-effort
+  // fallback for a NON-English locale that has no authored *_ROUTE_META
+  // entry for this route (better to show a translated nav word than leak raw
+  // English). It must never apply to English itself: `loc === en` for
+  // English by construction (there is no separate "EN_ROUTE_META" — en IS
+  // the canonical source), so `hasLocalization` is always false here and
+  // this branch always ran for English too, silently discarding the real,
+  // specific routeMetadata['/tours']-style title (e.g. "Morocco Tours &
+  // Private Itineraries — 2 to 14 Day Adventures") in favor of the bare nav
+  // label ("Tours") — a short, generic title that is also identical to the
+  // page's own H1-adjacent nav link text. That was the exact root cause of
+  // SEMrush's "duplicate H1/title" finding on /en/tours.
+  if (lang === 'en') {
+    return { title: en.title, description: en.description, ogImage: en.ogImage };
+  }
   return { title: key ? tr(lang, key) || en.title : en.title, description: en.description, ogImage: en.ogImage };
 }
 function buildRoutes(lang: Lang): RouteEntry[] {
