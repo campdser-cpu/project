@@ -1,4 +1,4 @@
-import { useEffect, lazy, Suspense } from 'react';
+import { useEffect, useState, lazy, Suspense } from 'react';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Route, Switch, Router as WouterRouter, useLocation } from 'wouter';
@@ -54,6 +54,7 @@ const TravelInfo = lazy(() => import('./pages/travel-info'));
 const TravelInfoTopic = lazy(() => import('./pages/travel-info-topic'));
 const ComparisonPage = lazy(() => import('./pages/comparison-topic'));
 const Faq = lazy(() => import('./pages/faq'));
+const Pricing = lazy(() => import('./pages/pricing'));
 const Blog = lazy(() => import('./pages/blog'));
 const BlogPost = lazy(() => import('@/pages/blog/[slug]'));
 const NotFound = lazy(() => import('@/pages/not-found'));
@@ -86,7 +87,7 @@ function AnimatedRouter() {
     <Route path="/student-tours/university-groups" component={StudentToursUniversityGroups} /><Route path="/student-tours/:slug" component={StudentTourDetail} /><Route path="/student-tours" component={StudentTours} />
     <Route path="/desert-tours" component={DesertTours} /><Route path="/flights" component={Flights} /><Route path="/luxury-camp" component={LuxuryCamp} /><Route path="/camel-trekking" component={CamelTrekking} /><Route path="/4x4-tours" component={FourByFourTours} />
     <Route path="/marrakech-tours" component={MarrakechTours} /><Route path="/fes-tours" component={FesTours} /><Route path="/agadir-tours" component={AgadirTours} /><Route path="/casablanca-tours" component={CasablancaTours} />
-    <Route path="/day-trips" component={DayTrips} /><Route path="/merzouga-guide" component={MerzougaGuide} /><Route path="/merzouga-guide/:slug" component={MerzougaGuideTopic} /><Route path="/comparisons/:slug" component={ComparisonPage} /><Route path="/travel-info" component={TravelInfo} /><Route path="/travel-info/:slug" component={TravelInfoTopic} /><Route path="/faq" component={Faq} /><Route path="/blog" component={Blog} /><Route path="/blog/:slug" component={BlogPost} />
+    <Route path="/day-trips" component={DayTrips} /><Route path="/merzouga-guide" component={MerzougaGuide} /><Route path="/merzouga-guide/:slug" component={MerzougaGuideTopic} /><Route path="/comparisons/:slug" component={ComparisonPage} /><Route path="/travel-info" component={TravelInfo} /><Route path="/travel-info/:slug" component={TravelInfoTopic} /><Route path="/faq" component={Faq} /><Route path="/pricing" component={Pricing} /><Route path="/blog" component={Blog} /><Route path="/blog/:slug" component={BlogPost} />
     <Route component={NotFound} />
   </Switch></Suspense></motion.div></AnimatePresence>;
 }
@@ -95,7 +96,27 @@ function App() {
   const pathname = usePathname();
   const { lang, rest } = parseLangPath(pathname);
   useEffect(() => { if (!lang) navigate(langHref(preferredLang(), rest, window.location.search, window.location.hash), { replace: true }); }, [lang, rest]);
+  // The prerendered HTML already carries the correct <title>/meta/hreflang
+  // for first paint (see the LocalizedHead lazy() comment above), so its
+  // route-metadata.ts chunk fetch — the single largest JS download on the
+  // site — can start after the main thread is free rather than competing
+  // with the hero render for network/CPU the instant the app mounts. Same
+  // idle-defer tradeoff Layout.tsx already uses for ConciergeChat/
+  // StickyBookingCTA: fires once, ~1-2.5s after mount, and only delays how
+  // soon a same-session client-side navigation's title updates — the tags a
+  // crawler or a fresh visitor actually sees are unaffected either way.
+  const [idle, setIdle] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    const show = () => !cancelled && setIdle(true);
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(show, { timeout: 2500 });
+    } else {
+      window.setTimeout(show, 1800);
+    }
+    return () => { cancelled = true; };
+  }, []);
   if (!lang) return <PageLoader />;
-  return <LanguageProvider lang={lang}><Suspense fallback={null}><LocalizedHead /></Suspense><PromoProvider><TooltipProvider><WouterRouter base={`${RAW_BASE}/${lang}`}><AnimatedRouter /></WouterRouter><Toaster /></TooltipProvider></PromoProvider></LanguageProvider>;
+  return <LanguageProvider lang={lang}>{idle && <Suspense fallback={null}><LocalizedHead /></Suspense>}<PromoProvider><TooltipProvider><WouterRouter base={`${RAW_BASE}/${lang}`}><AnimatedRouter /></WouterRouter><Toaster /></TooltipProvider></PromoProvider></LanguageProvider>;
 }
 export default App;

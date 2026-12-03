@@ -54,6 +54,7 @@ export function Footer() {
               <li><Link href="/merzouga-guide" className="text-white/70 hover:text-primary transition-colors">{t('footer_merzouga_guide')}</Link></li>
               <li><Link href="/about" className="text-white/70 hover:text-primary transition-colors">{t('nav_about')}</Link></li>
               <li><Link href="/blog" className="text-white/70 hover:text-primary transition-colors">{t('footer_travel_blog')}</Link></li>
+              <li><Link href="/pricing" className="text-white/70 hover:text-primary transition-colors">{t('pg_nav_label')}</Link></li>
               <li><Link href="/faq" className="text-white/70 hover:text-primary transition-colors">{t('footer_faq')}</Link></li>
               <li><Link href="/things-to-do-in-morocco" className="text-white/70 hover:text-primary transition-colors">{t('ttd_footer_link')}</Link></li>
               <li><Link href="/flights" className="text-white/70 hover:text-primary transition-colors">{t('fl_nav_link')}</Link></li>

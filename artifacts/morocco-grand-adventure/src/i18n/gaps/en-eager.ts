@@ -15,6 +15,7 @@
 import { guideGaps } from './guides';
 import { studentToursEnGaps } from './student-tours';
 import { pricingGaps } from './pricing';
+import { priceGuideGaps } from './price-guide';
 import { discoveryGaps } from './discovery';
 import { trustGaps } from './trust';
 import { journeyGaps } from './journey';
@@ -28,6 +29,7 @@ export const enGaps: Record<string, string> = {
   ...guideGaps.en,
   ...studentToursEnGaps,
   ...pricingGaps.en,
+  ...priceGuideGaps.en,
   ...discoveryGaps.en,
   ...trustGaps.en,
   ...journeyGaps.en,

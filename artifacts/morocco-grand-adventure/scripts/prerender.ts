@@ -1289,6 +1289,50 @@ function buildThingsToDoContent(lang: Lang): string {
 }
 function buildFaqContent(lang: Lang): string { return h1(tr(lang, 'nav_faq')) + faqBlock(getLocalizedFaq(lang)); }
 
+// Must match src/pages/pricing.tsx's FEATURED_TOUR_IDS exactly.
+const FEATURED_PRICING_TOUR_IDS: string[] = ['7-day-imperial-cities-sahara-escape', '3-day-sahara-marrakech', 'family-morocco-adventure'];
+
+/**
+ * /pricing — mirrors the live page (src/pages/pricing.tsx): every string
+ * comes from the same pg_* / jx_hbw_* translations the SPA renders, so the
+ * crawlable H1 and body match the client content exactly. No fixed price or
+ * price range is stated here or on the live page, by explicit business rule
+ * — only the real factors and the real, already-confirmed booking policy
+ * (same jx_hbw_* keys HowBookingWorks.tsx renders, not duplicated copy).
+ */
+function buildPricingContent(lang: Lang): string {
+  const factorKeys = ['accom', 'group', 'season', 'vehicle', 'days'];
+  const factors = factorKeys.map((k) => `${tr(lang, `pg_factor_${k}_t` as any)}: ${tr(lang, `pg_factor_${k}_d` as any)}`);
+  const bookingSteps = [1, 2, 3, 4].map((n) => `${tr(lang, `jx_hbw_${n}_t` as any)}: ${tr(lang, `jx_hbw_${n}_d` as any)}`);
+  const tourLinks = FEATURED_PRICING_TOUR_IDS
+    .map((id) => {
+      const t = getLocalizedTour(id, lang);
+      return t ? `      <li>${link(`${SITE_URL}/${lang}/tours/${id}`, t.name)}</li>` : '';
+    })
+    .filter(Boolean)
+    .join('\n');
+  return h1(tr(lang, 'pg_hero_title'))
+    + paragraph(tr(lang, 'pg_hero_sub'))
+    + paragraph(tr(lang, 'pg_intro_p1'))
+    + h2(tr(lang, 'pg_factors_title'))
+    + ul(factors)
+    + h2(tr(lang, 'pg_incl_title'))
+    + paragraph(tr(lang, 'pg_incl_p'))
+    + paragraph(`${tr(lang, 'pg_meals_t')}: ${tr(lang, 'pg_meals_p')}`)
+    + h2(tr(lang, 'pg_excl_title'))
+    + paragraph(tr(lang, 'pg_excl_p'))
+    + h2(tr(lang, 'pg_camp_title'))
+    + paragraph(tr(lang, 'pg_camp_p'))
+    + h2(tr(lang, 'pg_custom_title'))
+    + paragraph(tr(lang, 'pg_custom_p'))
+    + (tourLinks ? `    <ul>\n${tourLinks}\n    </ul>\n` : '')
+    + h2(tr(lang, 'pg_quote_title'))
+    + ul(bookingSteps)
+    + paragraph(tr(lang, 'jx_hbw_cancel'))
+    + h2(tr(lang, 'pg_cta_title'))
+    + paragraph(tr(lang, 'pg_cta_sub'));
+}
+
 const BLOG_SLUG_INDEX: Record<string, number> = {
   'merzouga-luxury-desert-camp-guide': 1,
   'best-time-to-visit-morocco-sahara': 2,
@@ -1927,6 +1971,7 @@ function buildRoutes(lang: Lang): RouteEntry[] {
     ], lang) as Record<string, unknown>,
   ]);
   add('/faq', `${lang}/faq/index.html`, () => buildFaqContent(lang));
+  add('/pricing', `${lang}/pricing/index.html`, () => buildPricingContent(lang));
   add('/flights', `${lang}/flights/index.html`, () => buildFlightsContent(lang), [
     buildBreadcrumb([
       { name: tr(lang, 'nav_home'), path: '/' },
