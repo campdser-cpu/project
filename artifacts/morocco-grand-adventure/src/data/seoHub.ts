@@ -2106,6 +2106,84 @@ export const TRAVEL_INFO: HubPage[] = [
       { imageId: 'jemaa-el-fna-night-marrakech', after: 4 },
     ],
   },
+  {
+    // Compares the four comprehensive multi-region itineraries (10/12/14/15
+    // days) — distinct in scope from the Sahara-only 'how-many-days' guide
+    // under MERZOUGA_GUIDES above (that one answers "how many nights in
+    // Merzouga itself"; this one answers "which whole-country route and
+    // length"), so the two do not duplicate or cannibalize each other.
+    // Every route, city and night-count below is taken directly from each
+    // tour's own itineraryDays/routeIds in src/data/content.ts and its
+    // whyChoose/bestFor copy in src/data/tourDepth.ts — nothing invented,
+    // no prices or starting-price claims.
+    kind: 'travel-info',
+    slug: 'how-many-days-in-morocco',
+    title: 'How Many Days Do You Need in Morocco? 10, 12, 14 or 15 Days',
+    pageTitle: 'How Many Days in Morocco? 10, 12, 14 & 15-Day Itineraries Compared',
+    description: 'Comparing our 10, 12, 14 and 15-day private Morocco itineraries — real routes, pace and Sahara time for each, to help you choose the right length for your trip.',
+    ogImage: '/images/curated/panoramic-view-chefchaouen-rif-mountains.webp',
+    heroImage: '/images/curated/panoramic-view-chefchaouen-rif-mountains.webp',
+    heroAlt: 'Panoramic view over Chefchaouen and the Rif Mountains, a shared stop on three of these private Morocco itineraries',
+    intro: "Morocco rewards time, but more days should mean more of the country, not just more driving. We run four private itineraries of different lengths — 10, 12, 14 and 15 days — each built from the same real routes, but starting, finishing and covering different ground. Here is what actually changes between them, so you can match the length to the time you have.",
+    sections: [
+      {
+        heading: '10 Days — Morocco Highlights & Sahara',
+        paragraphs: [
+          "Starts with arrival in Casablanca and ends in Marrakech — a one-way route, not a loop back to where you started. In between: Rabat, two full days in Chefchaouen, a guided day in Fes, two full nights at a desert camp near Merzouga with a full day around Erg Chebbi in between, then the Dades Valley, Todra Gorge and Aït Ben Haddou on the way to Marrakech.",
+          "A comfortable, general-audience pace built for first-time visitors who want the country's best-known regions — the north, the imperial cities, the Sahara and Marrakech — without a two-week commitment.",
+        ],
+      },
+      {
+        heading: '12 Days — Northern Morocco, Imperial Cities & Sahara',
+        paragraphs: [
+          "Starts with arrival in Tangier and ends with departure from Marrakech. The route covers genuinely new ground for a Tangier arrival: Chefchaouen as a real two-night stay rather than a rushed overnight, Fes, two full nights at Erg Chebbi, the Dades Valley and Todra Gorge, Aït Ben Haddou, then a full day in Marrakech plus a day trip to the Atlas Mountains at Imlil before departure.",
+          "Suited to travelers arriving via Tangier, or anyone who wants the north and the Rif Mountains given real time rather than a single overnight stop on the way to somewhere else.",
+        ],
+      },
+      {
+        heading: '14 Days — Grand Morocco Journey',
+        paragraphs: [
+          "Starts in Marrakech and ends with departure from Casablanca — the broadest single route of the four. It adds the Atlantic coast (Essaouira and Agadir) and the south (Ouarzazate) to the same Dades Valley, Todra Gorge, two-night Erg Chebbi stay, Fes and Chefchaouen legs used by the shorter tours, then continues through Meknès and Rabat to finish in Casablanca.",
+          "Built for travelers with two weeks who want to understand how Morocco's regions relate to each other rather than seeing one of them in isolation — multi-night stops in Fes and Chefchaouen instead of a different city every single day.",
+        ],
+      },
+      {
+        heading: '15 Days — The Ultimate Morocco Grand Adventure',
+        paragraphs: [
+          "Starts with arrival in Tangier and finishes back in Marrakech after a loop through Essaouira. It is the only one of the four that visits two separate Sahara regions: two nights at Erg Chebbi near Merzouga, then on through Zagora and M'Hamid to a further night at Erg Chigaga, reached by the route's one genuine 4x4 desert transfer — everything else is paved-road driving.",
+          "For travelers with real time who want to go further than the 14-day route: a second, wilder desert region in exchange for a longer coastal stretch.",
+        ],
+      },
+      {
+        heading: '10, 12, 14 and 15 Days at a Glance',
+        paragraphs: [
+          "The same core legs — Chefchaouen, Fes, two nights at Erg Chebbi, the Dades Valley and Todra Gorge — recur across all four routes. What changes is the start and end city, how much of the coast and south is included, and whether a second desert region is added.",
+        ],
+        bullets: [
+          '10 Days / 9 Nights — Casablanca to Marrakech: Rabat, Chefchaouen, Fes, 2 nights at Erg Chebbi, Dades Valley, Todra Gorge, Aït Ben Haddou.',
+          '12 Days / 11 Nights — Tangier to Marrakech: Chefchaouen (2 nights), Fes, 2 nights at Erg Chebbi, Dades Valley, Todra Gorge, Aït Ben Haddou, a day in the Atlas at Imlil.',
+          '14 Days / 13 Nights — Marrakech to Casablanca: Essaouira, Agadir, Ouarzazate, Aït Ben Haddou, Dades Valley, Todra Gorge, 2 nights at Erg Chebbi, Fes, Meknès, Chefchaouen, Rabat.',
+          "15 Days / 14 Nights — Tangier to Marrakech: Chefchaouen, Fes, 2 nights at Erg Chebbi, Zagora, a night at Erg Chigaga (a second desert region), Aït Ben Haddou, a day in Essaouira.",
+        ],
+      },
+      {
+        heading: 'The quick answer',
+        paragraphs: [
+          "10 days: the classic highlights at a comfortable pace, Casablanca to Marrakech. 12 days: the same desert and imperial-cities core, entered from Tangier with real time in the north. 14 days: the broadest single circuit, adding the Atlantic coast and the south, Marrakech to Casablanca. 15 days: the only route with two separate Sahara regions, Tangier to Marrakech. Every one of these routes can be adjusted — tell us the time you actually have and we can shape a private itinerary around it.",
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Is 10 days enough to see Morocco?', answer: "Ten days covers the country's best-known regions at a comfortable pace — the north, the imperial cities, the Sahara and Marrakech — but it is one route among four, not the only way to do it. If a particular region interests you more, a longer version gives it more room." },
+      { question: "What's the real difference between the 12-day and 14-day routes?", answer: 'Different starting cities and different regions, not just two extra days. The 12-day tour starts in Tangier and stays within the north, imperial cities and Sahara; the 14-day tour starts in Marrakech and adds the Atlantic coast and the south, finishing in Casablanca.' },
+      { question: 'Which itinerary spends the most time in the Sahara?', answer: 'All four spend two full nights at a desert camp near Merzouga. The 15-day route is the only one that continues on to a second, more remote desert region at Erg Chigaga for an additional night.' },
+      { question: 'Can these itineraries be shortened, extended or adjusted?', answer: "Yes — every route described here already exists in shorter forms as well, and each one can be adjusted for your dates, pace and interests. Tell us how much time you have and what you want to see, and we will shape a private itinerary around it." },
+      { question: 'Do I need to start and end in the same city?', answer: 'No. Three of these four routes are one-way, with different arrival and departure cities — only the 15-day route returns to Marrakech. One-way routing is normal for a trip this length and avoids retracing the same roads.' },
+    ],
+    tours: ['10-day-morocco-highlights-sahara', '12-day-northern-morocco-imperial-cities-sahara', '14-day-grand-morocco-journey', '15-day-ultimate-morocco-grand-adventure'],
+    destinations: ['marrakech', 'fes', 'merzouga', 'erg-chebbi', 'chefchaouen', 'tangier', 'casablanca'],
+    relatedGuides: ['best-time-to-visit-morocco', 'getting-around-morocco', 'morocco-basics'],
+  },
 ];
 export const ALL_HUB_PAGES: HubPage[] = [...MERZOUGA_GUIDES, ...COMPARISONS, ...TRAVEL_INFO];
 export function hubPageBySlug(slug: string, kind: HubKind): HubPage | undefined {

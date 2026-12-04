@@ -380,3 +380,19 @@ export const SAHARA_CROSSING_TOUR_IDS = [
   '3-day-fes-merzouga-sahara',
   '4-day-fes-marrakech-via-merzouga',
 ];
+
+/**
+ * The four comprehensive, multi-region private journeys (10/12/14/15 days).
+ * Added per GSC evidence (Dec 2026 export): real search demand exists for
+ * long/"grand tour" Morocco itineraries (e.g. "marrakech itinerary 14 days"
+ * — 338 impressions, page-1 position, ~0 clicks), but none of these products
+ * previously had a single curated placement anywhere site-wide. Single
+ * source of truth for the live Footer ("Private Morocco Tours" list) and
+ * its prerendered crawlable mirror (scripts/prerender.ts, buildFooterContent).
+ */
+export const LONG_TOUR_IDS = [
+  '10-day-morocco-highlights-sahara',
+  '12-day-northern-morocco-imperial-cities-sahara',
+  '14-day-grand-morocco-journey',
+  '15-day-ultimate-morocco-grand-adventure',
+];

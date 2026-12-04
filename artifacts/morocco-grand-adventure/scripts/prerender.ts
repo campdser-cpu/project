@@ -33,7 +33,7 @@ import { fileURLToPath } from 'node:url';
 
 import { destinations, contactInfo, reviews, type Review, type Tour, type Destination } from '../src/data/content';
 import { BLOG_ARTICLE_SECTIONS, type BlogSection, parseParagraph } from '../src/data/blog-article-sections';
-import { CITY_HUBS, TOUR_DEPARTURE_CITY, CITY_HUB_DURATIONS, tourIdsForCity, tourDurationDays, DAY_TRIP_PRODUCT_IDS, FEATURED_TOUR_IDS, SAHARA_CROSSING_TOUR_IDS } from '../src/data/tour-hierarchy';
+import { CITY_HUBS, TOUR_DEPARTURE_CITY, CITY_HUB_DURATIONS, tourIdsForCity, tourDurationDays, DAY_TRIP_PRODUCT_IDS, FEATURED_TOUR_IDS, SAHARA_CROSSING_TOUR_IDS, LONG_TOUR_IDS } from '../src/data/tour-hierarchy';
 import { AIRPORTS, DOMESTIC_ROUTE_FACTS, airportByIata } from '../src/data/airports';
 import { googleFlightsToCityUrl } from '../src/lib/flights/links';
 import { MERZOUGA_GUIDES, COMPARISONS, TRAVEL_INFO, type HubPage } from '../src/data/seoHub';
@@ -1429,6 +1429,13 @@ function buildFooterContent(lang: Lang, rest: string): string {
   const destinationItems = getLocalizedDestinations(lang)
     .map((d) => `      <li>${link(`${SITE_URL}/${lang}/destinations/${d.id}`, d.name)}</li>`)
     .join('\n');
+  // The four comprehensive 10/12/14/15-day private journeys (LONG_TOUR_IDS,
+  // src/data/tour-hierarchy.ts) — mirrors the live Footer's "Private Morocco
+  // Tours" list addition (Phase 3), so these routes get a curated, crawlable
+  // link from every prerendered page's static HTML, not only from the
+  // hydrated app or the incidental routeIds-overlap "You May Also Like" links
+  // a couple of short tours already carry.
+  const longTourItems = LONG_TOUR_IDS.map((id) => getLocalizedTour(id, lang)).filter((t): t is NonNullable<typeof t> => Boolean(t)).map((t) => `      <li>${link(`${SITE_URL}/${lang}/tours/${t.id}`, t.name)}</li>`).join('\n');
   // Plan-your-trip group: the itinerary builder, Things To Do, and contact.
   // (The quote CTA and the itinerary builder both lead to /trip-builder —
   // production permanently redirects /book there, see vercel.json.)
@@ -1441,7 +1448,7 @@ function buildFooterContent(lang: Lang, rest: string): string {
   const experienceItems = Object.keys(EXPERIENCE_PAGE_ROUTES)
     .map((rest) => `      <li>${link(`${SITE_URL}/${lang}${rest}`, experienceLabel(rest, lang))}</li>`)
     .join('\n');
-  return `<footer class="prerendered-site-footer">\n  <div>\n  <h2>${escapeHtml(tr(lang, 'nav_tours'))}</h2>\n  <ul>\n${cityItems}\n  </ul>\n  </div>\n  <div>\n  <h2>${escapeHtml(tr(lang, 'nav_destinations') || 'Destinations')}</h2>\n  <ul>\n${destinationItems}\n  </ul>\n  </div>\n  <div>\n  <h2>${escapeHtml(tr(lang, 'nav_experiences') || 'Experiences')}</h2>\n  <ul>\n${experienceItems}\n  </ul>\n  </div>\n  <div>\n  <h2>${escapeHtml(tr(lang, 'footer_plan_title'))}</h2>\n  <ul>\n${planItems}\n  </ul>\n  </div>\n${buildLanguageNav(rest)}</footer>\n`;
+  return `<footer class="prerendered-site-footer">\n  <div>\n  <h2>${escapeHtml(tr(lang, 'nav_tours'))}</h2>\n  <ul>\n${cityItems}\n  </ul>\n  </div>\n  <div>\n  <h2>${escapeHtml(tr(lang, 'footer_grand_tours'))}</h2>\n  <ul>\n${longTourItems}\n  </ul>\n  </div>\n  <div>\n  <h2>${escapeHtml(tr(lang, 'nav_destinations') || 'Destinations')}</h2>\n  <ul>\n${destinationItems}\n  </ul>\n  </div>\n  <div>\n  <h2>${escapeHtml(tr(lang, 'nav_experiences') || 'Experiences')}</h2>\n  <ul>\n${experienceItems}\n  </ul>\n  </div>\n  <div>\n  <h2>${escapeHtml(tr(lang, 'footer_plan_title'))}</h2>\n  <ul>\n${planItems}\n  </ul>\n  </div>\n${buildLanguageNav(rest)}</footer>\n`;
 }
 
 // Crawlable language-version links for the current page. The hrefs are exactly

@@ -238,7 +238,7 @@ export const TOUR_DEPTH: Record<string, TourDepth> = {
       'Multi-night stops in Fes and Chefchaouen instead of a different city every day.',
     ],
     bestFor: 'Travellers with two weeks who want to understand how Morocco’s regions relate to each other rather than seeing one of them in isolation. If two weeks is more than you have, the same route exists in shorter forms.',
-    guideLinks: ['marrakech-to-merzouga', 'camel-trekking', 'luxury-desert-camps', 'how-many-days', 'best-time-to-visit'],
+    guideLinks: ['how-many-days-in-morocco', 'marrakech-to-merzouga', 'camel-trekking', 'luxury-desert-camps', 'how-many-days', 'best-time-to-visit'],
   },
   '10-day-morocco-highlights-sahara': {
     whyChoose: [
@@ -247,7 +247,7 @@ export const TOUR_DEPTH: Record<string, TourDepth> = {
       'Finishes in Marrakech rather than looping back to Casablanca, so the last days aren’t a return drive.',
     ],
     bestFor: 'First-time visitors who want the country’s best-known regions — the north, the imperial cities, the Sahara and Marrakech — without a two-week commitment. Ask about the 12 or 15-day versions if you have more time.',
-    guideLinks: ['marrakech-to-merzouga', 'camel-trekking', 'luxury-desert-camps', 'how-many-days', 'best-time-to-visit'],
+    guideLinks: ['how-many-days-in-morocco', 'marrakech-to-merzouga', 'camel-trekking', 'luxury-desert-camps', 'how-many-days', 'best-time-to-visit'],
     relatedTourIds: ['12-day-northern-morocco-imperial-cities-sahara', '15-day-ultimate-morocco-grand-adventure', 'casablanca-8-day'],
   },
   '12-day-northern-morocco-imperial-cities-sahara': {
@@ -257,7 +257,7 @@ export const TOUR_DEPTH: Record<string, TourDepth> = {
       'Includes a day in the High Atlas foothills at Imlil, on top of the desert and imperial cities.',
     ],
     bestFor: 'Travellers arriving via Tangier, or anyone who wants the north and the Rif Mountains given real time rather than a single overnight on the way to somewhere else.',
-    guideLinks: ['marrakech-to-merzouga', 'camel-trekking', 'luxury-desert-camps', 'how-many-days', 'best-time-to-visit'],
+    guideLinks: ['how-many-days-in-morocco', 'marrakech-to-merzouga', 'camel-trekking', 'luxury-desert-camps', 'how-many-days', 'best-time-to-visit'],
     relatedTourIds: ['10-day-morocco-highlights-sahara', '15-day-ultimate-morocco-grand-adventure', 'tangier-5-day'],
   },
   '15-day-ultimate-morocco-grand-adventure': {
@@ -267,7 +267,7 @@ export const TOUR_DEPTH: Record<string, TourDepth> = {
       'Covers the north, the imperial cities, two deserts and the Atlantic coast at Essaouira without compressing any of them into a single rushed day.',
     ],
     bestFor: 'Travellers with real time who want to go further than our 14-day Grand Morocco tour — a second, wilder desert region instead of a longer coastal stretch.',
-    guideLinks: ['marrakech-to-merzouga', 'camel-trekking', 'luxury-desert-camps', 'how-many-days', 'best-time-to-visit'],
+    guideLinks: ['how-many-days-in-morocco', 'marrakech-to-merzouga', 'camel-trekking', 'luxury-desert-camps', 'how-many-days', 'best-time-to-visit'],
     relatedTourIds: ['14-day-grand-morocco-journey', '12-day-northern-morocco-imperial-cities-sahara', '10-day-morocco-highlights-sahara'],
   },
   '8-day-marrakech-essaouira-agadir-sahara': {
