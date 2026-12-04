@@ -1154,7 +1154,7 @@ function buildAboutContent(lang: Lang): string {
   // PremiumAboutSection.tsx renders. No invented titles or biographies.
   const TEAM = [
     { name: 'Mohamed Boughrara', roleKey: 'abt_people_founder_t', src: '/images/guide/mohamed-boughrara-founder-kasbah-portrait.webp', w: 1073, h: 1600 },
-    { name: 'Mostapha', roleKey: 'abt_people_desertguide_t', src: '/images/guide/mostapha-desert-guide-camel-portrait.webp', w: 2212, h: 1661 },
+    { name: 'Mustapha Ouargaga', roleKey: 'abt_people_desertguide_t', src: '/images/guide/mostapha-wargaga-senior-desert-guide-sahara-sunset.webp', w: 1080, h: 1186 },
     { name: 'Mohamed Amraoui', roleKey: 'abt_people_desertguide_t', src: '/images/guide/mohamed-amraoui-desert-guide-portrait.webp', w: 960, h: 1280 },
   ];
   // Desert camps Morocco Grand Adventure works with (not owned by the

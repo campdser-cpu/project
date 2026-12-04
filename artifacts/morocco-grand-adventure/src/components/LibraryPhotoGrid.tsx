@@ -16,6 +16,10 @@ interface Props {
   sizes?: string;
   figCaption?: boolean;
   priorityFirst?: boolean;
+  /** Internal asset-ID badge (e.g. "MGA-041") — on by default everywhere this
+   * grid is already used; set false to hide it on pages where it reads as an
+   * internal tracking label rather than customer-facing content. */
+  showAssetId?: boolean;
 }
 
 export default function LibraryPhotoGrid({
@@ -24,6 +28,7 @@ export default function LibraryPhotoGrid({
   sizes = '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw',
   figCaption = true,
   priorityFirst = false,
+  showAssetId = true,
 }: Props) {
   if (photos.length === 0) return null;
   return (
@@ -44,12 +49,14 @@ export default function LibraryPhotoGrid({
               fetchPriority={priorityFirst && i === 0 ? 'high' : undefined}
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
-            <span
-              className="absolute top-2 left-2 bg-background/85 text-muted-foreground text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-full border border-border"
-              aria-hidden="true"
-            >
-              {photo.assetId}
-            </span>
+            {showAssetId && (
+              <span
+                className="absolute top-2 left-2 bg-background/85 text-muted-foreground text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-full border border-border"
+                aria-hidden="true"
+              >
+                {photo.assetId}
+              </span>
+            )}
           </div>
           {figCaption && (
             <figcaption className="px-4 py-3 text-sm text-muted-foreground leading-relaxed">{photo.description}</figcaption>

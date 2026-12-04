@@ -16,7 +16,7 @@ const FOUNDER_PHOTO = {
 
 const GUIDES = [
   { name: 'Mohamed Boughrara', image: '/images/guide/mohamed-boughrara-founder-kasbah-portrait.webp', role: 'abt_people_founder_t', desc: 'abt_people_founder_d' },
-  { name: 'Mostapha', image: '/images/guide/mostapha-desert-guide-camel-portrait.webp', role: 'abt_people_desertguide_t', desc: 'abt_people_desertguide_d' },
+  { name: 'Mustapha Ouargaga', image: '/images/guide/mostapha-wargaga-senior-desert-guide-sahara-sunset.webp', role: 'abt_people_desertguide_t', desc: 'abt_people_desertguide_d' },
   { name: 'Mohamed Amraoui', image: '/images/guide/mohamed-amraoui-desert-guide-portrait.webp', role: 'abt_people_desertguide_t', desc: 'abt_people_desertguide_d' },
 ] as const;
 
@@ -155,28 +155,8 @@ export default function PremiumAboutSection() {
               </article>
             ))}
           </div>
-          <div className="max-w-6xl mx-auto mt-16">
-            <h3 className="font-serif text-2xl md:text-3xl text-foreground mb-3">{t('abt_cars_h3')}</h3>
-            <p className="text-muted-foreground max-w-2xl mb-8">{t('abt_cars_p')}</p>
-            <div className="grid sm:grid-cols-3 gap-4 md:gap-6">
-              <figure className="rounded-3xl overflow-hidden border border-border">
-                <img src="/images/personal/guests-van.webp" srcSet="/images/personal/guests-van-480w.webp 480w, /images/personal/guests-van-768w.webp 768w, /images/personal/guests-van.webp 1024w" sizes="(max-width: 640px) 100vw, 33vw" alt={t('abt_photo_van_alt')} loading="lazy" decoding="async" width={1024} height={683} className="w-full h-48 md:h-56 object-cover" />
-                <figcaption className="p-4 text-sm text-muted-foreground">{t('abt_cars_van')}</figcaption>
-              </figure>
-              <figure className="rounded-3xl overflow-hidden border border-border">
-                <img src="/images/personal/group-atlas.webp" srcSet="/images/personal/group-atlas-480w.webp 480w, /images/personal/group-atlas-768w.webp 768w, /images/personal/group-atlas.webp 1024w" sizes="(max-width: 640px) 100vw, 33vw" alt={t('abt_photo_group_alt')} loading="lazy" decoding="async" width={1024} height={683} className="w-full h-48 md:h-56 object-cover" />
-                <figcaption className="p-4 text-sm text-muted-foreground">{t('abt_cars_group')}</figcaption>
-              </figure>
-              <figure className="rounded-3xl overflow-hidden border border-border">
-                <img src="/images/personal/guests-sunset.webp" srcSet="/images/personal/guests-sunset-480w.webp 480w, /images/personal/guests-sunset-768w.webp 768w, /images/personal/guests-sunset.webp 1024w" sizes="(max-width: 640px) 100vw, 33vw" alt={t('abt_photo_sunset_alt')} loading="lazy" decoding="async" width={1024} height={683} className="w-full h-48 md:h-56 object-cover" />
-                <figcaption className="p-4 text-sm text-muted-foreground">{t('abt_cars_sunset')}</figcaption>
-              </figure>
-            </div>
-          </div>
         </div>
       </section>
-
-
 
       {/* 5 — The people */}
       <section className="py-20 md:py-32 bg-card border-y border-border [content-visibility:auto] [contain-intrinsic-size:auto_1200px]">
@@ -191,17 +171,15 @@ export default function PremiumAboutSection() {
               </div>
             ))}
           </div>
-          <div className="space-y-16 max-w-6xl mx-auto">
-            {GUIDES.map((g, i) => (
-              <div key={g.name} className="grid md:grid-cols-[280px_1fr] gap-8 md:gap-12 items-center">
-                <div className={`w-56 md:w-full aspect-[4/5] rounded-3xl overflow-hidden border border-border ${i % 2 ? 'md:order-2' : ''}`}>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 md:gap-8 max-w-5xl mx-auto">
+            {GUIDES.map((g) => (
+              <div key={g.name} className="text-center">
+                <div className="aspect-[4/5] rounded-3xl overflow-hidden border border-border mb-5">
                   <img src={g.image} alt={g.name} loading="lazy" decoding="async" width={640} height={800} className="w-full h-full object-cover" />
                 </div>
-                <div>
-                  <h3 className="font-serif text-2xl md:text-3xl text-foreground">{g.name}</h3>
-                  <p className="text-primary font-semibold mb-3">{t(g.role as any)}</p>
-                  <p className="text-muted-foreground leading-relaxed max-w-xl">{t(g.desc as any)}</p>
-                </div>
+                <h3 className="font-serif text-xl md:text-2xl text-foreground">{g.name}</h3>
+                <p className="text-primary font-semibold mb-3">{t(g.role as any)}</p>
+                <p className="text-muted-foreground leading-relaxed text-sm md:text-base">{t(g.desc as any)}</p>
               </div>
             ))}
           </div>
@@ -312,7 +290,7 @@ export default function PremiumAboutSection() {
               className="w-full h-auto object-contain bg-background"
             />
           </figure>
-          <LibraryPhotoGrid photos={fleetPhotos} aspect="h-56 md:h-72" />
+          <LibraryPhotoGrid photos={fleetPhotos} aspect="h-56 md:h-72" showAssetId={false} />
           <p className="text-center text-xs text-muted-foreground mt-6">{t('abt_fleet_cap')}</p>
           <div className="text-center mt-10">
             <Link

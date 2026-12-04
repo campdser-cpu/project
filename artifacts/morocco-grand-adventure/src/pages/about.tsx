@@ -5,7 +5,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 
 const GUIDES = [
   { name: 'Mohamed Boughrara', role: 'Founder', image: '/images/guide/mohamed-boughrara-founder-kasbah-portrait.webp' },
-  { name: 'Mostapha', role: 'Desert Guide', image: '/images/guide/mostapha-desert-guide-camel-portrait.webp' },
+  { name: 'Mustapha Ouargaga', role: 'Desert Guide', image: '/images/guide/mostapha-wargaga-senior-desert-guide-sahara-sunset.webp' },
   { name: 'Mohamed Amraoui', role: 'Desert Guide', image: '/images/guide/mohamed-amraoui-desert-guide-portrait.webp' },
 ];
 
