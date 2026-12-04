@@ -175,7 +175,7 @@ export const routeMetadata: Record<string, RouteMeta> = {
   '/student-tours/10-day-morocco-student-tour':{title:"10-Day Morocco Student Tour | Imperial Cities, Rif & Sahara",description:"A ten-day student route linking Marrakech, Aït Ben Haddou, the Erg Chebbi Sahara, Fes and Chefchaouen. For university and student groups.",ogImage:'/images/student-tours/student-group-ait-ben-haddou-entrance.jpg'},
   '/student-tours/university-groups':{title:'University Group Travel Morocco | Student Tours',description:'How group size, lead time and logistics shape a Moroccan student programme \u2014 from small groups to larger groups considered with advance planning.',ogImage:'/images/student-tours/og-student-tours.jpg'},
   '/student-tours':{title:'Student Trips to Morocco | University & Group Travel',description:'Small-group student trips to Morocco for university and school groups — Marrakech, Aït Ben Haddou and a night in the Sahara at Merzouga. New dates released weekly.',ogImage:'/images/student-tours/og-student-tours.jpg'},
-  '/about':{title:'About Us | Morocco, Beyond the Journey',description:'Meet Morocco Grand Adventure — desert guides from Merzouga sharing the whole of Morocco through private, locally-designed journeys.',ogImage:'/images/about/about-dune-1600.webp'},
+  '/about':{title:'About Us | Morocco, Beyond the Journey',description:'Meet Morocco Grand Adventure — desert guides from Merzouga sharing the whole of Morocco through private, locally-designed journeys.',ogImage:'/images/guide/mohamed-boughrara-founder-sahara-portrait.webp'},
   '/contact':{title:'Contact Morocco Grand Adventure — Plan Your Morocco Journey',description:'Contact Morocco Grand Adventure by WhatsApp, email or phone to plan your Morocco journey.',ogImage:'/images/dest/merzouga.jpg'},
   '/desert-tours':{title:'Sahara Desert Tours in Morocco — Private Trips to Merzouga',description:'Private Sahara desert tours from Marrakech, Fes, Casablanca or Agadir — 2 to 14 days, camel trekking at Erg Chebbi and a night at a Merzouga desert camp.',ogImage:'/images/dest/merzouga.jpg'},
   '/flights':{title:'Morocco Flights — Compare Routes, Explore Airports & Plan Your Trip',description:'Explore Moroccan airports, compare domestic and international flight routes, and search directly with the airline — plus a free trip budget planner.',ogImage:'/images/dest/marrakech.jpg'},
@@ -281,6 +281,7 @@ function humanizeAlt(url: string): string {
  */
 /** Share images whose filename alone would describe them poorly (alt follows the photo's own record). */
 const OG_IMAGE_ALTS: Record<string, string> = {
+  '/images/guide/mohamed-boughrara-founder-sahara-portrait.webp': 'Mohamed Boughrara, founder of Morocco Grand Adventure, smiling in the dunes of the Sahara',
   '/images/og/morocco-grand-adventure-sahara.jpg': 'Berber guide leading a camel caravan across the Erg Chebbi dunes at dusk',
   '/images/tours/camel-trek-sunset-erg-chebbi.jpg': 'Berber guide leading a camel caravan across the Erg Chebbi dunes at dusk',
   '/images/tours/couple-sunset-erg-chebbi.jpg': 'Silhouette of a couple watching the sunset from an Erg Chebbi dune',

@@ -1149,19 +1149,65 @@ function buildAboutContent(lang: Lang): string {
   // Our Private Fleet: official photo library MGA-041…045 (real PDF photographs)
   const fleet = publishablePhotosForContexts(['fleet']);
   const fleetFigs = fleet.map((p) => libraryPhotoFigure(p)).join('\n');
+  // Real team photographs, extracted from the supplied "About Us" PDF —
+  // same three people, names and photos the live GUIDES array in
+  // PremiumAboutSection.tsx renders. No invented titles or biographies.
+  const TEAM = [
+    { name: 'Mohamed Boughrara', roleKey: 'abt_people_founder_t', src: '/images/guide/mohamed-boughrara-founder-kasbah-portrait.webp', w: 1073, h: 1600 },
+    { name: 'Mostapha', roleKey: 'abt_people_desertguide_t', src: '/images/guide/mostapha-desert-guide-camel-portrait.webp', w: 2212, h: 1661 },
+    { name: 'Mohamed Amraoui', roleKey: 'abt_people_desertguide_t', src: '/images/guide/mohamed-amraoui-desert-guide-portrait.webp', w: 960, h: 1280 },
+  ];
+  // Desert camps Morocco Grand Adventure works with (not owned by the
+  // company) — real, owner-confirmed partners, linked by name only.
+  const DESERT_CAMPS = [
+    { name: 'Tawada Desert Camp', url: 'https://www.tawadadesertcamp.com/' },
+    { name: 'Sahara Eden Camp', url: 'https://saharaedencamp.com/' },
+    { name: 'Sunrise Sahara Camp', url: 'https://sunrisesaharacamp.com/?lang=es' },
+  ];
+  const campLinks = DESERT_CAMPS.map((c) => `      <li>${link(c.url, c.name)}</li>`).join('\n');
+  const teamFigs = TEAM.map((p) => figureImg(p.src, p.name, `${p.name} — ${tr(lang, p.roleKey as any)}`, { width: p.w, height: p.h })).join('\n');
+  // Real desert camp & tent photographs, same PDF source as the team photos.
+  const CAMPS: { src: string; w: number; h: number; altKey: string }[] = [
+    { src: '/images/about/camp-night-firepit.webp', w: 1086, h: 1448, altKey: 'abt_camp_1_alt' },
+    { src: '/images/about/camp-tent-velvet.webp', w: 1080, h: 1080, altKey: 'abt_camp_2_alt' },
+    { src: '/images/about/camp-tent-beige.webp', w: 1080, h: 1350, altKey: 'abt_camp_3_alt' },
+    { src: '/images/about/camp-tent-royal.webp', w: 1080, h: 1080, altKey: 'abt_camp_4_alt' },
+    { src: '/images/about/camp-dunes-landscape.webp', w: 1568, h: 2352, altKey: 'abt_camp_5_alt' },
+    { src: '/images/about/camp-caravan-aerial.webp', w: 1080, h: 1350, altKey: 'abt_camp_6_alt' },
+    { src: '/images/about/camp-mirror-nook.webp', w: 1080, h: 1350, altKey: 'abt_camp_7_alt' },
+    { src: '/images/about/camp-sunset-silhouettes.webp', w: 1449, h: 2576, altKey: 'abt_camp_8_alt' },
+  ];
+  const campFigs = CAMPS.map((c) => {
+    const alt = tr(lang, c.altKey as any);
+    return figureImg(c.src, alt, alt, { width: c.w, height: c.h });
+  }).join('\n');
+  // Real transport composite photograph (Sprinter Van, Toyota Land Cruiser
+  // Prado TX, Ford Tourneo Custom, Hyundai H1) — same file the live page shows.
+  const transportFig = figureImg('/images/about/transport-fleet.webp', tr(lang, 'abt_transport_photo_alt'), tr(lang, 'abt_transport_photo_alt'), { width: 768, height: 432 });
   return h1(tr(lang, 'abt_hero_h1') || tr(lang, 'nav_about'))
     + paragraph(tr(lang, 'abt_hero_sub'))
     + h2(tr(lang, 'abt_story_h2'))
+    + figureImg('/images/guide/mohamed-boughrara-founder-sahara-portrait.webp', tr(lang, 'abt_story_photo_alt'), `Mohamed Boughrara — ${tr(lang, 'abt_story_photo_role')}`, { width: 1366, height: 2048 })
     + paragraph(tr(lang, 'abt_story_p1'))
     + paragraph(tr(lang, 'abt_story_p2'))
     + paragraph(tr(lang, 'abt_story_p3'))
     + h2(tr(lang, 'abt_grown_h2'))
     + ul(grewTitles)
+    + h2(tr(lang, 'abt_people_h2'))
+    + paragraph(tr(lang, 'abt_people_p'))
+    + (teamFigs ? `    <div class="grid gap-5 grid-cols-1 sm:grid-cols-3">\n${teamFigs}    </div>\n` : '')
+    + h2(tr(lang, 'abt_camps_h2'))
+    + paragraph(tr(lang, 'abt_camps_p'))
+    + (campFigs ? `    <div class="grid gap-5 grid-cols-2 lg:grid-cols-4">\n${campFigs}    </div>\n` : '')
+    + paragraph(tr(lang, 'abt_camps_cap'))
+    + rawParagraph(`<strong>${escapeHtml(tr(lang, 'abt_camps_partners_label'))}</strong>`)
+    + (campLinks ? `    <ul>\n${campLinks}\n    </ul>\n` : '')
     + h2(tr(lang, 'abt_geo_h2'))
     + paragraph(tr(lang, 'abt_geo_p'))
     + (geoLinks ? `    <ul>\n${geoLinks}\n    </ul>\n` : '')
     + h2(tr(lang, 'abt_fleet_h2'))
     + paragraph(tr(lang, 'abt_fleet_p'))
+    + `    <div class="grid gap-5 grid-cols-1">\n${transportFig}    </div>\n`
     + (fleetFigs ? `    <div class="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">\n${fleetFigs}    </div>\n` : '')
     + paragraph(tr(lang, 'abt_fleet_cap'))
     + h2(tr(lang, 'abt_why_h2'))

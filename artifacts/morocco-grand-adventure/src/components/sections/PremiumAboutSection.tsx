@@ -6,18 +6,35 @@ import LibraryPhotoGrid from '@/components/LibraryPhotoGrid';
 import { publishablePhotosForContexts } from '@/data/photoLibrary';
 import { StructuredData, buildReviewSchema } from '@/components/seo/StructuredData';
 
-/** Editorial About page — 10 sections, fully i18n via abt_* keys. */
-const DUNE_PHOTO = {
-  src: '/images/about/about-dune-1600.webp',
-  srcSet: '/images/about/about-dune-640.webp 640w, /images/about/about-dune-960.webp 960w, /images/about/about-dune-1600.webp 1600w',
-  width: 1600,
-  height: 1067,
+/** Editorial About page — 11 sections, fully i18n via abt_* keys. */
+const FOUNDER_PHOTO = {
+  src: '/images/guide/mohamed-boughrara-founder-sahara-portrait.webp',
+  srcSet: '/images/guide/mohamed-boughrara-founder-sahara-portrait-480w.webp 480w, /images/guide/mohamed-boughrara-founder-sahara-portrait-768w.webp 768w, /images/guide/mohamed-boughrara-founder-sahara-portrait.webp 1366w',
+  width: 1366,
+  height: 2048,
 };
 
 const GUIDES = [
-  { name: 'Mohamed Boughrara', image: '/images/guide/mohamed-boughrara-founder-desert-guide-merzouga.webp', role: 'abt_people_guides_t', desc: 'abt_people_guides_d' },
-  { name: 'Mostapha Wargaga', image: '/images/guide/mostapha-wargaga-senior-desert-guide-sahara-sunset.webp', role: 'abt_people_drivers_t', desc: 'abt_people_drivers_d' },
-  { name: 'Moha Amroui', image: '/images/guide/moha-amroui-desert-guide-camels-merzouga.webp', role: 'abt_people_hosts_t', desc: 'abt_people_hosts_d' },
+  { name: 'Mohamed Boughrara', image: '/images/guide/mohamed-boughrara-founder-kasbah-portrait.webp', role: 'abt_people_founder_t', desc: 'abt_people_founder_d' },
+  { name: 'Mostapha', image: '/images/guide/mostapha-desert-guide-camel-portrait.webp', role: 'abt_people_desertguide_t', desc: 'abt_people_desertguide_d' },
+  { name: 'Mohamed Amraoui', image: '/images/guide/mohamed-amraoui-desert-guide-portrait.webp', role: 'abt_people_desertguide_t', desc: 'abt_people_desertguide_d' },
+] as const;
+
+const DESERT_CAMPS = [
+  { name: 'Tawada Desert Camp', url: 'https://www.tawadadesertcamp.com/' },
+  { name: 'Sahara Eden Camp', url: 'https://saharaedencamp.com/' },
+  { name: 'Sunrise Sahara Camp', url: 'https://sunrisesaharacamp.com/?lang=es' },
+] as const;
+
+const CAMP_PHOTOS = [
+  { src: '/images/about/camp-night-firepit.webp', srcSet: '/images/about/camp-night-firepit-480w.webp 480w, /images/about/camp-night-firepit-768w.webp 768w, /images/about/camp-night-firepit-1080w.webp 1080w', width: 1086, height: 1448, altKey: 'abt_camp_1_alt' },
+  { src: '/images/about/camp-tent-velvet.webp', srcSet: '/images/about/camp-tent-velvet-480w.webp 480w, /images/about/camp-tent-velvet-768w.webp 768w', width: 1080, height: 1080, altKey: 'abt_camp_2_alt' },
+  { src: '/images/about/camp-tent-beige.webp', srcSet: '/images/about/camp-tent-beige-480w.webp 480w, /images/about/camp-tent-beige-768w.webp 768w', width: 1080, height: 1350, altKey: 'abt_camp_3_alt' },
+  { src: '/images/about/camp-tent-royal.webp', srcSet: '/images/about/camp-tent-royal-480w.webp 480w, /images/about/camp-tent-royal-768w.webp 768w', width: 1080, height: 1080, altKey: 'abt_camp_4_alt' },
+  { src: '/images/about/camp-dunes-landscape.webp', srcSet: '/images/about/camp-dunes-landscape-480w.webp 480w, /images/about/camp-dunes-landscape-768w.webp 768w, /images/about/camp-dunes-landscape-1200w.webp 1200w', width: 1568, height: 2352, altKey: 'abt_camp_5_alt' },
+  { src: '/images/about/camp-caravan-aerial.webp', srcSet: '/images/about/camp-caravan-aerial-480w.webp 480w, /images/about/camp-caravan-aerial-768w.webp 768w', width: 1080, height: 1350, altKey: 'abt_camp_6_alt' },
+  { src: '/images/about/camp-mirror-nook.webp', srcSet: '/images/about/camp-mirror-nook-480w.webp 480w, /images/about/camp-mirror-nook-768w.webp 768w', width: 1080, height: 1350, altKey: 'abt_camp_7_alt' },
+  { src: '/images/about/camp-sunset-silhouettes.webp', srcSet: '/images/about/camp-sunset-silhouettes-480w.webp 480w, /images/about/camp-sunset-silhouettes-768w.webp 768w, /images/about/camp-sunset-silhouettes-1200w.webp 1200w', width: 1449, height: 2576, altKey: 'abt_camp_8_alt' },
 ] as const;
 
 const DESTINATIONS = [
@@ -96,12 +113,12 @@ export default function PremiumAboutSection() {
             </div>
           </div>
           <figure className="rounded-3xl overflow-hidden border border-border">
-            <img src={DUNE_PHOTO.src} srcSet={DUNE_PHOTO.srcSet} sizes="(max-width: 1024px) 100vw, 50vw" width={DUNE_PHOTO.width} height={DUNE_PHOTO.height} alt={t('home_about_photo_alt')} loading="lazy" decoding="async" className="w-full h-auto object-cover" />
+            <img src={FOUNDER_PHOTO.src} srcSet={FOUNDER_PHOTO.srcSet} sizes="(max-width: 1024px) 100vw, 50vw" width={FOUNDER_PHOTO.width} height={FOUNDER_PHOTO.height} alt={t('abt_story_photo_alt')} loading="lazy" decoding="async" className="w-full h-auto object-cover" />
             <figcaption className="flex items-center gap-2.5 px-5 py-4 bg-card border-t border-border">
               <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
               <span className="font-serif text-foreground">Mohamed Boughrara</span>
               <span aria-hidden="true" className="text-primary">·</span>
-              <span className="text-muted-foreground text-sm">{t('home_about_caption_role')}</span>
+              <span className="text-muted-foreground text-sm">{t('abt_story_photo_role')}</span>
             </figcaption>
           </figure>
         </div>
@@ -191,6 +208,41 @@ export default function PremiumAboutSection() {
         </div>
       </section>
 
+      {/* 5.5 — Our Desert Camps & Experiences (real camp photography) */}
+      <section className="py-20 md:py-32 [content-visibility:auto] [contain-intrinsic-size:auto_900px]">
+        <div className="container mx-auto px-4">
+          <SectionHeading title={t('abt_camps_h2')} sub={t('abt_camps_p')} />
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 max-w-6xl mx-auto">
+            {CAMP_PHOTOS.map((p, i) => (
+              <div key={i} className={`rounded-2xl overflow-hidden border border-border ${i === 0 ? 'col-span-2 row-span-2' : ''}`}>
+                <img
+                  src={p.src}
+                  srcSet={p.srcSet}
+                  sizes={i === 0 ? '(max-width: 768px) 100vw, 50vw' : '(max-width: 768px) 50vw, 25vw'}
+                  width={p.width}
+                  height={p.height}
+                  alt={t(p.altKey as any)}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover aspect-square"
+                />
+              </div>
+            ))}
+          </div>
+          <p className="text-center text-xs text-muted-foreground mt-6">{t('abt_camps_cap')}</p>
+          <div className="text-center mt-8">
+            <p className="text-sm font-semibold text-foreground mb-3">{t('abt_camps_partners_label')}</p>
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
+              {DESERT_CAMPS.map((camp) => (
+                <a key={camp.url} href={camp.url} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:no-underline">
+                  {camp.name}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 6 — From the Sahara to the Atlantic */}
       <section className="py-20 md:py-32 [content-visibility:auto] [contain-intrinsic-size:auto_800px]">
         <div className="container mx-auto px-4 max-w-4xl">
@@ -243,10 +295,23 @@ export default function PremiumAboutSection() {
         </div>
       </section>
 
-      {/* 8 — Our Private Fleet (official photo library MGA-041…045) */}
+      {/* 8 — Our Transport (real composite photo) + official photo library MGA-041…045 */}
       <section className="py-20 md:py-32 bg-card border-y border-border [content-visibility:auto] [contain-intrinsic-size:auto_900px]">
         <div className="container mx-auto px-4">
           <SectionHeading title={t('abt_fleet_h2')} sub={t('abt_fleet_p')} />
+          <figure className="max-w-4xl mx-auto mb-16 rounded-3xl overflow-hidden border border-border">
+            <img
+              src="/images/about/transport-fleet.webp"
+              srcSet="/images/about/transport-fleet-480w.webp 480w, /images/about/transport-fleet.webp 768w"
+              sizes="(max-width: 768px) 100vw, 768px"
+              width={768}
+              height={432}
+              alt={t('abt_transport_photo_alt')}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto object-contain bg-background"
+            />
+          </figure>
           <LibraryPhotoGrid photos={fleetPhotos} aspect="h-56 md:h-72" />
           <p className="text-center text-xs text-muted-foreground mt-6">{t('abt_fleet_cap')}</p>
           <div className="text-center mt-10">
