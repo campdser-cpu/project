@@ -12,7 +12,7 @@ import { ScrollToTop } from '../ui/ScrollToTop';
 import { trackEvent } from '@/lib/analytics';
 import { TopicalLinks } from '../seo/TopicalLinks';
 import { useLocation } from 'wouter';
-import { getLocalizedTours, getLocalizedDestinations } from '@/i18n/content';
+import { getNavTourNames, getNavDestinationNames } from '@/data/nav-names';
 
 // Lazy: ConciergeChat and StickyBookingCTA only ever render after `idle`
 // turns true (see below), and — unlike WhatsAppButton — neither is imported
@@ -60,12 +60,12 @@ export function Layout({ children }: LayoutProps) {
   // rendering links.
   const whatsAppContext: WhatsAppButtonContext | undefined = tourMatch
     ? (() => {
-        const tour = getLocalizedTours(lang).find((t) => t.id === tourMatch[1]);
+        const tour = getNavTourNames(lang).find((t) => t.id === tourMatch[1]);
         return tour ? { tour: { name: tour.name, slug: tour.id } } : undefined;
       })()
     : destinationMatch
     ? (() => {
-        const destination = getLocalizedDestinations(lang).find((d) => d.id === destinationMatch[1]);
+        const destination = getNavDestinationNames(lang).find((d) => d.id === destinationMatch[1]);
         return destination ? { destination: { name: destination.name } } : undefined;
       })()
     : undefined;

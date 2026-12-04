@@ -15,7 +15,7 @@
 // No API key or credential lives here or anywhere in client code — the Resend
 // key is a server-side env var read only by api/inquiry.ts.
 // ─────────────────────────────────────────────────────────────────────────────
-import { contactInfo } from '@/data/content';
+import { contactInfo } from '@/data/contactInfo';
 
 /** Same resolution order already used by TourInquiryForm.tsx: an env override, else same-origin /api. */
 const API_BASE = (typeof import.meta !== 'undefined' && (import.meta as { env?: Record<string, string> }).env?.VITE_API_URL) || '/api';

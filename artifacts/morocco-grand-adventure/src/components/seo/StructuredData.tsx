@@ -9,7 +9,7 @@
  * between detail pages never leaves stale JSON-LD behind.
  */
 import { useEffect } from 'react';
-import { contactInfo } from '@/data/content';
+import { contactInfo } from '@/data/contactInfo';
 import { hasPublishedPrice } from '@/lib/promo';
 import { t as translate, type Lang } from '@/i18n';
 import { getLocalizedRouteMeta } from '@/components/seo/route-metadata';

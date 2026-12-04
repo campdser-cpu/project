@@ -6,7 +6,10 @@ import './index.css';
 
 import { parseLangPath, preferredLang } from './lib/i18n-routing';
 import { loadLocale } from './i18n';
-import { loadContent } from './i18n/content';
+// Lightweight registry-only import (not the full './i18n/content', whose
+// localization helpers eagerly pull in the ~300 KB src/data/content.ts) —
+// see src/i18n/content/registry.ts.
+import { loadContent } from './i18n/content/registry';
 import { loadGuides } from './i18n/guides';
 import { loadExperiences } from './i18n/experiences';
 

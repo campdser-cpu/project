@@ -21,59 +21,16 @@ import {
   type Destination,
 } from '@/data/content';
 import type { Lang } from '@/i18n/index';
-import type { ContentOverlay } from './types';
 import { tourDepthFor, type TourDepth } from '@/data/tourDepth';
 import { BLOG_ARTICLE_SECTIONS, BLOG_ARTICLE_CTA, type BlogSection, type BlogCta } from '@/data/blog-article-sections';
 import type { StudentTour } from '@/data/student-tours';
+// Registry (registerOverlay/getOverlay/loadContent/pickText/pickArr) now
+// lives in ./registry.ts, which has ZERO import from @/data/content — see
+// that file's header comment for why. Re-exported below so every existing
+// consumer of registerOverlay/loadContent from '@/i18n/content' is unaffected.
+import { registerOverlay, getOverlay, loadContent, pickText, pickArr } from './registry';
 
-// ── Locale overlay registry ─────────────────────────────────────────────────
-const overlayRegistry: Partial<Record<Lang, ContentOverlay>> = {};
-
-export function registerOverlay(lang: Lang, data: ContentOverlay): void {
-  overlayRegistry[lang] = data;
-}
-
-function getOverlay(lang: Lang): ContentOverlay | undefined {
-  return overlayRegistry[lang];
-}
-
-/**
- * Lazy loaders, one split chunk per locale. English has no overlay (it is the
- * canonical source), so only the other 10 languages are loaded on demand.
- */
-const OVERLAY_LOADERS: Partial<Record<Lang, () => Promise<{ default: ContentOverlay }>>> = {
-  fr: () => import('./generated/fr.json'),
-  es: () => import('./generated/es.json'),
-  it: () => import('./generated/it.json'),
-  de: () => import('./generated/de.json'),
-  nl: () => import('./generated/nl.json'),
-  pt: () => import('./generated/pt.json'),
-  zh: () => import('./generated/zh.json'),
-  ja: () => import('./generated/ja.json'),
-  ko: () => import('./generated/ko.json'),
-  ar: () => import('./generated/ar.json'),
-};
-
-/**
- * Load (and register) the content overlay for a single locale. English is the
- * base, so it resolves immediately. Idempotent — safe to call repeatedly.
- */
-export async function loadContent(lang: Lang): Promise<void> {
-  if (lang === 'en' || overlayRegistry[lang]) return;
-  const loader = OVERLAY_LOADERS[lang];
-  if (!loader) return;
-  const mod = await loader();
-  registerOverlay(lang, mod.default as ContentOverlay);
-}
-
-function pickText(base: string, over: string | undefined): string {
-  return over != null && over !== '' ? over : base;
-}
-
-function pickArr(base: string[], over: (string | undefined)[] | undefined): string[] {
-  if (!over) return base;
-  return base.map((b, i) => pickText(b, over[i]));
-}
+export { registerOverlay, loadContent };
 
 export function localizeDestination(d: Destination, lang: Lang): Destination {
   const o = getOverlay(lang)?.destinations?.[d.id];

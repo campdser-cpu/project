@@ -5,7 +5,7 @@ import { Menu, X, ChevronDown, Globe } from 'lucide-react';
 import { Logo } from './Logo';
 import { contactInfo } from '@/data/contactInfo';
 import { CITY_HUBS, CITY_HUB_DURATIONS } from '@/data/tour-hierarchy';
-import { getLocalizedDestinations } from '@/i18n/content';
+import { getNavDestinationNames } from '@/data/nav-names';
 import { useLanguage, languages } from '@/contexts/LanguageContext';
 import { parseLangPath, langHref } from '@/lib/i18n-routing';
 import { fmtTemplate } from '../tours/intl';
@@ -28,7 +28,10 @@ export function Navbar() {
   // ?text= at all, unlike every other WhatsApp CTA on the site.
   const navWhatsappHref = `${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, lang))}`;
   const currentLang = languages.find((l) => l.code === lang) ?? languages[0];
-  const destinations = getLocalizedDestinations(lang);
+  // Only id+name are ever used below (the dropdown/mobile lists), so this
+  // reads from the lightweight nav-names dataset rather than the full
+  // tour/destination catalog — see scripts/generate-nav-names.mjs.
+  const destinations = getNavDestinationNames(lang);
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 50);

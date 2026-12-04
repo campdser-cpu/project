@@ -1,7 +1,10 @@
 import { createContext, useContext, useEffect, type ReactNode } from 'react';
 import { navigate } from 'wouter/use-browser-location';
 import { type Lang, languages, t as translate, loadLocale } from '../i18n/index';
-import { loadContent } from '../i18n/content';
+// Lightweight registry-only import — see src/i18n/content/registry.ts for why
+// this must not be '../i18n/content' (its localization helpers eagerly pull
+// in the ~300 KB src/data/content.ts, and LanguageProvider mounts on every page).
+import { loadContent } from '../i18n/content/registry';
 import { loadGuides } from '../i18n/guides';
 import { loadExperiences } from '../i18n/experiences';
 import { parseLangPath, langHref, localizeInternalHref } from '../lib/i18n-routing';
