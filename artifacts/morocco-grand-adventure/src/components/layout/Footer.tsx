@@ -3,20 +3,29 @@ import { Link, useLocation } from 'wouter';
 import { Instagram, Mail, MapPin, Phone } from 'lucide-react';
 import { contactInfo } from '@/data/contactInfo';
 import { CITY_HUBS } from '@/data/tour-hierarchy';
-import { getLocalizedDestinations, getLocalizedTours } from '@/i18n/content';
+import { getNavDestinationNames, getNavTourNames } from '@/data/nav-names';
 import { SiWhatsapp, SiYoutube, SiTiktok, SiFacebook, SiTripadvisor } from 'react-icons/si';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { contextualWhatsAppMessage } from '../ui/WhatsAppButton';
 
 const AUTHORITY_DESTINATION_IDS = ['marrakech', 'fes', 'ait-ben-haddou', 'dades-valley', 'merzouga', 'erg-chebbi'];
-const AUTHORITY_TOUR_IDS = ['3-day-sahara-marrakech', '5-day-imperial-cities', '7-day-imperial-cities-sahara-escape'];
+// '14-day-grand-morocco-journey' added per GSC evidence (Dec 2026 export):
+// real demand for long/"grand tour" Morocco itineraries exists (e.g.
+// "marrakech itinerary 14 days" — 338 impressions, page-1 position, ~0
+// clicks), but no 10+ day product previously had a single curated link
+// anywhere site-wide (Footer, hub pages, /pricing) — only incidental
+// routeIds-overlap links from a couple of short tours' "You May Also Like".
+const AUTHORITY_TOUR_IDS = ['3-day-sahara-marrakech', '5-day-imperial-cities', '7-day-imperial-cities-sahara-escape', '14-day-grand-morocco-journey'];
 
 export function Footer() {
   const { t, lang } = useLanguage();
   const [location] = useLocation();
-  const destinations = getLocalizedDestinations(lang);
+  // Only id+name are ever used below, so this reads from the lightweight
+  // nav-names dataset rather than the full tour/destination catalog — see
+  // scripts/generate-nav-names.mjs.
+  const destinations = getNavDestinationNames(lang);
   const authorityDestinations = AUTHORITY_DESTINATION_IDS.map(id => destinations.find(d => d.id === id)).filter(Boolean);
-  const tours = getLocalizedTours(lang);
+  const tours = getNavTourNames(lang);
   const authorityTours = AUTHORITY_TOUR_IDS.map(id => tours.find(tour => tour.id === id)).filter(Boolean);
   // Same route-aware message builder used by StickyBookingCTA, WhatsAppButton
   // and now the nav bar — the footer's WhatsApp link previously carried no
@@ -37,7 +46,7 @@ export function Footer() {
             <p className="text-white/70 text-sm leading-relaxed">{t('footer_tagline')}</p>
             <div className="flex items-center gap-2">
               <a href="https://www.instagram.com/morocco_grand_adventure/" target="_blank" rel="noreferrer" aria-label={t('social_follow_instagram_aria')} className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"><Instagram className="w-5 h-5" aria-hidden="true" /></a>
-              <a href={contactInfo.whatsapp} target="_blank" rel="noreferrer" aria-label={t('social_whatsapp_contact_aria')} className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"><SiWhatsapp className="w-5 h-5" aria-hidden="true" /></a>
+              <a href={footerWhatsappHref} target="_blank" rel="noreferrer" aria-label={t('social_whatsapp_contact_aria')} className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"><SiWhatsapp className="w-5 h-5" aria-hidden="true" /></a>
               <a href="https://youtube.com/@moroccograndadventure" target="_blank" rel="noreferrer" aria-label={t('social_subscribe_youtube_aria')} className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"><SiYoutube className="w-5 h-5" aria-hidden="true" /></a>
               <a href="https://www.tiktok.com/@morocco.grand.adv" target="_blank" rel="noreferrer" aria-label={t('social_follow_tiktok_aria')} className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"><SiTiktok className="w-5 h-5" aria-hidden="true" /></a>
               <a href="https://www.facebook.com/share/1DFzDX72P3/" target="_blank" rel="noreferrer" aria-label={t('social_like_facebook_aria')} className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"><SiFacebook className="w-5 h-5" aria-hidden="true" /></a>

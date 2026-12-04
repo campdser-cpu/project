@@ -2,13 +2,14 @@
 // SeoHubPage — runtime renderer for the Merzouga guide + comparison pages.
 // Shared with scripts/prerender.ts so the static HTML matches the live page.
 // ─────────────────────────────────────────────────────────────────────────────
-import { useParams } from 'wouter';
+import { useParams, useLocation } from 'wouter';
 import { motion } from 'framer-motion';
 import { Link } from 'wouter';
 import { SiWhatsapp } from 'react-icons/si';
 import { Layout } from '@/components/layout/Layout';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { contactInfo, destinationImageAlt } from '@/data/content';
+import { contextualWhatsAppMessage } from '@/components/ui/WhatsAppButton';
 import { getLocalizedTour, getLocalizedTours, getLocalizedDestination, getLocalizedDestinations } from '@/i18n/content';
 import { getLocalizedGuide, guideImageAlt, guideCrumb } from '@/i18n/guides';
 import { StructuredData, buildBreadcrumb, buildFaqSchema, buildImageObjectSchema } from '@/components/seo/StructuredData';
@@ -72,6 +73,7 @@ export function TravelInfoTopic() {
 // ── Shared renderer ──────────────────────────────────────────────────────────
 export function SeoHubPage({ page }: { page: HubPage }) {
     const { lang, t } = useLanguage();
+  const [location] = useLocation();
   const tours = getLocalizedTours(lang);
   const destinations = getLocalizedDestinations(lang);
   const guideTitle = (s: string) => getLocalizedGuide(s, lang)?.title ?? ALL_HUB_PAGES.find((p) => p.slug === s)?.title ?? s;
@@ -423,7 +425,7 @@ export function SeoHubPage({ page }: { page: HubPage }) {
                 {t('guide_cta_build')}
               </Link>
               <a
-                href={contactInfo.whatsapp}
+                href={`${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, lang))}`}
                 target="_blank"
                 rel="noreferrer"
                 className="bg-[#25D366] text-[#0d2b1d] px-8 py-4 rounded-full font-bold flex items-center gap-2 hover:bg-[#1fb959] transition-all"

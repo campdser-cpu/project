@@ -1,6 +1,6 @@
 ﻿import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { CheckCircle2, Star, MapPin, Clock, Users, ChevronRight, Plus, Minus } from 'lucide-react';
 import { defaultTrustBadges } from '../components/ExperiencePage';
 import { getLocalizedTours } from '@/i18n/content';
@@ -8,6 +8,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { Layout } from '../components/layout/Layout';
 import { SiWhatsapp } from 'react-icons/si';
 import { contactInfo } from '@/data/content';
+import { contextualWhatsAppMessage } from '../components/ui/WhatsAppButton';
 import { CinematicVideo } from '../components/ui/CinematicVideo';
 import { StructuredData, buildFaqSchema, buildImageObjectSchema } from '../components/seo/StructuredData';
 import { ShareButton } from '../components/ui/ShareButton';
@@ -22,6 +23,7 @@ const DESERT_MOMENTS = [
 
 export default function DesertTours() {
   const { t, lang } = useLanguage();
+  const [location] = useLocation();
   const tours = getLocalizedTours(lang);
   const desertTours = tours.filter(tour =>
     tour.name.toLowerCase().includes('sahara') ||
@@ -75,7 +77,7 @@ export default function DesertTours() {
               <Link href="/tours" className="w-full sm:w-auto bg-primary text-primary-foreground px-8 py-3.5 rounded-full text-sm font-bold tracking-widest uppercase hover:bg-primary/90 transition-all hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(201,168,76,0.5)]">
                 {t('dt2_cta_explore')}
               </Link>
-              <a href={contactInfo.whatsapp} target="_blank" rel="noreferrer" className="w-full sm:w-auto bg-white/10 backdrop-blur-md text-white border border-white/40 px-8 py-3.5 rounded-full text-sm font-bold tracking-widest uppercase hover:bg-white/20 transition-all hover:-translate-y-1 flex items-center justify-center gap-2">
+              <a href={`${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, lang))}`} target="_blank" rel="noreferrer" className="w-full sm:w-auto bg-white/10 backdrop-blur-md text-white border border-white/40 px-8 py-3.5 rounded-full text-sm font-bold tracking-widest uppercase hover:bg-white/20 transition-all hover:-translate-y-1 flex items-center justify-center gap-2">
                 <SiWhatsapp className="w-4 h-4" aria-hidden="true" /> {t('dt2_whatsapp')}
               </a>
             </div>
@@ -310,7 +312,7 @@ export default function DesertTours() {
             <Link href="/trip-builder" className="bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold tracking-wide hover:bg-primary/90 transition-all hover:-translate-y-1 shadow-lg">
               {t('dt2_build')}
             </Link>
-            <a href={contactInfo.whatsapp} target="_blank" rel="noreferrer" className="bg-[#25D366] text-[#0d2b1d] px-8 py-4 rounded-full font-bold tracking-wide hover:bg-[#1fb959] transition-all hover:-translate-y-1 shadow-lg flex items-center gap-2">
+            <a href={`${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, lang))}`} target="_blank" rel="noreferrer" className="bg-[#25D366] text-[#0d2b1d] px-8 py-4 rounded-full font-bold tracking-wide hover:bg-[#1fb959] transition-all hover:-translate-y-1 shadow-lg flex items-center gap-2">
               <SiWhatsapp className="w-5 h-5" aria-hidden="true" /> {t('dt2_chat')}
             </a>
           </div>

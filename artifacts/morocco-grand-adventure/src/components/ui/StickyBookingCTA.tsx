@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Phone, Calendar } from 'lucide-react';
-import { contactInfo } from '@/data/content';
+import { contactInfo } from '@/data/contactInfo';
 import { SiWhatsapp } from 'react-icons/si';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { contextualWhatsAppMessage, type WhatsAppButtonContext } from './WhatsAppButton';
@@ -17,7 +17,13 @@ export function StickyBookingCTA({ context }: { context?: WhatsAppButtonContext 
   const { t, lang } = useLanguage();
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 600);
+    // Was 600px — on mobile, where the floating WhatsAppButton is hidden (see
+    // its own comment) and this bar is the only persistent WhatsApp/Call/Book
+    // access point, that meant scrolling through most or all of a typical
+    // hero before any one-tap contact option appeared. 300px still clears the
+    // very top of the page (avoids clutter on first paint) but surfaces the
+    // bar much sooner for a visitor who doesn't tap one of the hero's own CTAs.
+    const onScroll = () => setVisible(window.scrollY > 300);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);

@@ -1,10 +1,11 @@
 import { useId, useMemo, useState } from 'react';
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { Layout } from '../components/layout/Layout';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { fmtTemplate } from '../components/tours/intl';
 import { StructuredData, buildBreadcrumb, buildFaqSchema } from '../components/seo/StructuredData';
 import { contactInfo } from '@/data/content';
+import { contextualWhatsAppMessage } from '../components/ui/WhatsAppButton';
 import { CITY_HUBS } from '@/data/tour-hierarchy';
 import { AIRPORTS, airportByIata, findRouteFact, resolveAirport, type Airport, type RouteStatus } from '@/data/airports';
 import { googleFlightsUrl, googleFlightsToCityUrl, royalAirMarocRouteUrl, ROYAL_AIR_MAROC_HOME, type TripType } from '@/lib/flights/links';
@@ -41,6 +42,7 @@ type SearchResult = {
 
 export default function Flights() {
   const { t, lang } = useLanguage();
+  const [location] = useLocation();
   const formId = useId();
 
   const [tripType, setTripType] = useState<TripType>('round-trip');
@@ -300,7 +302,7 @@ export default function Flights() {
             {routeFact?.status === 'no-confirmed-service' && (
               <div className="bg-primary/5 border border-primary/20 rounded-2xl p-5 mb-6">
                 <p className="text-sm text-foreground mb-3">{t('fl_route_none_cta')}</p>
-                <a href={contactInfo.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary font-bold hover:underline">
+                <a href={`${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, lang))}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary font-bold hover:underline">
                   {t('fl_cta_whatsapp')}
                 </a>
               </div>
@@ -407,7 +409,7 @@ export default function Flights() {
           <h2 className="font-serif text-3xl md:text-4xl text-background mb-4">{t('fl_cta_heading')}</h2>
           <p className="text-background/80 max-w-xl mx-auto mb-8">{t('fl_cta_sub')}</p>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <a href={contactInfo.whatsapp} target="_blank" rel="noopener noreferrer" className="bg-primary text-primary-foreground px-6 py-3 rounded-full font-bold hover:bg-primary/90 transition-all">
+            <a href={`${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, lang))}`} target="_blank" rel="noopener noreferrer" className="bg-primary text-primary-foreground px-6 py-3 rounded-full font-bold hover:bg-primary/90 transition-all">
               {t('fl_cta_whatsapp')}
             </a>
             <Link href="/trip-builder" className="bg-background/10 border border-background/30 text-background px-6 py-3 rounded-full font-bold hover:bg-background/20 transition-all">

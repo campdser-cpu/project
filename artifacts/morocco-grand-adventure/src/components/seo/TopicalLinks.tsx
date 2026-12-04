@@ -1,6 +1,6 @@
 import { Link } from 'wouter';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { getLocalizedDestinations, getLocalizedTours } from '@/i18n/content';
+import { getNavDestinationNames, getNavTourNames } from '@/data/nav-names';
 import { getLocalizedGuide } from '@/i18n/guides';
 import { COMPARISONS } from '@/data/seoHub';
 
@@ -32,6 +32,13 @@ const HUB_TOUR_IDS = [
   '3-day-sahara-marrakech',
   '5-day-imperial-cities',
   '7-day-imperial-cities-sahara-escape',
+  // Added per GSC evidence (Dec 2026 export): real search demand exists for
+  // long/"grand tour" Morocco itineraries (e.g. "marrakech itinerary 14
+  // days" — 338 impressions, page-1 position, ~0 clicks), but none of our
+  // 10/12/14/15-day products previously had a single curated placement in
+  // Footer, this hub list, or /pricing — only incidental routeIds-overlap
+  // links from a couple of short-tour "You May Also Like" sections.
+  '14-day-grand-morocco-journey',
 ];
 
 // Sahara destinations additionally link to the desert-experience pages so the
@@ -93,8 +100,11 @@ const COMPARE_SLUG = 'private-vs-shared-tour';
 
 export function TopicalLinks({ destinationId, tourId, context }: TopicalLinksProps) {
   const { lang, t } = useLanguage();
-  const destinations = getLocalizedDestinations(lang);
-  const tours = getLocalizedTours(lang);
+  // Only id/name (and, for tours, routeIds) are ever used below, so this
+  // reads from the lightweight nav-names dataset rather than the full
+  // tour/destination catalog — see scripts/generate-nav-names.mjs.
+  const destinations = getNavDestinationNames(lang);
+  const tours = getNavTourNames(lang);
 
   if (context === 'destinations-hub') {
     const hubDestinations = HUB_DESTINATION_IDS

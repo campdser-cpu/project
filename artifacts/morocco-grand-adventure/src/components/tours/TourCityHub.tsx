@@ -1,4 +1,4 @@
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { MapPin, Sparkles, Route, Clock } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Layout } from '../layout/Layout';
@@ -7,6 +7,7 @@ import { getLocalizedTours, getLocalizedDestinations } from '@/i18n/content';
 import { StructuredData, buildBreadcrumb } from '../seo/StructuredData';
 import { TourCard } from './TourCard';
 import { TourBreadcrumbs } from './TourBreadcrumbs';
+import { contextualWhatsAppMessage } from '../ui/WhatsAppButton';
 import {
   type CityHub,
   TOUR_DEPARTURE_CITY,
@@ -34,6 +35,7 @@ function durationLabelKey(days: number): string {
 
 export function TourCityHub({ hub }: { hub: CityHub }) {
   const { t, lang } = useLanguage();
+  const [location] = useLocation();
   const tours = getLocalizedTours(lang)
     .filter((tour) => TOUR_DEPARTURE_CITY[tour.id] === hub.id)
     .sort((a, b) => tourDurationDays(a.duration) - tourDurationDays(b.duration));
@@ -114,7 +116,7 @@ export function TourCityHub({ hub }: { hub: CityHub }) {
               <Sparkles className="w-4 h-4" aria-hidden="true" /> {t('nav_build_journey')}
             </Link>
             <a
-              href={contactInfo.whatsapp}
+              href={`${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, lang))}`}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 bg-[#25D366] text-[#0d2b1d] px-6 py-3 rounded-full font-bold hover:bg-[#1fb959] transition-colors"

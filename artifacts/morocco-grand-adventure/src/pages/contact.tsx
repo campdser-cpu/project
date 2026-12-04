@@ -3,9 +3,11 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { Mail, MapPin } from 'lucide-react';
 import { SiWhatsapp, SiInstagram, SiYoutube, SiTiktok, SiFacebook } from 'react-icons/si';
 import { useRef, useState } from 'react';
-import { contactInfo } from '@/data/content';
+import { useLocation } from 'wouter';
+import { contactInfo } from '@/data/contactInfo';
 import { absoluteUrl } from '@/lib/shareUrl';
 import { trackEvent } from '@/lib/analytics';
+import { contextualWhatsAppMessage } from '@/components/ui/WhatsAppButton';
 
 // The API endpoint for inquiry submissions — server-side, keeps the email
 // address off the client.  In production set VITE_API_URL (or deploy the API
@@ -14,6 +16,7 @@ const API_BASE = (typeof import.meta !== 'undefined' && import.meta.env.VITE_API
 
 export default function Contact() {
   const { t, lang } = useLanguage();
+  const [location] = useLocation();
   const [isSent, setIsSent] = useState(false);
   const [isError, setIsError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -125,33 +128,33 @@ export default function Contact() {
                 <h3 className="font-serif text-3xl text-foreground mb-8">{t('contact_sub')}</h3>
                 
                 <div className="space-y-8">
-                  <a href={contactInfo.whatsapp} target="_blank" rel="noreferrer" className="flex items-center gap-6 group">
-                    <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all">
+                  <a href={`${contactInfo.whatsapp}?text=${encodeURIComponent(contextualWhatsAppMessage(location, lang))}`} target="_blank" rel="noreferrer" className="flex items-center gap-6 group">
+                    <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all shrink-0">
                       <SiWhatsapp className="w-8 h-8" aria-hidden="true" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-1">{t('contact_fastest')}</p>
-                      <p className="text-xl text-foreground font-medium group-hover:text-primary transition-colors">WhatsApp: +212 646 331 081</p>
+                      <p className="text-xl text-foreground font-medium group-hover:text-primary transition-colors break-words">WhatsApp: +212 646 331 081</p>
                     </div>
                   </a>
 
                   <a href="mailto:moroccograndadventure@gmail.com" className="flex items-center gap-6 group">
-                    <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center text-foreground group-hover:bg-primary group-hover:text-primary-foreground transition-all">
+                    <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center text-foreground group-hover:bg-primary group-hover:text-primary-foreground transition-all shrink-0">
                       <Mail className="w-8 h-8" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-1">{t('contact_email_label')}</p>
-                      <p className="text-xl text-foreground font-medium group-hover:text-primary transition-colors">moroccograndadventure@gmail.com</p>
+                      <p className="text-xl text-foreground font-medium group-hover:text-primary transition-colors break-words">moroccograndadventure@gmail.com</p>
                     </div>
                   </a>
 
                   <div className="flex items-center gap-6 group">
-                    <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center text-foreground">
+                    <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center text-foreground shrink-0">
                       <MapPin className="w-8 h-8" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-1">{t('contact_office')}</p>
-                      <p className="text-lg text-foreground font-medium">{t('contact_address')}</p>
+                      <p className="text-lg text-foreground font-medium break-words">{t('contact_address')}</p>
                     </div>
                   </div>
 
@@ -286,6 +289,10 @@ export default function Contact() {
                   <button type="submit" disabled={isSubmitting} className="w-full bg-foreground text-background py-4 rounded-xl font-bold tracking-wide hover:bg-primary hover:text-primary-foreground transition-all text-lg mt-4 shadow-lg hover:shadow-primary/20 disabled:opacity-60 disabled:cursor-not-allowed">
                     {isSubmitting ? t('contact_sending') : t('contact_send_btn')}
                   </button>
+                  {/* Same reassurance line already shown on book.tsx, trip-builder.tsx
+                      and TailorJourney.tsx — contact.tsx was the one inquiry form
+                      missing it, despite making the same no-obligation promise. */}
+                  <p className="text-xs text-muted-foreground text-center">{t('jx_response_time')}</p>
                 </div>
               </form>
             </div>
